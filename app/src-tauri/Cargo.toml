@@ -1,0 +1,65 @@
+[package]
+name = "t2-desktop"
+license.workspace = true
+publish = false
+version = "1.0.0"
+description = "Tango for Two desktop shell"
+authors = ["Raku"]
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+
+[dependencies]
+tauri = { version = "2.11.1", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "=2.7.1"
+tauri-plugin-fs = "=2.5.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12.28", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+semver = { version = "1", features = ["serde"] }
+t2-core = { package = "t2-backend", path = "../../backend" }
+rusqlite = { workspace = true }
+sha2 = { workspace = true }
+uuid = { workspace = true }
+base64 = "0.22.1"
+iana-time-zone = "0.1.65"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21.1"
+fastrand = "2.5.0"
+[target.'cfg(any(target_os = "android", target_os = "macos", target_os = "windows"))'.dependencies]
+tokio = { workspace = true }
+jiff = { workspace = true }
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+tauri-plugin-updater = "=2.14.1"
+reqwest-updater = { package = "reqwest", version = "0.13", default-features = false }
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+flate2 = "1"
+tar = "0.4"
+plist = "1"
+libc = "0.2"
+ring = "0.17"
+block2 = "0.6.2"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSError", "NSString", "NSBundle"] }
+objc2-user-notifications = { version = "0.3.2", default-features = false, features = ["std", "block2", "UNUserNotificationCenter", "UNNotificationSettings", "UNNotificationContent", "UNNotificationRequest", "UNNotificationTrigger", "UNNotification", "UNNotificationResponse", "UNNotificationSound"] }
+objc2 = "0.6.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Power", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+windows = { version = "0.62.2", features = ["UI_Notifications"] }
+tauri-winrt-notification = "0.8.1"
+windows-registry = "0.6.1"
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dev-dependencies]
+tauri = { version = "2.11.1", features = ["test"] }
+
+[target.'cfg(any(target_os = "android", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

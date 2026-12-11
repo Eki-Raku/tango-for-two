@@ -1,0 +1,7 @@
+{
+  "identifier": "app-update",
+  "description": "T² 应用内更新",
+  "windows": ["main"],
+  "platforms": ["macOS", "windows", "android"],
+  "permissions": ["allow-app-update"]
+}

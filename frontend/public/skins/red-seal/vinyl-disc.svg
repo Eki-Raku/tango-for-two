@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="vinylBase" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A151B"/>
+      <stop offset="68%" stop-color="#221C24"/>
+      <stop offset="94%" stop-color="#1B161C"/>
+      <stop offset="100%" stop-color="#2E2730"/>
+    </radialGradient>
+    <linearGradient id="silkSheenA" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F6EEF2" stop-opacity="0"/>
+      <stop offset="36%" stop-color="#F6EEF2" stop-opacity="0.11"/>
+      <stop offset="50%" stop-color="#D9BA7C" stop-opacity="0.06"/>
+      <stop offset="64%" stop-color="#F6EEF2" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#F6EEF2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silkSheenB" x1="88%" y1="14%" x2="12%" y2="86%">
+      <stop offset="0%" stop-color="#E48B9F" stop-opacity="0"/>
+      <stop offset="44%" stop-color="#F4EDF0" stop-opacity="0.07"/>
+      <stop offset="56%" stop-color="#E48B9F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#E48B9F" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="discClip">
+      <circle cx="256" cy="256" r="250"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#discClip)">
+    <circle cx="256" cy="256" r="250" fill="url(#vinylBase)"/>
+    <!-- Dual-axis micro-groove specular reflection wedges -->
+    <path d="M256 256 L112 20 A250 250 0 0 1 268 6 Z" fill="url(#silkSheenA)"/>
+    <path d="M256 256 L400 492 A250 250 0 0 1 244 506 Z" fill="url(#silkSheenA)"/>
+    <path d="M256 256 L478 148 A250 250 0 0 1 504 260 Z" fill="url(#silkSheenB)"/>
+    <path d="M256 256 L34 364 A250 250 0 0 1 8 252 Z" fill="url(#silkSheenB)"/>
+
+    <!-- Track 1 grooves (outer) -->
+    <g stroke="#F4EDF0" stroke-opacity="0.085" stroke-width="1">
+      <circle cx="256" cy="256" r="238"/>
+      <circle cx="256" cy="256" r="232"/>
+      <circle cx="256" cy="256" r="226"/>
+      <circle cx="256" cy="256" r="220"/>
+      <circle cx="256" cy="256" r="214"/>
+      <circle cx="256" cy="256" r="208"/>
+      <circle cx="256" cy="256" r="202"/>
+    </g>
+    <!-- Track 1/2 silent gap -->
+    <circle cx="256" cy="256" r="195" stroke="#D9BA7C" stroke-opacity="0.16" stroke-width="1.2"/>
+
+    <!-- Track 2 grooves (mid) -->
+    <g stroke="#F4EDF0" stroke-opacity="0.08" stroke-width="1">
+      <circle cx="256" cy="256" r="187"/>
+      <circle cx="256" cy="256" r="181"/>
+      <circle cx="256" cy="256" r="175"/>
+      <circle cx="256" cy="256" r="169"/>
+      <circle cx="256" cy="256" r="163"/>
+      <circle cx="256" cy="256" r="157"/>
+    </g>
+    <!-- Track 2/3 silent gap -->
+    <circle cx="256" cy="256" r="150" stroke="#F4EDF0" stroke-opacity="0.15" stroke-width="1.2"/>
+
+    <!-- Track 3 grooves (inner) -->
+    <g stroke="#F4EDF0" stroke-opacity="0.075" stroke-width="1">
+      <circle cx="256" cy="256" r="142"/>
+      <circle cx="256" cy="256" r="136"/>
+      <circle cx="256" cy="256" r="130"/>
+      <circle cx="256" cy="256" r="124"/>
+      <circle cx="256" cy="256" r="118"/>
+    </g>
+    <!-- Run-out & lock groove -->
+    <circle cx="256" cy="256" r="105" stroke="#D9BA7C" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="256" cy="256" r="95" stroke="#000000" stroke-opacity="0.45" stroke-width="4"/>
+  </g>
+  <!-- Precision outer rim -->
+  <circle cx="256" cy="256" r="250" stroke="#5A4D5C" stroke-opacity="0.65" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="245" stroke="#D9BA7C" stroke-opacity="0.18" stroke-width="0.8"/>
+</svg>

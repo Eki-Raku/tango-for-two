@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noUnusedLocals": false,
+    "strict": false
+  },
+  "include": [
+    "app/lib/nativeDeepLink.ts",
+    "scripts/**/*.mjs",
+    "e2e/**/*.mjs",
+    "e2e/**/*.tsx",
+    "e2e/**/*.d.ts",
+    "tests/helpers/**/*.mjs",
+    "tests/app/realtime/accountRealtimeRouting.test.mjs"
+  ]
+}

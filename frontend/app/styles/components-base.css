@@ -1,0 +1,102 @@
+/* T² 基础组件层：面板 / 聊天气泡 / 记忆图谱 / 角色卡。
+ * 自 app-components.css 连续切分；经 barrel 以 layer(components) 导入。
+ * 旧的毛玻璃、管理表格和状态药丸已随页面重做退役（G-X1）；面板直接读 t2 token。 */
+
+  /* 面板：纸面 + 细线。圆角只有 2px，用于不能切角的小元素；调用处不要再叠任意值圆角。 */
+  .glass-panel {
+    background: var(--t2-panel);
+    border: 1px solid var(--t2-line);
+    border-radius: var(--t2-radius);
+  }
+
+  .chat-shell {
+    background: transparent;
+    box-shadow: none;
+    @apply border-0 rounded-none;
+  }
+
+  @media (min-width: 768px) {
+    .chat-shell {
+      background: var(--t2-panel);
+      border: 1px solid var(--t2-line);
+      border-radius: var(--t2-radius);
+    }
+  }
+
+  .chat-message-bubble-row {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0.375rem;
+  }
+
+  .chat-message-side-action {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-message-side-action[data-side="left"] {
+    order: -1;
+  }
+
+  .chat-message-side-action[data-side="right"] {
+    order: 1;
+  }
+
+  /* 浮起面板：墨色硬阴影，下拉、弹层和画布控件用。 */
+  .surface-float {
+    background: var(--t2-panel);
+    border: 1px solid var(--t2-line-strong);
+    box-shadow: var(--t2-shadow-float);
+    border-radius: var(--t2-radius-lg, 8px);
+  }
+
+  .surface-muted {
+    background: color-mix(in srgb, var(--t2-ink) 4%, transparent);
+    border: 1px solid var(--t2-line);
+    border-radius: var(--t2-radius);
+  }
+
+  .surface-quiet {
+    background: transparent;
+    border: 1px solid var(--t2-line);
+    border-radius: var(--t2-radius);
+  }
+
+  .t2-motion-safe {
+    will-change: transform, opacity;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t2-motion-safe,
+    .t2-motion-safe * {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+      transform: none !important;
+    }
+  }
+
+  .page-shell {
+    background: var(--shell-bg);
+    background-image: var(--shell-pattern-image);
+    background-size: var(--shell-pattern-size);
+    background-position: var(--shell-pattern-position);
+    /* The app shell owns the horizontal gutter for authenticated pages. */
+    padding-inline: 0;
+  }
+
+  .main-shell {
+    background: var(--shell-bg);
+    background-image: var(--shell-pattern-image);
+    background-size: var(--shell-pattern-size);
+    background-position: var(--shell-pattern-position);
+  }
+
+  .app-viewport-shell {
+    background: var(--background);
+  }

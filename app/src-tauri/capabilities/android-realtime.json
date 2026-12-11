@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "android-realtime",
+  "description": "Android主窗口的原生会话与单条实时流。",
+  "platforms": ["android"],
+  "windows": ["main"],
+  "permissions": ["allow-android-account-realtime"]
+}

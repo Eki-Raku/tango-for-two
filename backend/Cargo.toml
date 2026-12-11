@@ -1,0 +1,35 @@
+[package]
+name = "t2-backend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "t2_core"
+
+[dependencies]
+t2-rules = { path = "../rules" }
+rusqlite = { workspace = true, features = ["hooks"] }
+tokio = { workspace = true }
+jiff = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["arbitrary_precision", "raw_value"] }
+image = { workspace = true, features = ["gif"] }
+base64 = "0.22.1"
+sha2 = { workspace = true }
+uuid = { workspace = true }
+reqwest = { workspace = true }
+thiserror = { workspace = true }
+regex = "1"
+url = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading"] }
+
+[dev-dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std", "ring"] }

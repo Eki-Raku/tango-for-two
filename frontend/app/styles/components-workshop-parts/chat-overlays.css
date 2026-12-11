@@ -1,0 +1,18 @@
+
+
+.chat-bottom-fade {
+    background: var(--chat-bottom-fade, linear-gradient(to top, rgb(244 245 247 / 0.92), rgb(244 245 247 / 0.62), transparent));
+  }
+
+.top-fade {
+    background: var(--top-fade, linear-gradient(180deg, rgb(244 245 247 / 0.94), rgb(244 245 247 / 0.42) 48%, transparent));
+  }
+
+.chat-scene-overlay {
+    background: var(--chat-scene-overlay);
+  }
+
+.chat-scene-topwash {
+    background: var(--chat-scene-topwash);
+  }
+

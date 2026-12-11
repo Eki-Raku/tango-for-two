@@ -1,0 +1,121 @@
+/* Red Seal 色阶、纸面与卡座材质。控件语义映射位于 styles/t2/tokens.css。 */
+:root {
+
+  --t2-stone-0: #ffffff;
+  --t2-stone-25: #fdfcfd;
+  --t2-stone-50: #f5f3f5;
+  --t2-stone-100: #ece7ec;
+  --t2-stone-200: #ddd5dd;
+  --t2-stone-500: #8c7f8d;
+  --t2-stone-600: #655a66;
+  --t2-stone-850: #221d23;
+  --t2-stone-900: #1c181d;
+  --t2-stone-925: #171418;
+
+  --t2-wine-100: #f4e2e7;
+  --t2-wine-300: #e48b9f;
+  --t2-wine-350: #eea2b3;
+  --t2-wine-600: #8e2842;
+  --t2-wine-700: #751f35;
+  --t2-wine-900: #3e202b;
+  --t2-wine-950: #290c15;
+
+  --t2-surface-0: var(--t2-stone-50);
+  --t2-surface-1: var(--t2-stone-100);
+  --t2-surface-2: var(--t2-stone-25);
+  --t2-surface-3: var(--t2-stone-0);
+
+  --t2-ink-1: var(--t2-stone-850);
+  --t2-ink-3: #847885;
+  --t2-line-subtle: var(--t2-stone-200);
+
+  --t2-success-fg: #1f6149;
+
+  --t2-warning-fg: #855209;
+
+  --t2-danger-fg: #c42e27;
+
+  --t2-info-fg: #245478;
+  --t2-focus-ring: #8e284245;
+
+  /* 纹理与外观部件沿用公开资源，供根样式和风格注册表读取。 */
+  --t2-tex-paper: url("/skins/red-seal/paper-grain.svg");
+  --t2-tex-sleeve: url("/skins/red-seal/sleeve-linen.svg");
+  --t2-tex-vinyl: url("/skins/red-seal/vinyl-disc.svg");
+  --t2-tex-cassette-ruler: url("/skins/red-seal/cassette-ruler.svg");
+  --t2-part-vinyl-platter: url("/skins/red-seal/parts/vinyl-platter.webp");
+  --t2-part-sleeve-jacket: url("/skins/red-seal/parts/sleeve-jacket.webp");
+  --t2-part-red-seal-wafer: url("/skins/red-seal/parts/red-seal-wafer.webp");
+  --t2-part-inner-sleeve-lip: url("/skins/red-seal/parts/inner-sleeve-lip.webp");
+  --t2-part-cassette-faceplate-light: url("/skins/red-seal/parts/cassette-faceplate-light.webp");
+  --t2-part-cassette-faceplate-dark: url("/skins/red-seal/parts/cassette-faceplate-dark.webp");
+  --t2-part-cassette-reel: url("/skins/red-seal/parts/cassette-reel.webp");
+  --t2-sleeve-bg: #84233c;
+  --t2-sleeve-label: #f4edf0;
+  --t2-sleeve-foil: #d9ba7c;
+
+  --t2-phys-rim: inset 0 1px 0 #ffffff42, inset 0 0 0 1px #221d2318;
+  --t2-phys-filter: brightness(1.02) contrast(0.985);
+
+  --t2-radius-xs: 2px;
+  --t2-radius-pill: 9999px;
+
+  --t2-z-sticky: 20;
+
+  --t2-motion-fast: 130ms;
+  --t2-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark {
+  --t2-surface-0: var(--t2-stone-925);
+  --t2-surface-1: var(--t2-stone-900);
+  --t2-surface-2: var(--t2-stone-850);
+  --t2-surface-3: #2c262e;
+
+  --t2-ink-1: #f3edf1;
+  --t2-ink-3: #8e7e8b;
+  --t2-line-subtle: #3b323d;
+
+  --t2-success-fg: #86caa8;
+
+  --t2-warning-fg: #e6bc6a;
+
+  --t2-danger-fg: #f78d82;
+
+  --t2-info-fg: #89bde0;
+  --t2-focus-ring: #e48b9f52;
+
+  --t2-phys-rim: inset 0 1px 0 #d9ba7c2c, inset 0 0 0 1px #ffffff14;
+  --t2-phys-filter: brightness(0.95) contrast(1.03);
+}
+
+/* 游戏控件的常规过渡。独立挂载的控件沿用根级默认值。 */
+[data-realm="game"] {
+  --t2-motion-fast: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-realm="game"] {
+    --t2-motion-fast: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --t2-tex-paper: none;
+    --t2-tex-sleeve: none;
+    --t2-tex-cassette-ruler: none;
+    --t2-part-vinyl-platter: none;
+    --t2-part-sleeve-jacket: none;
+    --t2-part-red-seal-wafer: none;
+    --t2-part-inner-sleeve-lip: none;
+    --t2-part-cassette-faceplate-light: none;
+    --t2-part-cassette-faceplate-dark: none;
+    --t2-part-cassette-reel: none;
+    --t2-line-subtle: CanvasText;
+    --t2-line-strong: CanvasText;
+    --t2-focus-ring: Highlight;
+  }
+}

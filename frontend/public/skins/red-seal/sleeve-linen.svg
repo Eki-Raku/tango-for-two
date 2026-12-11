@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <g stroke="#FFFFFF" stroke-width="0.65" opacity="0.22">
+    <path d="M0 3h120M0 9h120M0 15h120M0 21h120M0 27h120M0 33h120M0 39h120M0 45h120M0 51h120M0 57h120M0 63h120M0 69h120M0 75h120M0 81h120M0 87h120M0 93h120M0 99h120M0 105h120M0 111h120M0 117h120"/>
+  </g>
+  <g stroke="#000000" stroke-width="0.6" opacity="0.16">
+    <path d="M6 0v120M18 0v120M30 0v120M42 0v120M54 0v120M66 0v120M78 0v120M90 0v120M102 0v120M114 0v120"/>
+  </g>
+  <g fill="#F6EEF2" opacity="0.12">
+    <rect x="11" y="14" width="6" height="1"/>
+    <rect x="53" y="38" width="9" height="1"/>
+    <rect x="89" y="68" width="7" height="1"/>
+    <rect x="27" y="92" width="10" height="1"/>
+    <rect x="74" y="104" width="6" height="1"/>
+  </g>
+</svg>

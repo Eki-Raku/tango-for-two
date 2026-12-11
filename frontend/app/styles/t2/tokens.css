@@ -1,0 +1,212 @@
+/* T² 游戏域 Token 映射（Red Seal）
+ * 将色阶映射到纸面、文字、控件和游戏页面。 */
+:root {
+  color-scheme: light;
+  accent-color: var(--t2-accent);
+  interpolate-size: allow-keywords;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* 五级冷雾纸面与炭墨层次（对齐 @t2/tokens） */
+  --t2-paper: var(--t2-surface-0, #f5f3f5);
+  --t2-panel: var(--t2-surface-2, #fdfcfd);
+  --t2-surface-soft: var(--t2-surface-1, #ece7ec);
+  --t2-raised: var(--t2-surface-3, #ffffff);
+  --t2-ink: var(--t2-ink-1, #221d23);
+  --t2-ink-2: var(--t2-stone-600, #655a66);
+  --t2-line: var(--t2-line-subtle, #ddd5dd);
+  --t2-line-strong: var(--t2-stone-500, #8c7f8d);
+  --t2-on-ink: var(--t2-stone-25, #fdfcfd);
+  --t2-accent: var(--t2-wine-600, #8e2842);
+  --t2-on-accent: var(--t2-on-ink);
+  --t2-accent-hover: var(--t2-wine-700, #751f35);
+  --t2-accent-soft: var(--t2-wine-100, #f4e2e7);
+  --t2-on-accent-soft: #721d33;
+  --t2-signal: var(--t2-accent-soft);
+  --t2-quota-healthy: var(--t2-success-fg, #1f6149);
+  --t2-quota-low: var(--t2-warning-fg, #855209);
+  --t2-status-inactive: var(--t2-ink-2);
+  --t2-danger: var(--t2-danger-fg, #c42e27);
+  --t2-on-danger: #ffffff;
+  --t2-scrim: #17141866;
+  --t2-transition-surface: var(--t2-paper);
+  --t2-transition-ink: var(--t2-ink);
+  --t2-transition-seam: var(--t2-line);
+  --t2-transition-wait: var(--t2-accent);
+
+  /* D1 精密印刷圆角宪章：严格收敛至 2px / 4px / 8px + 9999px */
+  --t2-drop: 0px;
+  --t2-edge: 1px;
+  --t2-radius: 4px;
+  --t2-radius-lg: 8px;
+  --t2-radius-control: 4px;
+  --t2-radius-content: 4px;
+  --t2-radius-full: 9999px;
+  --t2-z-dialog: 60;
+  --t2-z-popover: 75;
+  --t2-z-dropdown: 75;
+  --t2-z-veil: 80;
+  --t2-z-toast: 80;
+  --t2-focus: var(--t2-accent);
+  --t2-shadow: 0 1px 2px #221d230d;
+  --t2-shadow-float: 0 10px 32px #221d231e, 0 2px 6px #221d230f;
+
+  /* 聊天语义映射：冷雾纸底 + 4px 精切纸面卡 + 炭墨反色块 */
+  --t2-chat-canvas: var(--t2-paper);
+  --t2-chat-bubble: var(--t2-panel);
+  --t2-chat-user: var(--t2-ink);
+  --t2-chat-on-user: var(--t2-on-ink);
+  --t2-chat-outline: var(--t2-line);
+  --t2-chat-focus: var(--t2-focus);
+
+  /* 三族字体分工 */
+  --t2-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --t2-mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-ui: var(--t2-sans);
+  --font-content: "Songti SC", "STSongti-SC", "SimSun", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+
+  /* 游戏域动效节奏：机械阻尼 + 黑胶/磁带舱微弹物理曲线 */
+  --t2-press: 90ms;
+  --t2-fast: 140ms;
+  --t2-state: 200ms;
+  --t2-enter: 260ms;
+  --t2-snap: cubic-bezier(.2, .8, .2, 1);
+  --t2-out: cubic-bezier(.2, .8, .2, 1);
+  /* 机械卡榫回弹（15% 微过冲）与唱片封套平滑落地 */
+  --t2-spring-detent: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 18.8%,
+    1.077 20.9%, 1.114 23%, 1.13 25.1%, 1.124 27.5%, 1.011 40.3%, 0.985 45.9%,
+    0.98 51.1%, 1.002 72.1%, 1
+  );
+  --t2-spring-deck: linear(
+    0, 0.008, 0.031 2.2%, 0.125 4.6%, 0.562 11.4%, 0.858 17.6%, 0.968 21.8%,
+    1.028 26.2%, 1.036 29.8%, 1.006 46.7%, 0.996 58.3%, 1
+  );
+
+  /* Tailwind / 基础组件语义变量 */
+  --radius: var(--t2-radius);
+  --background: var(--t2-paper);
+  --foreground: var(--t2-ink);
+  --card: var(--t2-panel);
+  --card-foreground: var(--t2-ink);
+  --popover: var(--t2-panel);
+  --popover-foreground: var(--t2-ink);
+  --primary: var(--t2-accent);
+  --primary-foreground: var(--t2-on-accent);
+  --secondary: var(--t2-panel);
+  --secondary-foreground: var(--t2-ink);
+  --muted: var(--t2-surface-soft);
+  --muted-foreground: var(--t2-ink-2);
+  --accent: var(--t2-accent-soft);
+  --accent-foreground: var(--t2-on-accent-soft);
+  --accent-strong: var(--t2-ink);
+  --destructive: var(--t2-danger);
+  --border: var(--t2-line);
+  --input: var(--t2-panel);
+  --ring: var(--t2-focus);
+
+  /* 图标双色 */
+
+  /* 表面圆角 */
+  --surface-radius-card: var(--t2-radius-control);
+  --surface-radius-field: var(--t2-radius-control);
+  --surface-radius-bubble: var(--t2-radius-content);
+
+  /* 面板与浮层 */
+  --panel-bg: var(--t2-panel);
+  --panel-border: var(--t2-line);
+  --shell-bg: var(--t2-paper);
+  --shell-pattern-image: none;
+  --shell-pattern-size: auto;
+  --shell-pattern-position: center;
+
+  /* 输入框 */
+  --field-bg: var(--t2-panel);
+  --field-border: var(--t2-line-strong);
+  --field-shadow: none;
+  --field-filter: none;
+
+  /* 聊天场景：纯净精印纸面 */
+  --chat-scene-overlay: none;
+  --chat-scene-topwash: none;
+  --chat-bottom-fade: linear-gradient(to top, var(--t2-paper), transparent);
+  --top-fade: linear-gradient(180deg, var(--t2-paper), transparent);
+  --hero-mesh-bg: linear-gradient(var(--t2-paper), var(--t2-paper));
+
+  /* 角色卡 */
+
+  /* 记忆图谱 */
+  --memory-field-core: var(--t2-ink);
+  --memory-edge: color-mix(in oklab, var(--t2-ink) 30%, transparent);
+  --memory-edge-active: var(--t2-accent);
+  --memory-node-halo: var(--t2-accent-soft);
+}
+
+.dark {
+  color-scheme: dark;
+  accent-color: var(--t2-accent);
+  --t2-paper: var(--t2-surface-0, #171418);
+  --t2-panel: var(--t2-surface-2, #221d23);
+  --t2-raised: var(--t2-surface-3, #2c262e);
+  --t2-surface-soft: var(--t2-surface-1, #1c181d);
+  --t2-ink: var(--t2-ink-1, #f3edf1);
+  --t2-ink-2: #b8a9b4;
+  --t2-line: var(--t2-line-subtle, #3b323d);
+  --t2-line-strong: #827280;
+  --t2-on-ink: #171418;
+  --t2-accent: #e48b9f;
+  --t2-on-accent: #290c15;
+  --t2-accent-hover: #eea2b3;
+  --t2-accent-soft: #3e202b;
+  --t2-on-accent-soft: #f5b8c6;
+  --t2-quota-healthy: var(--t2-success-fg, #86caa8);
+  --t2-quota-low: var(--t2-warning-fg, #e6bc6a);
+  --t2-danger: var(--t2-danger-fg, #f78d82);
+  --t2-on-danger: #38100d;
+  --t2-scrim: #00000088;
+  --t2-transition-surface: var(--t2-panel);
+  --t2-shadow: 0 1px 2px #00000038;
+  --t2-shadow-float: 0 12px 36px #0000006b, 0 2px 8px #00000045;
+}
+
+/* 用当前主题的墨色绘制静态纸纹。 */
+html[data-realm="game"] body::before {
+  opacity: 0.035;
+  background-color: var(--t2-ink);
+  -webkit-mask-image: var(--t2-tex-paper);
+  mask-image: var(--t2-tex-paper);
+  -webkit-mask-size: 96px 96px;
+  mask-size: 96px 96px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+html.dark[data-realm="game"] body::before {
+  opacity: 0.045;
+}
+
+@media (forced-colors: active) {
+  html[data-realm="game"] body::before {
+    display: none;
+  }
+}
+
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --t2-spring-detent: cubic-bezier(0.22, 1.28, 0.36, 1);
+    --t2-spring-deck: cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t2-press: 0ms;
+    --t2-fast: 0ms;
+    --t2-state: 0ms;
+    --t2-enter: 0ms;
+    --t2-spring-detent: linear;
+    --t2-spring-deck: linear;
+  }
+}

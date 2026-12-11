@@ -1,0 +1,26 @@
+@layer components {
+  .t2-client-version-notice {
+    position: fixed;
+    /* 用户编辑资料时，更新提示应位于弹窗及其遮罩下面。 */
+    z-index: calc(var(--t2-z-dialog, 60) - 1);
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    width: min(460px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid var(--t2-line-strong);
+    border-radius: 4px;
+    background: var(--t2-panel);
+    color: var(--t2-ink);
+    box-shadow: var(--t2-shadow-float);
+    font: 13px/1.6 var(--font-ui);
+  }
+  .t2-client-version-notice p { margin: 8px 0; }
+  .t2-client-version-notice strong { font-size: 16px; }
+  .t2-client-version-notice summary { cursor: pointer; text-decoration: underline; }
+  .t2-client-version-notice code { display: block; overflow-wrap: anywhere; font-size: 11px; }
+  .t2-client-version-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .t2-client-version-actions a { white-space: normal; height: auto; min-height: 36px; text-align: center; }
+  .t2-client-version-notice[data-collapsed="true"] { width: auto; padding: 0; border: 0; box-shadow: none; }
+}

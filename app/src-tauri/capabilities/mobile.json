@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "Minimal capability boundary for the Tango for Two mobile shell.",
+  "platforms": [
+    "android",
+    "iOS"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "notification:allow-is-permission-granted",
+    "allow-notification-permission-state",
+    "allow-request-notification-permission",
+    "allow-notify-humanized-reply",
+    "allow-notification-routing",
+    "allow-save-download"
+  ]
+}

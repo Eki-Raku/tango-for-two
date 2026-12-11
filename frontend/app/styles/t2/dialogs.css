@@ -1,0 +1,255 @@
+/* 公共 Dialog/Sheet 外观；交互、焦点与滚动锁由 Radix 管理。 */
+.theme-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    /* 遮罩与内容同层；新 Portal 的遮罩按 DOM 顺序覆盖旧面板。 */
+    z-index: var(--t2-z-dialog, 60);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--t2-scrim);
+  }
+
+/* 弹窗经 portal 挂在 body 下，背景只降低亮度以保持位置感。 */
+.app-viewport-shell {
+    transition: scale var(--t2-state) var(--t2-out), filter var(--t2-state) var(--t2-out);
+  }
+
+body:has(.theme-dialog-backdrop) .app-viewport-shell {
+    scale: 1;
+  }
+
+@keyframes t2-dialog-land {
+    from { opacity: 0; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; rotate: 0deg; }
+  }
+
+@keyframes t2-sheet-rise {
+    from { translate: 0 100%; }
+    to { translate: 0 0; }
+  }
+
+.theme-dialog-backdrop-custom {
+    z-index: var(--t2-z-dialog, 60);
+    pointer-events: auto;
+  }
+
+.theme-dialog-panel {
+    position: fixed;
+    z-index: var(--t2-z-dialog, 60);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(calc(100% - 2.5rem), 31rem);
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--t2-radius);
+    border: 1px solid var(--t2-line-strong);
+    background: var(--t2-panel);
+    color: var(--t2-ink);
+    box-shadow: var(--t2-shadow-float);
+    padding: 1.35rem;
+  }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-dialog-panel {
+      animation: t2-dialog-land 260ms var(--t2-spring-deck, var(--t2-out)) both;
+    }
+}
+
+/* 手机：底部抽屉，顶边墨线，从下方升起。 */
+@media (max-width: 639px) {
+  .theme-dialog-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+  /* 提高一级特异性，盖过后面 .theme-dialog-panel-wide 的桌面尺寸。 */
+  .theme-dialog-panel.theme-dialog-panel {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      transform: none;
+      width: 100%;
+      max-height: 88dvh;
+      border-width: 2px 0 0;
+      box-shadow: none;
+      padding-bottom: calc(1.35rem + var(--safe-bottom, 0px));
+    }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .theme-dialog-panel.theme-dialog-panel {
+      animation: t2-sheet-rise 280ms var(--t2-spring-deck, var(--t2-out)) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dialog-panel.theme-dialog-panel,
+  .theme-dialog-panel-wide { animation: none; }
+  body:has(.theme-dialog-backdrop) .app-viewport-shell { scale: 1; }
+}
+
+.theme-dialog-panel-wide {
+    width: min(calc(100% - 2.5rem), 56rem);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+.theme-dialog-panel-scroll {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+.theme-dialog-content-scroll,
+.theme-dialog-content-wide {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem;
+    padding-inline-end: 1rem;
+    scrollbar-gutter: stable;
+  }
+
+.theme-dialog-panel-scroll .theme-dialog-actions,
+.theme-dialog-panel-wide .theme-dialog-actions {
+    flex: 0 0 auto;
+  }
+
+.theme-dialog-icon {
+    display: inline-flex;
+    width: 2.9rem;
+    height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--t2-ink);
+    color: var(--t2-on-ink);
+  }
+
+.avatar-crop-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(calc(100% - 2rem), 31rem);
+  }
+
+.avatar-crop-dialog [data-slot="dialog-header"],
+.avatar-crop-dialog [data-slot="dialog-footer"] {
+    flex: 0 0 auto;
+  }
+
+.avatar-crop-stage {
+    --crop-handle-size: 28px;
+    --crop-gutter: calc(var(--crop-handle-size) / 2 + 2px);
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: var(--crop-gutter);
+    display: flex;
+    justify-content: center;
+    border: 1px solid var(--t2-line);
+  }
+
+@media (any-pointer: coarse) {
+  .avatar-crop-stage { --crop-handle-size: 44px; }
+}
+
+@media (max-height: 480px) {
+  .avatar-crop-dialog.theme-dialog-panel {
+    --crop-dialog-chrome: 14rem;
+    gap: .625rem;
+    padding-block: .875rem;
+  }
+}
+
+.avatar-crop-stage .ReactCrop {
+    min-width: 0;
+    /* ReactCrop 读取这两个变量；实际命中区和同源留边一起缩放。 */
+    --rc-drag-handle-size: var(--crop-handle-size);
+    --rc-drag-handle-mobile-size: var(--crop-handle-size);
+  }
+
+.avatar-crop-stage .ReactCrop__child-wrapper > img {
+    display: block;
+    max-width: 100%;
+    max-height: clamp(3rem, calc(100dvh - var(--crop-dialog-chrome, 17rem)), min(52dvh, 32rem));
+    width: auto;
+    height: auto;
+  }
+
+.avatar-crop-stage .ReactCrop__drag-handle {
+    background: transparent;
+    border: 0;
+    touch-action: none;
+  }
+
+.avatar-crop-stage .ReactCrop__drag-handle::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    background: var(--rc-drag-handle-bg-colour);
+    border: 1px solid var(--rc-border-color);
+    pointer-events: none;
+  }
+
+.avatar-crop-stage .ReactCrop__drag-handle:focus-visible {
+    outline: 2px solid var(--rc-focus-color);
+    outline-offset: -2px;
+  }
+
+@keyframes t2-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t2-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes t2-dialog-zoom-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes t2-dialog-zoom-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.96); } }
+@keyframes t2-sheet-in-right { from { transform: translateX(100%); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+@keyframes t2-sheet-out-right { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0.4; } }
+@keyframes t2-sheet-in-left { from { transform: translateX(-100%); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+@keyframes t2-sheet-out-left { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0.4; } }
+@keyframes t2-sheet-in-top { from { transform: translateY(-100%); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+@keyframes t2-sheet-out-top { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-100%); opacity: 0.4; } }
+@keyframes t2-sheet-in-bottom { from { transform: translateY(100%); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+@keyframes t2-sheet-out-bottom { from { transform: translateY(0); opacity: 1; } to { transform: translateY(100%); opacity: 0.4; } }
+
+.t2-overlay-backdrop[data-state="open"] { animation: t2-fade-in 180ms var(--t2-out) both; }
+.t2-overlay-backdrop[data-state="closed"] { animation: t2-fade-out 150ms ease-in both; }
+.t2-dialog-surface[data-state="open"] { animation: t2-dialog-zoom-in 240ms var(--t2-spring-deck, var(--t2-out)) both; }
+.t2-dialog-surface[data-state="closed"] { animation: t2-dialog-zoom-out 150ms ease-in both; }
+.t2-sheet-surface[data-side="right"][data-state="open"] { animation: t2-sheet-in-right 260ms var(--t2-spring-deck, var(--t2-out)) both; }
+.t2-sheet-surface[data-side="right"][data-state="closed"] { animation: t2-sheet-out-right 160ms ease-in both; }
+.t2-sheet-surface[data-side="left"][data-state="open"] { animation: t2-sheet-in-left 260ms var(--t2-spring-deck, var(--t2-out)) both; }
+.t2-sheet-surface[data-side="left"][data-state="closed"] { animation: t2-sheet-out-left 160ms ease-in both; }
+.t2-sheet-surface[data-side="top"][data-state="open"] { animation: t2-sheet-in-top 260ms var(--t2-spring-deck, var(--t2-out)) both; }
+.t2-sheet-surface[data-side="top"][data-state="closed"] { animation: t2-sheet-out-top 160ms ease-in both; }
+.t2-sheet-surface[data-side="bottom"][data-state="open"] { animation: t2-sheet-in-bottom 260ms var(--t2-spring-deck, var(--t2-out)) both; }
+.t2-sheet-surface[data-side="bottom"][data-state="closed"] { animation: t2-sheet-out-bottom 160ms ease-in both; }
+
+/* 窄屏的全宽记忆详情始终留在视口内，关闭按钮在进场时也可触达。 */
+@media (width < 40rem) {
+  .t2-sheet-surface.memory-detail-sheet[data-side="right"] {
+    inset-inline: 0;
+  }
+
+  .t2-sheet-surface.memory-detail-sheet[data-side="right"][data-state="open"] {
+    animation: t2-fade-in 180ms var(--t2-out) both;
+  }
+
+  .t2-sheet-surface.memory-detail-sheet[data-side="right"][data-state="closed"] {
+    animation: t2-fade-out 150ms ease-in both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-overlay-backdrop,
+  .t2-dialog-surface,
+  .t2-sheet-surface { animation: none !important; }
+}

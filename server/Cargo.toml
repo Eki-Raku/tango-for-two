@@ -1,0 +1,29 @@
+[package]
+name = "t2-server"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "matched-path", "query", "tokio"] }
+base64 = "0.22"
+jiff = { version = "0.2.43", default-features = false, features = ["std", "serde", "tzdb-bundle-always", "tz-fat"] }
+jiff-sqlx = { version = "0.1.1", features = ["postgres"] }
+reqwest = { version = "0.12.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10.8"
+sqlx-core = { version = "0.8.6", default-features = false, features = ["_rt-tokio", "_tls-rustls-ring-webpki", "json"] }
+sqlx-postgres = { version = "0.8.6", default-features = false, features = ["uuid", "json"] }
+subtle = "2"
+tokio = { version = "1.43.0", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+t2-rules = { path = "../rules" }
+thiserror = "2.0.11"
+uuid = { version = "1.13.1", features = ["v4", "v5", "serde"] }
+
+[dev-dependencies]
+syn = { version = "2", features = ["full", "visit"] }

@@ -1,0 +1,50 @@
+@layer components {
+  .t2ds-focus:focus-visible {
+    outline: none;
+    border-color: var(--t2-accent);
+    box-shadow: 0 0 0 3px var(--t2-focus-ring);
+  }
+
+  .t2ds-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    padding: 2px;
+    border-radius: var(--t2-radius-pill);
+    border: 1px solid var(--t2-line-strong);
+    background: var(--t2-surface-1);
+    cursor: pointer;
+    transition:
+      background-color var(--t2-motion-fast) var(--t2-ease-out),
+      border-color var(--t2-motion-fast) var(--t2-ease-out);
+  }
+
+  .t2ds-switch[data-state="checked"] {
+    background: var(--t2-accent);
+    border-color: var(--t2-accent);
+  }
+
+  .t2ds-switch:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .t2ds-switch-thumb {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--t2-radius-pill);
+    background: var(--t2-surface-3);
+    box-shadow: 0 1px 2px #00000024;
+    transform: translateX(0);
+    transition: transform var(--t2-motion-fast) var(--t2-ease-out);
+  }
+
+  .t2ds-switch[data-state="checked"] .t2ds-switch-thumb {
+    transform: translateX(16px);
+    background: var(--t2-on-accent);
+  }
+}

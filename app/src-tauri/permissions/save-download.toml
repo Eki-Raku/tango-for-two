@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-save-download"
+description = "Allows the main window to save a download to a user-selected file."
+commands.allow = ["save_download"]

@@ -1,0 +1,3405 @@
+{
+  "schema": {
+    "src/changes_schema.sql": "3a6799a4f630099ceb9d65488634527c03c48d66b1c26856aeab6391249a435b",
+    "src/schema.sql": "44099f981f01eb12195966d69eb5cc1acfa4f9777f919641a40468c7c8e2cb9f",
+    "src/search_schema.sql": "68e1386da5b7e828a68e7ef31641e8c5c633ffa8570365f8dd5177898a0f5d3f"
+  },
+  "queries": {
+    "006b83546961f31b382457e754e116d07a65b124e0ece18368a817495084fbfd": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "03a69b0076780056f92dd9bc994e01a82ec9a16f1b3c2e6da71f92abf50404a3": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "03b1d8fedf9c092eaec4d11673b88839a80e06860f6fb161d824eca7987b6887": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4",
+        "INT8",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "name",
+          "TEXT"
+        ],
+        [
+          "preview",
+          "TEXT"
+        ],
+        [
+          "expires_at",
+          "INT8"
+        ]
+      ]
+    },
+    "03f80ea4aab7808348b0ae370fae8c3b3ab872cbbf60863ebd334dc157364e32": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "INT4"
+        ]
+      ]
+    },
+    "041c3f6a0e0d21592bcbf1c14485c3fb504b31ef26dd4364998eb3859e011174": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "044956bddb7e4e8959973f287e8363aa8a92936c9a1fbc9bb7db2c167ff124fd": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "052c268c24cd088f73ae80b37b00bc96bf3c31cd813f7d6b10c705654a4bf099": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "JSONB"
+        ],
+        [
+          "case",
+          "JSONB"
+        ]
+      ]
+    },
+    "07587ca4896666499cf2cca84a1cd5cda19abeb784c3a37a58c02e1608ae0dac": {
+      "parameters": [],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "07ab85ec5e2e34d75cac2386afe4cd7be58373a7b66cd1a7fff7bcb0d39473aa": {
+      "parameters": [],
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          "VOID"
+        ]
+      ]
+    },
+    "07ea89577856726e71c11239bb24e5ba8fead3133cd2babd94b0c59cee41f445": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "08341586891c170299a296fdebcef63e0fff3e46955cb0e6a64dd00d8ce55d1f": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "JSONB",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "0b4cfa64942f5cdb51976788d426aaa86bee5b3bce85c1dc77e06c12b94d6ecf": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "0d21d49e3586c7eee47b5170f631a1efcd0f57c290b2d90cb2d88b6a8a16aeaf": {
+      "parameters": [],
+      "columns": [
+        [
+          "version",
+          "INT4"
+        ]
+      ]
+    },
+    "0d4fccca730fe0e003a395ee3852b3c56c3befb963a889c155f4566c262d9378": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "speaker",
+          "TEXT"
+        ],
+        [
+          "?column?",
+          "JSONB"
+        ]
+      ]
+    },
+    "0d697567a37f79dfad12b3b12b6bc545745c8f882e8a559fd2dc56e30b35f32f": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "0f9d6d9e7f6899ce345f077ebcd5b47c4b048063586ecd127f61fd1c18858086": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "105829bcb598188d9deef6f6ec0e1a41ee57f669a5a19314511f91bbc1edffa5": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "115f434da69f88bf3b5a38a53e5891fb23c38f25cd2c32b4787f52312886022b": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          "VOID"
+        ]
+      ]
+    },
+    "11a37ff34e001f1b2ce6c985260b8948dcd176bb4752d241fc17abf4014438ca": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "11d427abc63ef100cfafb193d2df524f83d07d9c283b99ce3cafb5c31b1d8378": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "1219f801bbfff4edff5433b89c412c4542d31472a48b6155d667370e7669253b": {
+      "parameters": [
+        "TEXT",
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "1266f1d004ba47d1f6494f075d11da99d64f69fb7b705539c75b49d7dc86f71c": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "boundary_version",
+          "INT4"
+        ],
+        [
+          "allow_intimate_relationship",
+          "BOOL"
+        ]
+      ]
+    },
+    "127925725153c64390c406db2e70a40275ba7de0bd7206e8eff1a9632a37bdaf": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "facts_epoch",
+          "INT8"
+        ]
+      ]
+    },
+    "1373cf50877ffe476ec8382c16b40c4dbd2568dae67eb3e266fd9527a11a957a": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "digest",
+          "TEXT"
+        ]
+      ]
+    },
+    "13cff1ba9f981b9fe7e4e1c4fc89444c137342f283fffcfab0c4dfbd2257ffe7": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "1488c30fedad8bc48c87140900e8f2e0a562c517b718e1b461e98892c172bc0f": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "TEXT",
+        "JSONB",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "16dc6f4eb6772bfca0d8836bfbc1db2fb3d7133af581e3011878fc0a9a5e23a9": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "facts_epoch",
+          "INT8"
+        ]
+      ]
+    },
+    "17d07a9b1c5b45b6a93e13b87615897b4659da61a84e7a955e6c7e4cdc5e9f51": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "key",
+          "TEXT"
+        ],
+        [
+          "data",
+          "JSONB"
+        ]
+      ]
+    },
+    "17fbd710e1232c727705a775c9cf70caa7f933a66c497f1c0443a101ad02f760": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "183df3d29304f8447b4559ea42f25e47d246c6f1e6c826319842e804fbd45e36": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "19a921d89c5da9dd4523cc5a1fab6819ea616c28e4746b4cd768081eaed186f4": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "1af98bb3584c22ee3a0ece715d05574ab15e1b7fe6a6bb57eb626e005d73e9b3": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "1b3283da1eac0dcc5003ecb7be1cff3b26161b176d68b83caa292655e01de157": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB",
+        "INT8",
+        "INT2",
+        "INT2",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "cursor",
+          "INT8"
+        ]
+      ]
+    },
+    "1b341a0727cb8c22cc7ac73540006b0b4e0c8c4740b289ab768e4436f81f53be": {
+      "parameters": [
+        "UUID",
+        "UUID",
+        "TEXT",
+        "JSONB",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "1eb543ab2a2a27fd96f92df6bdf654d28db8fb300a5fefe2ad054eee9dc6336e": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "BOOL"
+      ],
+      "columns": [
+        [
+          "coalesce",
+          "INT8"
+        ],
+        [
+          "case",
+          "INT8"
+        ]
+      ]
+    },
+    "1f4b8d2aea7116198da9c4e4bc68b737614624a489232c650939fba43d0d8c72": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "cursor",
+          "INT8"
+        ]
+      ]
+    },
+    "20b731e70d279acfefa016e75de07cd7cd3208a779b4bf5119c55adc611503f7": {
+      "parameters": [
+        "TEXT[]",
+        "INT4",
+        "INT4"
+      ],
+      "columns": []
+    },
+    "21322b7d31fc5a5c99c6479e2c8fe2585ba2e55af1ba1d8ee48e54daed9d4c1d": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "interest_revision",
+          "INT8"
+        ],
+        [
+          "timezone",
+          "TEXT"
+        ],
+        [
+          "to_char",
+          "TEXT"
+        ],
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "22b413167b73ef2fdadcdb0a539c8b8f385af8f8dd4d0fbb5e6b9155460ef6ee": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "BOOL",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "22d91a81c312b1aa11b2b2858d363063eadac915e3a49ecc541a96c0b9426d6d": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "230cad6c3e501b1c24588544c3cd22fb8e2f02ada86305fd0c3075bc2a10d4c1": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "FLOAT4[]",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "2330ac443298fea44cd49739d1c699b39463cd7c3a5c17c3364870bf855afc5b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID[]"
+      ],
+      "columns": []
+    },
+    "23acf73716e6d30d262c652c7f688c7fc259122745a632a3d24f97bfcc6a0485": {
+      "parameters": [
+        "UUID",
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB",
+        "INT4"
+      ],
+      "columns": []
+    },
+    "2420520d3c02d3fa79aada84d5017597f2515365f8da9de4dcaafdb848559186": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "TEXT"
+        ]
+      ]
+    },
+    "25fa0f09fb898401a7ca1fb81b996608cc1e8ef1bba21c33d066133edd2d4468": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "2685d46490744f3f98718ca79a9a8f7c14628e09483b90831d151f99f561a983": {
+      "parameters": [],
+      "columns": [
+        [
+          "now",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "2760276107972811210459fdedf0c46aad0897be963ca10fa0d1892c9bd50034": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "count",
+          "INT8"
+        ]
+      ]
+    },
+    "2bb5e2e30e06ce8ae2f01f591b580fc74346cda0d50d63555555a3c7fb5a1f3d": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "2c31c0babed107d39f75bff23f41f02f68237d9192058e841e6051b6211c1f80": {
+      "parameters": [
+        "TEXT",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "2c9630f50d811f5ca72b8f8e2c3c30c2211b39390f9c08484cc5b403bb25f01c": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "sticker_id",
+          "UUID"
+        ]
+      ]
+    },
+    "2e0eef99e49367925c864809cb37a908e7f9c65d5b576b21bbb1faaa2882aa7a": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT[]",
+        "TEXT[]"
+      ],
+      "columns": [
+        [
+          "source_key",
+          "TEXT"
+        ],
+        [
+          "embedding_model",
+          "TEXT"
+        ],
+        [
+          "embedding",
+          "FLOAT4[]"
+        ]
+      ]
+    },
+    "2f0eb32d2c08fbba56e7c7704ad6ef968131589b6729ded23664d060a04f6749": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "left",
+          "TEXT"
+        ],
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "2f27b9bf299c6d859dd92224975acc6aed98501cf1fc936aa5b91d2beaa3a312": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "327f57c4f4c9d04395fd7ec1410ac26061a07e323d00c151fffd290927dccdd3": {
+      "parameters": [
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "328bd4004457a658065a4446cdab2b4b20554b6ec8bd14634fa824fdaf5e539d": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT8",
+        "INT8",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "35582753a34068557634ccbf9152dc06b884742b9dd915c1be1e39637398e2a3": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "DATE",
+        "DATE",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "today",
+          "DATE"
+        ],
+        [
+          "timezone",
+          "TEXT"
+        ],
+        [
+          "revision",
+          "INT8"
+        ],
+        [
+          "facts",
+          "JSONB[]"
+        ],
+        [
+          "diaries",
+          "JSONB[]"
+        ]
+      ]
+    },
+    "36a0d637cb2f5d251fa80f5da71f8b0cdbb576c8e84d7c852dc07820457207c3": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ],
+        [
+          "turn_request_id",
+          "UUID"
+        ]
+      ]
+    },
+    "3787b392a127e2ff58dbc5040109555c833fffca90df367edbb26c51e0268095": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "37ca686542aa9bd933af39fc4b67b121ba54b085497c6cd79ddd182df452ca69": {
+      "parameters": [
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "37f86a1ffc4470eb207880ddde5adaa4f9c64dbb721391a76a8e1ad1408ee32b": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "3890270c28551d35f6cf409c14af589be4bb0f54371b8ec897d9a646a0045cf6": {
+      "parameters": [
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "model_payload",
+          "JSONB"
+        ]
+      ]
+    },
+    "39cd18b26b0af17ba69feb30b952c0148b9f043a3e7bf3eab3fb16d85cf46389": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "media_revision",
+          "INT4"
+        ]
+      ]
+    },
+    "3af718589d8e71acd957a2984251344160f584d197dd668cbdb6957af45c231c": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "3b8d9f58c68f1b108d6b36c4f10b61dfc5e8e05ee73b67fbaee79665cf238f73": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "3f0845b6e386887e4dc103653cc5ce6fd76eba3fef522bb418c9608dfbf6223e": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TIMESTAMPTZ",
+        "TIMESTAMPTZ",
+        "TEXT",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "count",
+          "INT8"
+        ]
+      ]
+    },
+    "3ff5e6304ef0754f48384f8b9b26a721ed8e258e11a07f77d0f4dc6eed346608": {
+      "parameters": [
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "cursor",
+          "INT8"
+        ],
+        [
+          "?column?",
+          "JSONB"
+        ]
+      ]
+    },
+    "41566b6551ce57953be0d6565335d6e812692e31209c3e9b587149448c61c7e6": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "turn_request_id",
+          "UUID"
+        ],
+        [
+          "native_shared",
+          "BOOL"
+        ],
+        [
+          "device_chat_session",
+          "TEXT"
+        ]
+      ]
+    },
+    "431001f2b6f045c2e82be3a945cc47aab380575c1f598bdbff4813aff1f31d5c": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "name",
+          "TEXT"
+        ],
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ]
+      ]
+    },
+    "436858108c1a5bbf9c14214091ff6532e00a055123a2f87215877f961f881c5b": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "profile",
+          "JSONB"
+        ]
+      ]
+    },
+    "447d8ea6123e834bb174c771b904368d87cde0ee8fede6a2c40beca5c35c165e": {
+      "parameters": [],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "465c38a03dadfcb2de7f26b086e7144ffff6a6d1ae44c26767745fe43806a915": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "468c091cb0425f01b2b9efabfaace2a31d87e84c8efb7cc4fca855ecf49deecc": {
+      "parameters": [],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "scope",
+          "TEXT"
+        ],
+        [
+          "asset_id",
+          "UUID"
+        ]
+      ]
+    },
+    "491b20ed5b5c89710c336054477e7b4cb4392a6e7abab0ce2450d59f67ebdeae": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "BYTEA",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "492f62dc7da05b34261e7070c0fa535f7ff6ce6cef7c488d411f7374e29e185c": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "facts_epoch",
+          "INT8"
+        ],
+        [
+          "native_shared",
+          "BOOL"
+        ],
+        [
+          "allow_intimate_relationship",
+          "BOOL"
+        ],
+        [
+          "local_now",
+          "TIMESTAMP"
+        ]
+      ]
+    },
+    "49326a4f0719431a1b9695b9d67d6749277007fee005b0aa2845512d87269dfa": {
+      "parameters": [
+        "UUID",
+        "UUID",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "4d45f76f5b21379191c3a6c982991f0b37d4c69e644b58b4db0a3cf59c24d4c2": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4",
+        "BOOL",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "local_day",
+          "DATE"
+        ],
+        [
+          "revision",
+          "INT4"
+        ],
+        [
+          "kind",
+          "TEXT"
+        ]
+      ]
+    },
+    "4da2205f2b017abb8fd5a39da35e060ba5ee78f589d023078d6fc1aa6bd6d506": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "4f555ea4a725f690dc3de41b88c00378b932c20073d35a5414aa77c48ad9ad44": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "5056468ba8dc602089a22121c95987ce84617d719e076c8ebd3ac67397651e19": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "5095f511211387392b3c913576b76f71251daa26e4b848c6cd1274eb444398f5": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "asset_id",
+          "UUID"
+        ]
+      ]
+    },
+    "50da4c3766764ce71a2617f25528c7b0a11b7d2abe539913baf1bf54ecd2e257": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jpeg",
+          "BYTEA"
+        ]
+      ]
+    },
+    "50f6e6f8e5dcd9e4ccfdc639e07eca29702ad1e48b1e53ba98271c58b13e3289": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "fact_id",
+          "UUID"
+        ],
+        [
+          "revision",
+          "INT4"
+        ],
+        [
+          "kind",
+          "TEXT"
+        ],
+        [
+          "body",
+          "JSONB"
+        ]
+      ]
+    },
+    "515aab76ec8337445d9e04516535c5c113d105f87e81fddc090e492bd63b6d15": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "INT8",
+        "BOOL"
+      ],
+      "columns": [
+        [
+          "array",
+          "JSONB[]"
+        ],
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "51f40972c758cad795219e0ddddd147793d54c572a6626e2965b8a9b6ef1dda9": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "539b716e30335efa6c3d78213a68b7ba4a51cdbe037be9dd8c43d366e37202c4": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "53e81e9fcac7344354bb5811a6e201b32d5fb5429f15d01d2d789558458945be": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "BOOL",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "55395308227ed6e30e38e7606ef87c0b6919c5ce6ec3093ab601e0244ba665d8": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "asset_id",
+          "UUID"
+        ]
+      ]
+    },
+    "57146b720cef3010d5a52d0f294bb76774a38b955c385cb78f079511073b8ea0": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "5737db081191d59bdb3752783327a4fe6c758fbb8b54051c3d75d19d0c1f3481": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "INT4",
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "5861d7b4286de0ce2d28d1449db39445edcd0a40032879f079e8d8a6a4913965": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "local_day",
+          "DATE"
+        ]
+      ]
+    },
+    "586f1d4a303b03992e2d5bb87eba45f2cbeebaab536321d238e705235c6dd768": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4",
+        "INT4",
+        "INT4",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "request_id",
+          "UUID"
+        ],
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "prompt",
+          "TEXT"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "detail",
+          "TEXT"
+        ],
+        [
+          "finished_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "590983ab1b1bebdca54137ed821ac03c1a316385d1b5afb06a294972cbab6462": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "request_id",
+          "UUID"
+        ]
+      ]
+    },
+    "5bf7a6c773b1c00bead233c28259db8dfe26cd8c84b2a02f958569f75de385fa": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "background_enabled",
+          "BOOL"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "timezone",
+          "TIMESTAMP"
+        ]
+      ]
+    },
+    "5cb76f87b808ede07d7e5babb2b6e6e9807d23d98422ee33d1fa4a99e564b09e": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "5e0dd7c67444ec19db89d4d670fd78bb3bad5fa3c4c0b0a22068b9d9f007f21b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "5e11e637266f860154e958c008eeae7d2dcade8e14ed4919d33f6097c8de9666": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "timezone",
+          "TIMESTAMP"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "profile",
+          "JSONB"
+        ]
+      ]
+    },
+    "5e293b5375910813cc60157f6330e9e93d149a5e43748621ed69fa70807d5ce9": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "5e74fefa6126cee17208f961f12f464fd5376c9aed4d0947e3641126f5397241": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "section",
+          "TEXT"
+        ],
+        [
+          "item_key",
+          "TEXT"
+        ]
+      ]
+    },
+    "5e80625d32c20bb0d155f0bd0a13bfcde4bae277784f158ba075ff640c894c16": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "5fb6c1af51937a5a9570d7a41cc3a119fc7da7e96f87f1dce5e44853252173be": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "facts_epoch",
+          "INT8"
+        ]
+      ]
+    },
+    "60d6180d6c37f195c03a372e0ce60705a367ae43965fe7d3e686efdb4d7d2570": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "622c71a498cb1bec6192543ad3dc742c92abdbe265e4a769a15d37604d8dabc2": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "63b1b9dea6172c89c7c13b0d7bfb79d00208d6935f56a0116b95c11b9f18ec13": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "request_id",
+          "UUID"
+        ],
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "prompt",
+          "TEXT"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "detail",
+          "TEXT"
+        ],
+        [
+          "finished_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "6405c2f360d439fc9f41b97dcb22baec84d060a04507b205d6b40f45e8375fba": {
+      "parameters": [
+        "TEXT[]",
+        "TEXT[]",
+        "INT8[]",
+        "BOOL",
+        "UUID",
+        "INT4"
+      ],
+      "columns": []
+    },
+    "6676474e74224ac9a6277caf505317212f7832b069ac970b2dfc98cf8a9a9017": {
+      "parameters": [
+        "INT8"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "67158de54497208f90edeb9d3d408448fe7832a53ad6c96b6f564c580e41546e": {
+      "parameters": [
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "6835228cd79bf7b6bac14bc9f32e5b5c4896e1a7c24f77a4f4bc039e83d94a11": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "asset_id",
+          "UUID"
+        ]
+      ]
+    },
+    "688e30ae318b7715b4fd58ce72932d25e0f24c1bdb5005f2bb8a6fd49318362a": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "JSONB",
+        "INT4",
+        "BOOL",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "6894f193847bb843bdd19488dd348899c6b3f8a76fb6647a8e0c4811b9b711a1": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "69d1b80c5196ed2704f657b02a6a20b713e727b7c06ba9f1cc5d190c9a82ec4e": {
+      "parameters": [
+        "TEXT",
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "6b55935978605947b69dade69ef025329b0a25ee89ce35887fb2c7ff8fcb9d2f": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "context_revision",
+          "INT8"
+        ]
+      ]
+    },
+    "6bb4be281458d8db5c6a781309d08947ec05cab906629494ac7e283fea9041ad": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "coalesce",
+          "INT8"
+        ]
+      ]
+    },
+    "6ca636e06926a144c88ac67730e4740262d734013f7fc888870abd1136cf0c6e": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "avatar_requests",
+          "UUID[]"
+        ],
+        [
+          "model_requests",
+          "UUID[]"
+        ],
+        [
+          "retained_sticker_asset_ids",
+          "UUID[]"
+        ],
+        [
+          "released_sticker_asset_ids",
+          "UUID[]"
+        ],
+        [
+          "released_role_sticker_asset_ids",
+          "UUID[]"
+        ]
+      ]
+    },
+    "6d065a31781b24841a79af4d53e089aefe86896941526b97167d9c796fd78d05": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "6e6e7975c1b01b96a7db6d3c88c8dc81f4ce64f7e3c57fe3492f7d3d1b8feaa2": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "request_id",
+          "UUID"
+        ],
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "prompt",
+          "TEXT"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "detail",
+          "TEXT"
+        ],
+        [
+          "finished_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "6ea4a74cee6e14813ca85f4cc3b2af124c8fe9cfa74808110fe5aa7bf9fc92ef": {
+      "parameters": [],
+      "columns": []
+    },
+    "70b257df37fd180adc29c4263af2e91f08f186b040f5b14ad371ad682e415de5": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "TEXT"
+        ]
+      ]
+    },
+    "73d86f6915c5b44a52fa13a502697bbb0317633a5286179884d8af53f6d731be": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "7513942af385e77908de6082ca2ea98f2bdb52a7ae55392b4d925cf6c633d641": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "751efccb0397ecd0cab94939bcac0c60fd5dff83d799f574ebe9777adc1b1533": {
+      "parameters": [
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "model_payload",
+          "JSONB"
+        ]
+      ]
+    },
+    "76beb2d384637ba4e798b88508091148ff414b9c61dade3c7e233635bf8c9750": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": []
+    },
+    "791f2011b72186ac40c33edecffc1cefd332b381fe36b61e5b58667bc46a9b20": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "794a5dc4d38504e632a09d5c0bd9f7eb3e040e4a221e7463811ab9d3974c8bdf": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "7a89b1b55ab311ecc39d393bd57310d189a16a161c03d17dacab4c4b5270468d": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "7b270fd9db0be77ffc5a37fb061f615371bde9b5474c06657c71d8de426a0f34": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "7e1280021805132d43e692f096e47f6ee57d38d917b273f9eaaba14174bcc4f3": {
+      "parameters": [],
+      "columns": [
+        [
+          "version",
+          "INT4"
+        ]
+      ]
+    },
+    "7ee905fd84eba95209246263fff7ee1cb150d74d4f48b42743fedf1ad60a1e94": {
+      "parameters": [
+        "TEXT",
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "7f91356355e6a1fc5b6eee3ed394ff9c5deb692fcc8d96e90b5166624315ba5d": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "80f3f2dbaed2f9d39185b1ae80432a608df3cade5292058cafadd86205cecddf": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "INT8",
+        "BOOL"
+      ],
+      "columns": [
+        [
+          "array",
+          "JSONB[]"
+        ],
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "8307d64efc56b9dfa4f35c2c4897844c6e390f083704031cf6b07c6ada3100dd": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4",
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "count",
+          "INT8"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "?column?",
+          "TEXT"
+        ],
+        [
+          "finished_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "8323a03a0866715dcbaff1f39a58fcdc3d85bbaabeafb4eddbbe7efc86b64a84": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "8355ada2e582ea1001afd13f05a8cf5d80b5d8aed5ede2d5436d3406835e1974": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4",
+        "UUID",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "facts_epoch",
+          "INT8"
+        ],
+        [
+          "coalesce",
+          "BOOL"
+        ],
+        [
+          "timezone",
+          "TIMESTAMP"
+        ],
+        [
+          "?column?",
+          "BOOL"
+        ]
+      ]
+    },
+    "847a51c936018cf4f8d5e3cd48948d88c6b278373d6650e4df22c16449c13483": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "86b066a27602536c76ad9d6e02d165f7de7e705d008e92d7ae24970da6b780c2": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "facts_epoch",
+          "INT8"
+        ],
+        [
+          "timezone",
+          "TIMESTAMP"
+        ]
+      ]
+    },
+    "8914cbbe80224834c4f4998f8632c351911c4369242d9d70904b5e9e35c688e8": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "segments",
+          "JSONB"
+        ]
+      ]
+    },
+    "8b1c52354dcde479ac6f6857f55b7e8363eebc4d024504382fa7970806ba2baa": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "JSONB",
+        "BOOL",
+        "TEXT",
+        "BOOL",
+        "BYTEA",
+        "BOOL",
+        "INT8"
+      ],
+      "columns": []
+    },
+    "8be5243dbd3e4b8f8ff98a32e4e5bed555d0404bac1bf6e7d30e26bd20dd8377": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "8c2e8a87630cb7237e4ef702a74713b5f1f26d999f4f7043ad3a2a591662a327": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "8c7ffaf3485a9dc28076b251f681a840a932b10b28d2f89105a84a70ec4ee128": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "JSONB"
+        ]
+      ]
+    },
+    "8e14feef2a76094ccf19d0c3bcc202e770be7d02cd57c1b6c7bebb80df95984e": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ],
+        [
+          "same_input",
+          "BOOL"
+        ]
+      ]
+    },
+    "933e52eb01c7cb39c67d2dbc2e506dd9a33c615d49d39bf56affb79ca08cd54b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "941194baf0cffb380fba891addaa72eaf21f0ace4084965c4f7888572f188265": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "mode",
+          "TEXT"
+        ]
+      ]
+    },
+    "9572ce07992ce343480374035e8bae75cdfcf08f419e4740352f9447f0a3a617": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          "VOID"
+        ]
+      ]
+    },
+    "9745c6f95134b6c5a207e8a4bd957de6b1120291002e7d13f78f1b825e6ddb28": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "uuid",
+          "UUID"
+        ]
+      ]
+    },
+    "9886b02f55b1a4a87afe14629b1c79c53810e44c37d11d773d52a419fd53e4cb": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "JSONB",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "9a32be40ebc28c06047ed8436c1647aca597d64bc1470146ae261a534732637d": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "9a5ee6401828905532b33b2fbe927f22da2a58f7610101b880fcc0c35517d38d": {
+      "parameters": [],
+      "columns": [
+        [
+          "?column?",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "9af04ea465d9cd4854385d7d88b24179682036e445291898655292326edb00ef": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "avatar_asset_id",
+          "UUID"
+        ]
+      ]
+    },
+    "a065745f0ae1419d1b94b30c6779c9f24abd53394ba6bb831f7ff1e15e373dba": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE",
+        "DATE",
+        "BOOL"
+      ],
+      "columns": [
+        [
+          "source_key",
+          "TEXT"
+        ],
+        [
+          "source_revision",
+          "TEXT"
+        ],
+        [
+          "day",
+          "DATE"
+        ],
+        [
+          "text",
+          "TEXT"
+        ],
+        [
+          "kind",
+          "TEXT"
+        ],
+        [
+          "source_versions",
+          "JSONB"
+        ]
+      ]
+    },
+    "a268827e5c0fa2efe6d51293e7cfe3398ea83a69d075bdda6f0b5b68594a64f0": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "INT4",
+        "BOOL",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "local",
+          "TIMESTAMP"
+        ],
+        [
+          "timezone",
+          "TEXT"
+        ],
+        [
+          "revision",
+          "INT8"
+        ],
+        [
+          "entries",
+          "JSONB"
+        ],
+        [
+          "blocks",
+          "JSONB"
+        ]
+      ]
+    },
+    "a274d3f945121c5cb6dfa1554dcc86d6d72d3f2c0139d69a5d26eaf832c95284": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "JSONB"
+        ],
+        [
+          "count",
+          "INT8"
+        ],
+        [
+          "coalesce",
+          "INT4"
+        ]
+      ]
+    },
+    "a32917fdd1b28c77603d64a0f12e143b2357ef787e08cea23508f3df01d29797": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "a373fce6bd4681da1af3c3fa7aacfe23790265f232be6005dee08c63090b195c": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "item_id",
+          "UUID"
+        ],
+        [
+          "section",
+          "TEXT"
+        ],
+        [
+          "item_key",
+          "TEXT"
+        ],
+        [
+          "summary",
+          "TEXT"
+        ],
+        [
+          "private",
+          "BOOL"
+        ]
+      ]
+    },
+    "a530cdc40a50f056cb59d41637528452e4e1e05cdefa4687985317040e81c531": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "INT4"
+        ]
+      ]
+    },
+    "a7e745dbccc9988878258f5ee19354e60a3af9b8c925c6827fecc2695bb604a3": {
+      "parameters": [
+        "UUID",
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ]
+      ]
+    },
+    "ac2e596a93c3200629973679f51a00373125fb594c1d100f6668a4a22df41849": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "ad45594a0645d139a6dba4146509a471cc5b6498d334a084edd94ff4f3d50731": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "body",
+          "JSONB"
+        ]
+      ]
+    },
+    "ad45b5716624feb329e7282cd58554cae6a80f89cd4e68d5d551a1877f2c1822": {
+      "parameters": [
+        "INT8"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ]
+      ]
+    },
+    "add7334315e0f9e1010a3e841d81f75731f04ae986145bc8e943d5b69e885370": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "ae848bf3f5dd4015bfcf097f4e699cfb1f9045f0c6aaf356bd6b634f6a31998f": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": [
+        [
+          "turn_request_id",
+          "UUID"
+        ],
+        [
+          "payload",
+          "JSONB"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "reason",
+          "TEXT"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "aea825ccdb0a4fec9d41dad5cd7824a5c99c7228244f02967594c98fd318d9dd": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "af9090595af5c9949d6caa8db391db775c4f18096a211e6bce4f1755d9ceaa9d": {
+      "parameters": [
+        "UUID",
+        "UUID",
+        "TIMESTAMPTZ",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "b2679b294858c9cc5ff1fe9536f0f95c3b30dd4aa48e6c910f85183185ab776f": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "BOOL"
+      ],
+      "columns": []
+    },
+    "b281551c3b0f347ab5e7844cebfe38ae75f9d56dc0065fe1c2b7b5322c643b40": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TIMESTAMP",
+        "TIMESTAMPTZ"
+      ],
+      "columns": []
+    },
+    "b40b6b55a01ebbb44485f93e5fa8eee752f25de0e9f35074385e58dc5a5b56cd": {
+      "parameters": [
+        "TEXT",
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "b6724147e81ef9a4382927392791cff2dfc68008e518402555c35d83867ad933": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "request_id",
+          "UUID"
+        ]
+      ]
+    },
+    "b8554001e239a5cbcfe234df3a185dbb3b4f51a8d959f1139cef9fb0f99e61fa": {
+      "parameters": [
+        "TEXT",
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "bab1f1556b623ce8c0cab1a2a4b35810492776455fdc08b2e89ba5784ceb4b6c": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "UUID[]",
+        "UUID[]",
+        "UUID[]",
+        "UUID[]",
+        "UUID[]"
+      ],
+      "columns": []
+    },
+    "bc8dbcc424821394c7467bcede56778b7abb0bb80a279faa6c643716b7cc5616": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "segments",
+          "JSONB"
+        ]
+      ]
+    },
+    "bd060cab7798264e37a5b0c9270e1e60e2887cd972e16c2e45e9cb0191d0c88e": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "grant_revision",
+          "INT4"
+        ]
+      ]
+    },
+    "bd7eb617bcafe4307461869ecc34d5d41ae0153a38e58883c7a7e546524da016": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "bde57e6b8d0870a2b00ad140ef4143b7400477edeee73179608ec6db5f218834": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "c2042c558d3e54a0e5200b6e4d5b5ed0ad9f008a735afbca53ecd49bd41b0a21": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "c2101c0b6cdb8b7c8d880526dc8ed0f4f3e6e0e03f2fc910a766b2e81a0856a7": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jpeg",
+          "BYTEA"
+        ]
+      ]
+    },
+    "c282520c25679a31a1e0d5997a9b6e7d25eadfd746f8b53905e2bd8b0211a4cc": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "fact_id",
+          "UUID"
+        ],
+        [
+          "body",
+          "JSONB"
+        ]
+      ]
+    },
+    "c45d575ab6e4ca95e7bf2dd008d744d114334055932e2c9ae072b949660d8d30": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "request_id",
+          "UUID"
+        ],
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "profile_revision",
+          "INT4"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "prompt",
+          "TEXT"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "detail",
+          "TEXT"
+        ],
+        [
+          "finished_at",
+          "TIMESTAMPTZ"
+        ]
+      ]
+    },
+    "c4815e7446aebf89e4190846b75f5916ef144d0d324d763e4ecdb48eaad40ae3": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "revision",
+          "INT8"
+        ],
+        [
+          "base_values",
+          "JSONB"
+        ],
+        [
+          "event_deltas",
+          "JSONB"
+        ],
+        [
+          "relation_override",
+          "JSONB"
+        ]
+      ]
+    },
+    "c7362cba30566181912fbafa98077380fbaf6b0daf8900778bc5d5766045b21f": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          "VOID"
+        ]
+      ]
+    },
+    "c7e87522140eb4bb1a95e71addd1323acea2547b5636656fb516137fd7fc26b7": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "speaker",
+          "TEXT"
+        ],
+        [
+          "segments",
+          "JSONB"
+        ],
+        [
+          "image_description",
+          "TEXT"
+        ],
+        [
+          "image_descriptions",
+          "JSONB"
+        ],
+        [
+          "source",
+          "JSONB"
+        ]
+      ]
+    },
+    "c922bae95cef045d002580cf5705e4fe469eabc1ae41ee84a313b749b4aa6269": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ],
+        [
+          "can_regenerate",
+          "BOOL"
+        ],
+        [
+          "state",
+          "TEXT"
+        ],
+        [
+          "payload",
+          "JSONB"
+        ]
+      ]
+    },
+    "c959af67302149cff39da1cd9cbfc2ce4b8ea016d0d5586c249db5fe536294e8": {
+      "parameters": [
+        "UUID",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "ca092404a4c7ea0006067660acf3090c66eafccd5c14955bbcde9eca28516941": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "uuid",
+          "UUID"
+        ]
+      ]
+    },
+    "cada8446e78431981277b49a3c078277ff2822f298fde5ec15bdac391ec8e01e": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": [
+        [
+          "model_payload",
+          "JSONB"
+        ]
+      ]
+    },
+    "cbbb646cb8dbfbdcc4e08300ee861758e51ca7c1f698f1197fb1fc83e7e64632": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "cbbe07f2d7bbdbca187470739157f005a54e9aefb4e22d18d82e33fed706b526": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "cc318d9ce8989395eff32e7a67b6930bd65a0088284b4d0c14a1e5c87b25a956": {
+      "parameters": [
+        "TEXT[]",
+        "UUID",
+        "INT4",
+        "INT4",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ],
+        [
+          "account_id",
+          "TEXT"
+        ],
+        [
+          "role_id",
+          "UUID"
+        ],
+        [
+          "kind",
+          "TEXT"
+        ],
+        [
+          "request_id",
+          "UUID"
+        ],
+        [
+          "turn_request_id",
+          "UUID"
+        ],
+        [
+          "payload",
+          "JSONB"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "lease_count",
+          "INT4"
+        ],
+        [
+          "model_dispatched",
+          "BOOL"
+        ],
+        [
+          "reconciling",
+          "BOOL"
+        ],
+        [
+          "created_at",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "queued_ms",
+          "INT8"
+        ]
+      ]
+    },
+    "cc54a2c6b81598b12f42941d8b23ed9e92b02bac34c2c74d58ed32d61024a396": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "JSONB",
+        "JSONB",
+        "JSONB"
+      ],
+      "columns": []
+    },
+    "cd7b113096b24bfb8b9e5a17290621a0e3499208f61af9009dc59d8a3342f0de": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "cda70141206bc0369c2999d2d8a7196808ea7db191aac61b9e84b807abeab8a0": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "blocks",
+          "JSONB"
+        ]
+      ]
+    },
+    "d22a5b23374f61b003616ed2b0bdf28be593f23a46af0575e155285988f94b93": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "d30aa9460ac27391f9760fa1e2d68b4aa72be182053fb14278fe38e67bfe5b99": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "JSONB"
+        ]
+      ]
+    },
+    "d321165fa211fa01825e648bec5969a58d6ef1a9663928f5dc42337c477887ff": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "name",
+          "TEXT"
+        ],
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "facts_epoch",
+          "INT8"
+        ],
+        [
+          "allow_intimate_relationship",
+          "BOOL"
+        ]
+      ]
+    },
+    "d32d0f9107d9bd397359e6bbb0c2ff693adabaae7ed91e5ee1a2405be969ef13": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "d45584fa1825ae94ad05c7026e45d8093f48133dceb9fe05324dec7134cf1d5b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "d56740f4d8fc353f9f2e384021b0c42496379747f381d072d8f56d765e1e8f1b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT4",
+        "BOOL",
+        "BOOL",
+        "INT4"
+      ],
+      "columns": []
+    },
+    "d647ef8660453f5cb6da1fbec48cf0ec63ac3e6b353724b1deee78f5a07713a9": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "confirmation",
+          "UUID"
+        ]
+      ]
+    },
+    "d6f4a9e82ab814b0fe0acc581f934ebf2c73612ffa67b49bef4022b35f1a3bfe": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "d788a9d09516e7b0bf0d95c417e24a5f36cc2a5b00a4b6f8c83c5fb6bc862c16": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "data",
+          "JSONB"
+        ]
+      ]
+    },
+    "d860d6227b2f7e634f5e398f5cadb73d9d38845a87cc5c47e88e723172d87cc5": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "d95e73d66ea1c0c9aea4f583848bd86aabfaaf613f66e5973add44224671d851": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "mode",
+          "TEXT"
+        ]
+      ]
+    },
+    "d9647aef20eee80b71939aee49d54c7baa61384c063bf56114c7e1791981b0fa": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "INT8",
+        "INT4",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "FLOAT8",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "?column?",
+          "JSONB"
+        ]
+      ]
+    },
+    "da8af665a5b4545b83ccd72b6b1be1d3296e89098edd49dbf3ce1b7261a12b40": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "db95661bb076cbfb104663ad7dd589c3f4be00fb4e7d6c42b2a5bad4ebc9116c": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "job_id",
+          "UUID"
+        ],
+        [
+          "?column?",
+          "BOOL"
+        ],
+        [
+          "device_chat_session",
+          "TEXT"
+        ],
+        [
+          "cursor",
+          "INT8"
+        ]
+      ]
+    },
+    "dc7524271817e41b12f768030dc2f1368ac9346948e062fdcb499d88fd2b1ffc": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "dca3d293ca772db1d774405357518d33feed05a771a17dd5f0795f9393f68d2f": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "de28c26c10365589c29c5af7694f7f0cfb5034b353ceb4cf8879696bc9a0aefc": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "segments",
+          "JSONB"
+        ]
+      ]
+    },
+    "dec782febfcd9dceefd37a841d3a0ebe2470ce2a3681a2ce61e6adb75a546d73": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "coalesce",
+          "JSONB"
+        ]
+      ]
+    },
+    "df329c834858c58f3a4bf5ba70863c6c6b9bccccbad02ac77acbea6d2a1b90c6": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "BYTEA"
+      ],
+      "columns": []
+    },
+    "e004ebd5b5532a4b85984a62f8ad48a81aa3460c1ca07701f386135d72cdecf5": {
+      "parameters": [],
+      "columns": [
+        [
+          "?column?",
+          "INT4"
+        ]
+      ]
+    },
+    "e1e09622bc60121252b14113a09f67cfc9fcc990cf02f75341f3fb30edc7ac5e": {
+      "parameters": [
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "revision",
+          "INT8"
+        ]
+      ]
+    },
+    "e34498cef1a612fa7438be1d846a1d998e863aa037071920180952c74e2b9081": {
+      "parameters": [
+        "UUID"
+      ],
+      "columns": []
+    },
+    "e3a0ba646c4471d87a40e56c9cff3c5349e09543ab83c52c14e39a0e3e809503": {
+      "parameters": [
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "e44b0b6ef0f5bae151f7ef766e4701a0b444ad8f76ee3e099a1a014b44762d42": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "e4961a7e53f7cccd83514bbae3e278c7a83a61b1d8659a1913f095869bbdcdaf": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE"
+      ],
+      "columns": [
+        [
+          "fact_id",
+          "UUID"
+        ],
+        [
+          "revision",
+          "INT4"
+        ],
+        [
+          "kind",
+          "TEXT"
+        ],
+        [
+          "body",
+          "JSONB"
+        ]
+      ]
+    },
+    "e4ade2b2c3212970672df344dd3e19e7ab596b1f4b53ade82463db463fe0a49f": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "role_id",
+          "UUID"
+        ]
+      ]
+    },
+    "e513d883e5671c0e5c49b0e28c75c2dda523728f143cbd29d08575d862be8693": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "cursor",
+          "INT8"
+        ]
+      ]
+    },
+    "e53bc1d9219eeabac1eec0e74b9ebc4eede10e6725894224c8cfeec57903b08f": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "input_hash",
+          "BYTEA"
+        ],
+        [
+          "result",
+          "JSONB"
+        ]
+      ]
+    },
+    "e5a30ecd16117085008734b2487107850afcc4fb6ed5eddca0250f7384bbf96a": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "e655ac80e067801b9c4508befd1fcd6e49635761a01a20bae3cb209dc1b450f3": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "e758a95bd24e052c7d3fdae2c818cdab9d85eddb6b367f2ed27b79823a161109": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "profile",
+          "JSONB"
+        ]
+      ]
+    },
+    "e8248986a4697de2f571201239b7a8a8f8dfb47949fa4aca003ebfa3fcd7de49": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "e93554bfc0f61737edfd6f5a8f565e34300eb78c6ef137f215f04bd1d4c5cf21": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT",
+        "INT4"
+      ],
+      "columns": [
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "sharing_enabled",
+          "BOOL"
+        ],
+        [
+          "timezone",
+          "TEXT"
+        ],
+        [
+          "player_timezone",
+          "TEXT"
+        ],
+        [
+          "current_time",
+          "TIMESTAMPTZ"
+        ],
+        [
+          "valid_experience",
+          "BOOL"
+        ],
+        [
+          "reply_in_progress",
+          "BOOL"
+        ]
+      ]
+    },
+    "e953295b4a8d22abdb5a46d5c65ae7ec090762acb7da291683baae65236f569b": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "eb624a6cd6180e9ce212495579f75a15b16f0de574792e4a10225d5666131483": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "INT8",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "grant_revision",
+          "INT4"
+        ]
+      ]
+    },
+    "ebc4c27354af7dc3fe95c89b9f8b27399725bcba46d3bd1e4f018f36c93c43c4": {
+      "parameters": [
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "ec05b859a9dcab8201902886ac8841d26b8cb643c4283b62e011d92c30a386a7": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "coalesce",
+          "TEXT[]"
+        ]
+      ]
+    },
+    "ec3c3a821a5306b3181fd118e8147c60ab0918e348942cc8b14993a96689f32c": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "ec660c6597af55394407b0d0aa12680a34ca3f4618170e561e46c584418453bf": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "name",
+          "TEXT"
+        ],
+        [
+          "timezone",
+          "TEXT"
+        ],
+        [
+          "profile",
+          "JSONB"
+        ],
+        [
+          "background_enabled",
+          "BOOL"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ],
+        [
+          "native_shared",
+          "BOOL"
+        ],
+        [
+          "creation_fingerprint",
+          "BYTEA"
+        ],
+        [
+          "enabled",
+          "BOOL"
+        ]
+      ]
+    },
+    "ed8e8fcc89cea682c03cefcc84306defca4d774329f4a86c634d0e6601435d0c": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "facts_epoch",
+          "INT8"
+        ]
+      ]
+    },
+    "eeefbc42397e2059ae2639d6622c1967854c6d6ffa311cf8743201c62eb7f40f": {
+      "parameters": [
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": []
+    },
+    "f147b6fb4b56d21c00a7c99370c982d8e64930e90ad170b2b4fec47f18726b16": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "f2fd70e503e277dcfd14158c6f377b526507896d042f3ec7adcf08ed81d7a474": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "f39c505f13f439dd105383fe8a0e8a12ff0406ee901f0c184a2b77f5e77b24e1": {
+      "parameters": [
+        "TEXT",
+        "INT8",
+        "FLOAT8"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "f5ad453ce4be58119af18737c6b21b22818b4dc3fbbafbc9af66ab31cafadfc8": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "media_revision",
+          "INT4"
+        ],
+        [
+          "avatar_asset_id",
+          "UUID"
+        ],
+        [
+          "grant_revision",
+          "INT4"
+        ]
+      ]
+    },
+    "f6ba3f9316a90bd630387e61a5cf7f40af07a98546bdfec0d40d74d60c9351f1": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID[]"
+      ],
+      "columns": []
+    },
+    "f72b062bcae48fc5acfe8eb4bb43e2f344855105925815261a8f9cb78392d603": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "jsonb_build_object",
+          "JSONB"
+        ]
+      ]
+    },
+    "f755233df12b11f3975f1f0e5b63ea9ae35fd107a24703424f917b7199604835": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": []
+    },
+    "f875670593463c5b5ce94912528d0de444c474c3dcffa5dc9ec14bfb7dee8245": {
+      "parameters": [
+        "TEXT",
+        "TEXT"
+      ],
+      "columns": [
+        [
+          "revision",
+          "INT8"
+        ]
+      ]
+    },
+    "fbde663f24ece69e280eb2f134e77c6c63f297dbb4265d230589e817d0e57090": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "DATE",
+        "JSONB"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "fc258e7abcf002013eff5f427fe9b0cbec80623d8558d459396e65ea95b50bd8": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "segments",
+          "JSONB"
+        ]
+      ]
+    },
+    "fc5cd073fb9a6fa9a3c02cf16b73af21b67bf03ea5220ba6ea851cde3c2e2f88": {
+      "parameters": [
+        "TEXT",
+        "UUID",
+        "UUID",
+        "INT4",
+        "INT8",
+        "INT8",
+        "INT8"
+      ],
+      "columns": [
+        [
+          "exists",
+          "BOOL"
+        ]
+      ]
+    },
+    "ff5e4e0c4cb2c6df8db021fba9397f174692543a5609a2bab9b45535ee49127b": {
+      "parameters": [
+        "TEXT",
+        "UUID"
+      ],
+      "columns": [
+        [
+          "data",
+          "JSONB"
+        ]
+      ]
+    }
+  }
+}

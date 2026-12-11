@@ -1,0 +1,25 @@
+{
+  "name": "tango-for-two-app",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-brand-icons.mjs",
+    "dev": "node scripts/dev-tauri.mjs",
+    "build": "node scripts/prepare-public-brand.mjs production desktop && tauri build --config src-tauri/tauri.brand.conf.json",
+    "build:android": "node scripts/prepare-public-brand.mjs production && tauri android build --apk --target aarch64 --config src-tauri/tauri.brand.conf.json",
+    "candidate": "bash scripts/build-native-candidate.sh",
+    "candidate:windows": "node scripts/build-windows-candidate.mjs",
+    "release:manifest": "node scripts/create-release-manifest.mjs",
+    "build:frontend": "node scripts/build-tauri-frontend.mjs",
+    "tauri": "tauri",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@tauri-apps/cli": "^2.8.0"
+  }
+}

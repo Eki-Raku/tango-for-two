@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-local-game"
+description = "允许原生游戏窗口读取本机资料、导入资产和写入角色与聊天状态。"
+commands.allow = ["local_game_status", "local_game_read", "local_game_import", "local_role_operation", "local_chat_operation", "local_chat_events_since"]

@@ -1,0 +1,42 @@
+/* ── T² 效果层：只保留聊天页仍在引用的氛围与入场动效。
+   旧的流光描边、极光、扫描线、HUD 标签等已随页面重做退役（G-X1）。 ── */
+
+/* ── Display font: 标题字体 ── */
+.font-display {
+  font-family: var(--font-content);
+  letter-spacing: 0.04em;
+}
+
+/* ── Vignette: 暗角，聊天页按情绪切换 ── */
+.vignette {
+  position: relative;
+}
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 1;
+}
+.vignette-subtle::after {
+  background: radial-gradient(ellipse at center, transparent 65%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* ── 情绪氛围：聊天页背景按角色情绪叠加 ── */
+.atmosphere-warm {
+  background-image: radial-gradient(ellipse at 50% 80%, rgba(240, 158, 199, 0.08), transparent 60%);
+}
+.atmosphere-cool {
+  background-image: radial-gradient(ellipse at 50% 80%, rgba(125, 180, 252, 0.08), transparent 60%);
+}
+
+/* ── 聊天消息到达 ── */
+.chat-message-orbit {
+  transform-origin: bottom center;
+}
+
+.chat-message-orbit[data-render-window="true"] {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 72px;
+}

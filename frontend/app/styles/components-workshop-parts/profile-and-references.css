@@ -1,0 +1,20 @@
+/* 角色设定摘要与参考图编辑。 */
+
+.role-field-detail-textarea {
+    width: 100%;
+    min-height: 48vh !important;
+    max-height: 68vh;
+    resize: vertical;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+@media (min-width: 640px) {
+  }
+
+@media (max-width: 639px) {
+    .workshop-field-card > header {
+      align-items: center;
+    }
+  }

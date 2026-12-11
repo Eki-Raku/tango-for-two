@@ -1,0 +1,107 @@
+/* 辅助控件样式：滑块、帮助浮层与可搜索下拉菜单（D1 精密印刷风：2/4/8px 精切角 + 零粗黑硬阴影） */
+@layer components {
+  .t2-range-row { display: flex; align-items: center; gap: 16px; }
+  .t2-range-value { min-width: 44px; text-align: right; font-family: var(--t2-mono); font-size: 12px; color: var(--t2-ink-2); font-variant-numeric: tabular-nums; }
+  .t2-range {
+    --range-p: 50%;
+    flex: 1;
+    min-width: 0;
+    height: 22px;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+  .t2-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(var(--t2-accent), var(--t2-accent)) 0 / var(--range-p) 100% no-repeat, var(--t2-line-strong);
+  }
+  .t2-range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--t2-line-strong); }
+  .t2-range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--t2-accent); }
+  .t2-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6.5px;
+    border: 1.5px solid var(--t2-ink);
+    border-radius: 2px;
+    background-color: var(--t2-panel);
+    background-image: linear-gradient(90deg, transparent 6px, var(--t2-accent) 6px 8px, transparent 8px);
+    box-shadow: var(--t2-shadow);
+    transition: transform 200ms var(--t2-spring-detent, ease-out), border-color var(--t2-fast);
+  }
+  .t2-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--t2-ink);
+    border-radius: 2px;
+    background-color: var(--t2-panel);
+    box-shadow: var(--t2-shadow);
+    transition: transform 200ms var(--t2-spring-detent, ease-out), border-color var(--t2-fast);
+  }
+  .t2-range:hover:not(:disabled)::-webkit-slider-thumb { transform: scale(1.08); border-color: var(--t2-accent); }
+  .t2-range:active:not(:disabled)::-webkit-slider-thumb { transform: scale(.94); border-color: var(--t2-accent); }
+  .t2-range:hover:not(:disabled)::-moz-range-thumb { transform: scale(1.08); border-color: var(--t2-accent); }
+  .t2-range:active:not(:disabled)::-moz-range-thumb { transform: scale(.94); border-color: var(--t2-accent); }
+  @media (prefers-reduced-motion: reduce) {
+    .t2-range::-webkit-slider-thumb,
+    .t2-range::-moz-range-thumb { transition: none; transform: none; }
+  }
+  .t2-range:disabled { cursor: default; opacity: .55; }
+  .t2-range:focus-visible { outline: 2px solid var(--t2-focus); outline-offset: 4px; }
+}
+
+@layer components {
+  .t2-help { --t2-help-target: 1.75rem; display: inline-flex; vertical-align: middle; }
+  .t2-help .t2-help-trigger { width: var(--t2-help-target); height: var(--t2-help-target); min-width: var(--t2-help-target); min-height: var(--t2-help-target); padding: 0; }
+  .t2-help-content {
+    z-index: var(--t2-z-dropdown, 65);
+    box-sizing: border-box;
+    width: 18rem;
+    max-width: min(calc(100vw - 24px), var(--radix-popover-content-available-width));
+    max-height: var(--radix-popover-content-available-height);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    padding: 0.75rem;
+    border: 1px solid var(--t2-line-strong);
+    border-radius: 4px;
+    background: var(--t2-panel);
+    color: var(--t2-ink);
+    box-shadow: var(--t2-shadow-float);
+    font-family: var(--t2-sans);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: left;
+    animation: t2-deck-reveal 180ms var(--t2-spring-deck, var(--t2-out)) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t2-help-content { animation: none; }
+  }
+  @media (any-pointer: coarse) {
+    .t2-help { --t2-help-target: 44px; }
+  }
+}
+
+@layer components {
+  .t2-combobox-menu {
+    z-index: var(--t2-z-popover, 75);
+    box-sizing: border-box;
+    width: var(--radix-popover-trigger-width);
+    max-width: var(--radix-popover-content-available-width);
+    max-height: min(16rem, var(--radix-popover-content-available-height));
+    overflow-y: auto;
+    animation: t2-deck-reveal 170ms var(--t2-spring-deck, var(--t2-out)) both;
+  }
+  @keyframes t2-deck-reveal {
+    from { opacity: 0; transform: translateY(-4px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t2-combobox-menu { animation: none; }
+  }
+  [data-radix-popper-content-wrapper]:has(> :is(.t2-combobox-menu, .t2-select-menu, .t2-popover)) {
+    z-index: var(--t2-z-popover, 75) !important;
+  }
+  .t2-combobox-option[data-active="true"] { background: var(--t2-line); }
+}

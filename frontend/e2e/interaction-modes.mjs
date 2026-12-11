@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const artifacts = fileURLToPath(new URL("../output/playwright/interaction-modes/", import.meta.url));
+await mkdir(artifacts, { recursive: true });
+const server = await createServer({ root, envDir: false, server: { host: "127.0.0.1", port: 0, hmr: false } });
+let browser;
+try {
+  await server.listen();
+  const base = new URL(server.resolvedUrls.local[0]).origin;
+  browser = await chromium.launch({ headless: true });
+  for (const [width, height, theme] of /** @type {const} */ ([[390, 844, "light"], [320, 768, "light"], [844, 390, "light"], [1366, 900, "dark"]])) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("**/*", route => {
+      const url = new URL(route.request().url());
+      return url.origin === base && !url.pathname.startsWith("/api/") ? route.continue() : route.abort();
+    });
+    await page.goto(`${base}/e2e/interaction-modes.html`);
+    const modeSwitch = page.getByRole("radiogroup", { name: "输入模式" });
+    const speechTab = modeSwitch.getByRole("radio", { name: /说话/ });
+    const actionTab = modeSwitch.getByRole("radio", { name: /动作/ });
+    const speechInput = page.getByRole("textbox", { name: "聊天输入" });
+    const actionInput = page.getByRole("textbox", { name: "动作输入" });
+    await modeSwitch.waitFor();
+    await speechInput.waitFor();
+    assert.equal(await actionInput.count(), 0);
+    if (theme === "dark") await page.evaluate(() => document.documentElement.classList.add("dark"));
+    assert.equal(await page.getByText("远程聊天像互发消息", { exact: false }).count(), 0, "help must not sit in the form");
+    const rect = await page.getByRole("radiogroup", { name: "交流方式" }).boundingBox();
+    await page.getByRole("button", { name: "交流方式说明" }).click();
+    await page.getByText("远程聊天像互发消息", { exact: false }).waitFor();
+    assert.deepEqual(await page.getByRole("radiogroup", { name: "交流方式" }).boundingBox(), rect, "opening help must not reflow the form");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.getByRole("button", { name: "选择照片" }).isEnabled(), true);
+    assert.equal(await page.getByRole("button", { name: "选择表情包" }).isEnabled(), true);
+    await actionTab.click();
+    await actionInput.waitFor();
+    assert.equal(await speechInput.count(), 0);
+    await actionInput.fill("我接过书，轻轻放在桌上。");
+    await speechTab.click();
+    await speechInput.waitFor();
+    await page.getByText("待发动作", { exact: true }).waitFor();
+    await page.getByText("· 已填", { exact: true }).waitFor();
+    await speechInput.fill("谢谢你，今天辛苦了。");
+    await page.getByRole("button", { name: "发送", exact: true }).click();
+    await page.getByRole("article", { name: "你的动作" }).waitFor();
+    await page.getByText("谢谢你，今天辛苦了。").waitFor();
+    assert.equal(await page.getByRole("article", { name: "你的动作" }).evaluate(el => el.classList.contains("chat-bubble")), false);
+    assert.equal(await page.getByRole("button", { name: "停止回复", exact: true }).count(), 0);
+    await actionTab.click();
+    await actionInput.waitFor();
+    await actionInput.fill("我向门边走去。");
+    const box = await page.getByRole("button", { name: "发送", exact: true }).boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= width + 1 && box.y + box.height <= height + 1, `发送 fits ${width}`);
+    assert.equal(await page.getByRole("button", { name: "停止回复", exact: true }).count(), 0);
+    const action = page.locator('[data-message-id="2"]');
+    await action.focus(); await action.press("Shift+F10");
+    await page.getByRole("button", { name: "引用回复", exact: true }).click();
+    await page.locator('.chat-quote-preview[data-draft="true"]').waitFor();
+    assert.equal(await page.locator('.chat-quote-preview[data-draft="true"]').getAttribute("data-message-type"), "action");
+    assert.match(await page.locator('.chat-quote-preview[data-draft="true"]').innerText(), /青子：她将手中的书/);
+    assert.doesNotMatch(await page.getByRole("article", { name: "青子的动作" }).innerText(), /青子|动作/);
+    await page.getByRole("button", { name: "取消引用" }).click();
+    await actionInput.fill("");
+    await page.screenshot({ path: `${artifacts}interaction-${width}-${theme}.png` });
+    await page.getByRole("radio", { name: "远程聊天", exact: true }).click();
+    assert.equal(await page.getByRole("radiogroup", { name: "输入模式" }).count(), 0);
+    assert.equal(await page.getByRole("textbox", { name: "动作输入" }).count(), 0);
+    assert.equal(await page.getByRole("article", { name: "你的动作" }).count(), 1, "switching modes must not restyle old history");
+    await speechInput.waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    assert.deepEqual(errors, []);
+    console.log(`PASS ${width}×${height} ${theme}: help, actions, quote, mode switch, bounds`);
+    await page.close();
+  }
+} finally {
+  await browser?.close();
+  await server.close();
+}

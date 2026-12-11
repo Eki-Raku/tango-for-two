@@ -1,0 +1,14 @@
+.memory-diary-frame { --memory-nav-bottom: 12px; }
+.memory-diary-content { height: 100%; min-height: 0; min-width: 0; overflow: hidden; }
+.memory-diary-content[data-view="diary"] { padding: 12px; }
+.memory-diary-navigation {
+  position: absolute; z-index: 30; bottom: var(--memory-nav-bottom); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px);
+}
+.memory-diary-navigation .t2-selection-tab { min-width: 96px; text-decoration: none; white-space: nowrap; }
+.memory-diary-navigation svg { width: 17px; height: 17px; }
+@media (min-width: 64rem) {
+  .memory-diary-content[data-view="diary"] { padding: 20px 24px calc(68px + var(--memory-nav-bottom)); }
+  .memory-diary-content .diary-reader-body { padding-bottom: 24px; }
+}
+@media (max-width: 1023px) { .memory-diary-content .diary-page { padding-bottom: calc(80px + var(--memory-nav-bottom)); } }

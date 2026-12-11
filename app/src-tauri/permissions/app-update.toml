@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-app-update"
+description = "Allows the main window to check its configured release manifest and install verified packages."
+commands.allow = ["update_info", "update_check", "update_install", "update_cancel", "update_restart", "update_project_link"]

@@ -1,0 +1,7 @@
+{
+  "identifier": "local-game",
+  "description": "本机游戏资料与资产操作",
+  "windows": ["main"],
+  "platforms": ["macOS", "windows", "android"],
+  "permissions": ["allow-local-game"]
+}

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" fill="none">
+  <defs>
+    <style>
+      .paper { fill: #faf7f4; }
+      .card { fill: #fffdfb; stroke: #2c2322; stroke-width: 1.4; }
+      .card-red { fill: #fdf5f5; stroke: #8f1d2c; stroke-width: 1.6; }
+      .card-muted { fill: #f5f0eb; stroke: #8c7d7a; stroke-width: 1.25; stroke-dasharray: 4 3; }
+      .badge { fill: #8f1d2c; }
+      .badge-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 700; fill: #fffdfb; }
+      .h1 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 17px; font-weight: 700; fill: #231b1a; }
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; fill: #231b1a; }
+      .s { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #665957; }
+      .m { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; fill: #8f1d2c; }
+      .stem { stroke: #8f1d2c; stroke-width: 1.4; fill: none; }
+      .line { stroke: #2c2322; stroke-width: 1.35; fill: none; }
+      .dot { fill: #8f1d2c; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#8f1d2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" rx="12" class="paper"/>
+  <rect x="16" y="16" width="928" height="488" rx="8" stroke="#dfd4cb" stroke-width="1"/>
+
+  <g transform="translate(38, 42)">
+    <rect x="0" y="1" width="6" height="20" rx="1.5" class="badge"/>
+    <text x="16" y="17" class="h1">算力渠道接入与 15 项用途继承树</text>
+    <text x="16" y="36" class="s">主轨道未单独覆盖时自动继承父用途，也可按单用途混用官方模型包与自备 OpenAI / Anthropic / NewAPI 网关</text>
+  </g>
+
+  <!-- Left Column: Three Power Sources -->
+  <g transform="translate(40, 108)">
+    <text x="0" y="0" class="m">01 · 三种算力来源</text>
+
+    <rect x="0" y="14" width="248" height="104" rx="6" class="card-red"/>
+    <rect x="14" y="28" width="68" height="18" rx="3" class="badge"/>
+    <text x="48" y="41" text-anchor="middle" class="badge-txt">开箱即用</text>
+    <text x="90" y="42" class="t">官方模型包</text>
+    <text x="14" y="66" class="s">统一 30 天周期 Credits 额度</text>
+    <text x="14" y="85" class="s">预设各用途最优组合，免配网关</text>
+    <text x="14" y="104" class="m">source: "platform"</text>
+
+    <rect x="0" y="136" width="248" height="114" rx="6" class="card"/>
+    <text x="14" y="162" class="t">自备个人渠道（BYOK）</text>
+    <text x="14" y="184" class="s">· OpenAI 兼容（含 NewAPI 网关）</text>
+    <text x="14" y="203" class="s">· Anthropic Messages 协议</text>
+    <text x="14" y="222" class="s">密钥仅存本机安全凭据区，独立计费</text>
+    <text x="14" y="240" class="m">source: "custom"</text>
+
+    <rect x="0" y="268" width="248" height="104" rx="6" class="card"/>
+    <text x="14" y="294" class="t">混合回退与搜索配置</text>
+    <text x="14" y="316" class="s">· 异常时自动回退平台模型（可选）</text>
+    <text x="14" y="335" class="s">· 支持本地网关延迟测试探针</text>
+    <text x="14" y="354" class="m">fallback_to_platform</text>
+  </g>
+
+  <!-- Routing Arrow -->
+  <path d="M 288 292 L 340 292" class="stem" marker-end="url(#arr)"/>
+  <text x="314" y="282" text-anchor="middle" class="s">路由</text>
+
+  <!-- Right Area: Purpose Hierarchy Tree -->
+  <g transform="translate(348, 108)">
+    <text x="0" y="0" class="m">02 · 用途继承树与独立轨道</text>
+
+    <!-- Chat Parent -->
+    <rect x="0" y="14" width="276" height="44" rx="5" class="card-red"/>
+    <text x="14" y="34" class="t">聊天主轨道</text>
+    <text x="14" y="50" class="m">chat · 可选思考模式</text>
+    <text x="262" y="40" text-anchor="end" class="s">旗舰对话模型</text>
+
+    <!-- Branch stem under Chat -->
+    <path d="M 20 58 L 20 356" class="stem"/>
+    <path d="M 20 82 L 42 82 M 20 128 L 42 128 M 20 174 L 42 174 M 20 220 L 42 220 M 20 266 L 42 266 M 20 312 L 42 312 M 20 356 L 42 356" class="stem"/>
+
+    <!-- Children of Chat -->
+    <g transform="translate(42, 66)">
+      <rect x="0" y="0" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="21" class="s"><tspan font-weight="700" fill="#231b1a">视觉 (vision)</tspan> · 照片与表情包理解</text>
+
+      <rect x="0" y="46" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="67" class="s"><tspan font-weight="700" fill="#231b1a">月历 (calendar)</tspan> · 月度世界线规划</text>
+
+      <rect x="0" y="92" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="113" class="s"><tspan font-weight="700" fill="#231b1a">日程 (schedule)</tspan> · 每日时间轴生成</text>
+
+      <rect x="0" y="138" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="159" class="s"><tspan font-weight="700" fill="#231b1a">自主生活 (life)</tspan> · 经历与兴趣推进</text>
+
+      <rect x="0" y="184" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="205" class="s"><tspan font-weight="700" fill="#231b1a">日记 (diary)</tspan> · 第一人称记录与核对</text>
+
+      <rect x="0" y="230" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="251" class="s"><tspan font-weight="700" fill="#231b1a">主动联系 (contact)</tspan> · 时机评估与分享</text>
+
+      <rect x="0" y="276" width="234" height="34" rx="4" class="card"/>
+      <text x="10" y="297" class="s"><tspan font-weight="700" fill="#231b1a">角色工坊 (workshop)</tspan> · 人设生成润色</text>
+    </g>
+
+    <!-- Right-most Column: Memory, Independent, Platform Readonly -->
+    <g transform="translate(302, 14)">
+      <!-- Memory parent + child -->
+      <rect x="0" y="0" width="270" height="44" rx="5" class="card-red"/>
+      <text x="14" y="20" class="t">记忆主轨道 (memory)</text>
+      <text x="14" y="36" class="s">记忆提炼 · 关系认知 · 事实整理</text>
+
+      <path d="M 18 44 L 18 76 L 38 76" class="stem"/>
+      <rect x="38" y="58" width="232" height="36" rx="4" class="card"/>
+      <text x="48" y="80" class="s"><tspan font-weight="700" fill="#231b1a">深度回顾 (deep_recall)</tspan> · 默认随记忆</text>
+
+      <!-- Independent tracks -->
+      <rect x="0" y="114" width="270" height="46" rx="5" class="card"/>
+      <text x="14" y="134" class="t">意图识别 (intent)</text>
+      <text x="14" y="151" class="s">低延迟轻量模型 · 对话情绪与检索判定</text>
+
+      <rect x="0" y="172" width="270" height="46" rx="5" class="card"/>
+      <text x="14" y="192" class="t">图像生成 (image)</text>
+      <text x="14" y="209" class="s">独立生图模型 · 工坊 1:1 头像与半身立绘</text>
+
+      <!-- Platform Readonly -->
+      <rect x="0" y="236" width="270" height="126" rx="5" class="card-muted"/>
+      <text x="14" y="258" class="t">平台内置基础设施（只读）</text>
+      <text x="14" y="280" class="s">· 网页搜索 (web_search)：工坊联网考据</text>
+      <text x="14" y="300" class="s">· 重排模型 (rerank)：记忆检索精排</text>
+      <text x="14" y="320" class="s">· 向量模型 (embedding)：语义索引构建</text>
+      <text x="14" y="346" class="m">检索策略：混合 / 仅全文 / 仅语义</text>
+    </g>
+  </g>
+</svg>

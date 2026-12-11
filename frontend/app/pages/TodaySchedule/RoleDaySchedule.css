@@ -1,0 +1,69 @@
+/* 日程组件独立拥有时间轴和当前计划样式，不再依赖旧全局 workshop 规则。 */
+.role-day-schedule { min-width: 0; }
+.role-day-schedule > header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  position: sticky; top: 0; z-index: 2; padding: 18px 0 14px;
+  background: var(--t2-chat-canvas); border-bottom: 1px solid var(--t2-line);
+}
+.role-day-schedule h2 { margin: 0; font: 600 18px/1.5 var(--t2-sans); }
+.role-day-schedule-context { display: grid; gap: 4px; margin-top: 8px; color: var(--t2-ink-2); font-size: 12px; overflow-wrap: anywhere; }
+.role-day-schedule-context time { color: var(--t2-ink); font-size: 14px; }
+.role-day-schedule-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; }
+.role-day-life-switch {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px;
+  border: 1px solid var(--t2-line); border-radius: 4px; background: var(--t2-panel);
+  color: var(--t2-ink); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.role-day-life-status {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px;
+  border-radius: 4px; border: 1px solid var(--t2-line); background: var(--t2-surface-soft);
+  color: var(--t2-ink-2); font-size: 12px; white-space: nowrap;
+}
+.role-day-life-status > i { width: 6px; height: 6px; border-radius: 9999px; background: var(--t2-ink-3); flex: none; }
+.role-day-life-status[data-enabled="true"] > i { background: var(--t2-accent); }
+.role-day-schedule-locate, .role-day-schedule-month { min-height: 44px; }
+.role-day-schedule-locate:disabled { opacity: .45; }
+.role-day-schedule-month { display: none; }
+.role-day-schedule-refresh-state[hidden] { display: none; }
+.today-schedule-stale { margin: 12px 0; color: var(--t2-ink-2); font-size: 12px; }
+.role-day-schedule-state { display: flex; align-items: center; gap: 8px; min-height: 136px; padding: 20px 4px; color: var(--t2-ink-2); font-size: 14px; }
+.role-day-schedule-pulse { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--t2-accent); }
+.role-day-schedule-focus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0; }
+.role-day-schedule-focus > div { min-width: 0; padding: 12px 16px; }
+.role-day-schedule-now { border: 1px solid var(--t2-accent); background: var(--t2-accent-soft); border-radius: var(--t2-radius-control, 4px); }
+.role-day-schedule-focus span, .role-day-schedule-focus p { color: var(--t2-ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.role-day-schedule-focus h3 { margin: 4px 0; color: var(--t2-ink); font: 600 15px/1.6 var(--t2-sans); overflow-wrap: anywhere; }
+.role-day-schedule-timeline-label { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; color: var(--t2-ink-2); font-size: 12px; }
+.schedule-day-details > summary { cursor: pointer; min-height: 44px; list-style: none; border-top: 1px solid var(--t2-line); }
+.schedule-day-details > summary::-webkit-details-marker, .schedule-note summary::-webkit-details-marker { display: none; }
+.schedule-day-details > summary > span { display: flex; align-items: center; gap: 8px; }
+.schedule-day-details > summary svg { width: 16px; height: 16px; }
+.schedule-day-details[open] > summary svg { transform: rotate(180deg); }
+.today-schedule-timeline { width: 100%; margin: 0; padding: 0; list-style: none; }
+.today-schedule-row { display: grid; min-width: 0; grid-template-columns: 52px 14px minmax(0, 1fr); gap: 8px; padding: 10px 8px; border-radius: var(--t2-radius-control); }
+.today-schedule-row[data-schedule-current="true"] { background: var(--t2-accent-soft); }
+.today-schedule-time { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; color: var(--t2-ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.today-schedule-time strong { color: var(--t2-ink); font: 600 14px/1.6 var(--t2-sans); }
+.role-day-schedule-marker { color: var(--t2-ink); font-size: 11px; line-height: 16px; }
+.today-schedule-rail { position: relative; display: flex; justify-content: center; }
+.today-schedule-rail::before { content: ""; position: absolute; top: -10px; bottom: -10px; width: 1px; background: var(--t2-line); }
+.today-schedule-row:first-child .today-schedule-rail::before { top: 10px; }
+.today-schedule-row:last-child .today-schedule-rail::before { bottom: calc(100% - 10px); }
+.today-schedule-rail > span { position: relative; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--t2-ink-2); box-shadow: 0 0 0 3px var(--t2-chat-canvas); }
+.today-schedule-row[data-schedule-current="true"] .today-schedule-rail > span { background: var(--t2-accent); box-shadow: 0 0 0 3px var(--t2-accent-soft); }
+.today-schedule-activity { min-width: 0; border-bottom: 1px solid var(--t2-line); }
+.today-schedule-activity > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.today-schedule-activity h3 { min-width: 0; color: var(--t2-ink); font: 500 14px/1.6 var(--t2-sans); overflow-wrap: anywhere; }
+.today-schedule-activity span { color: var(--t2-ink-2); font-size: 12px; }
+.schedule-note summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; list-style: none; font-size: 12px; color: var(--t2-ink-2); }
+.schedule-note summary::after { content: "＋"; margin-left: 6px; }
+.schedule-note[open] summary::after { content: "−"; }
+.schedule-note p { margin-bottom: 12px; color: var(--t2-ink-2); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.schedule-day-details > summary:focus-visible, .schedule-note summary:focus-visible, .today-schedule-row:focus-visible { outline: 2px solid var(--t2-focus); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .role-day-schedule > header { position: static; flex-wrap: wrap; }
+  .role-day-schedule-state { min-height: 88px; }
+  .role-day-schedule-month { display: inline-flex; }
+  .role-day-schedule-actions { flex-direction: row; justify-content: flex-start; width: 100%; margin-top: 4px; }
+}
+@media (max-width: 450px) { .role-day-schedule-focus { grid-template-columns: minmax(0, 1fr); } }

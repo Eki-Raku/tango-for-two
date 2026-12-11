@@ -1,0 +1,14 @@
+**
+!LICENSE-APACHE
+!LICENSE-MIT
+!NOTICE
+!THIRD-PARTY-NOTICES.md
+!rules/
+!rules/Cargo.toml
+!rules/src/
+!rules/src/**
+!server/
+!server/Cargo.toml
+!server/Cargo.lock
+!server/src/
+!server/src/**

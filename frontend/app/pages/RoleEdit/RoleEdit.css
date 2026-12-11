@@ -1,0 +1,71 @@
+.role-profile, .role-profile-content { width: 100%; height: 100%; min-height: 0; }
+.role-profile-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); height: 100%; gap: 32px; }
+.role-profile-index { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0 16px 12px 0; border-right: 1px solid var(--t2-line); overflow-y: auto; scrollbar-gutter: stable; }
+.role-profile-header { display: flex; flex-direction: column; gap: 10px; }
+.role-profile-header-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.role-profile-back[data-slot="button"] { align-self: flex-start; gap: 6px; padding-inline: 8px; color: var(--t2-ink-2); }
+.role-profile-identity { padding: 8px 8px 10px; }
+.role-profile-identity h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+.role-profile-identity p { font-size: 13px; line-height: 1.5; color: var(--t2-ink-2); overflow-wrap: anywhere; }
+.role-profile-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 0; }
+.role-profile-tabs .t2-selection-tab { gap: 12px; justify-content: flex-start; padding: 10px 12px; text-align: left; }
+.role-profile-tabs .t2-selection-tab > span { min-width: 0; overflow-wrap: anywhere; }
+.role-profile-tabs svg { flex-shrink: 0; }
+.role-profile-extra { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 0 4px 10px; border-bottom: 1px solid var(--t2-line); margin-bottom: 10px; }
+.role-profile-extra [data-slot="button"] { min-height: 36px; height: 36px; padding-inline: 10px; font-size: 12px; color: var(--t2-ink-2); }
+.role-profile-capabilities[data-slot="button"] { color: var(--t2-ink); }
+.role-profile-developer[data-slot="button"] { gap: 6px; color: var(--t2-ink-2); }
+.role-profile-workspace { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.role-profile-reading { min-width: 0; min-height: 0; flex: 1; overflow-y: auto; padding: 0 clamp(4px, 3vw, 48px) 24px; overscroll-behavior: contain; }
+.role-profile-section { max-width: 76ch; margin-inline: auto; padding: 0; }
+.role-profile-section:focus-visible { outline: 2px solid var(--t2-focus); outline-offset: -2px; }
+.role-profile-section > header { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 8px; }
+.role-profile-section h2 { font-size: 16px; font-weight: 600; margin: 0; }
+.role-profile-section > header [data-slot="button"] { color: var(--t2-ink-2); font-size: 13px; gap: 8px; }
+.role-profile-text-section {
+  max-width: 44rem;
+}
+.role-profile-text-section > header {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--t2-line);
+}
+.role-profile-text-section h2 { font-size: clamp(18px, 1.5vw, 22px); }
+.role-profile-text-section > header [data-slot="button"] { min-height: 44px; flex-shrink: 0; }
+.role-profile-prose { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.85; }
+.role-profile-prose[data-empty] { color: var(--t2-ink-2); }
+.role-profile-basic-fields { padding: 12px 0 16px; }
+.role-profile-basic-fields > [data-slot="button"] { margin-top: 20px; gap: 8px; }
+.role-profile-media { max-width: 1100px; }
+.role-profile-stickers { margin-top: 20px; }
+@media (max-width: 767px) {
+  .role-profile { height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding-bottom: calc(16px + var(--safe-bottom)); }
+  .role-profile-content { height: auto; min-height: 100%; }
+  .role-profile-layout { display: flex; flex-direction: column; height: auto; min-height: 100%; gap: 0; }
+  .role-profile-index { border: 0; padding: 0; overflow: visible; gap: 4px; }
+  .role-profile-header { gap: 4px; padding-bottom: 4px; }
+  .role-profile-header-left { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px 8px; }
+  .role-profile-back[data-slot="button"] { order: 2; padding-inline: 6px; min-height: 32px; height: 32px; font-size: 12px; flex-shrink: 0; }
+  .role-profile-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 0 2px; flex: 1 1 auto; min-width: 0; }
+  .role-profile-identity h1 { font-size: 18px; margin: 0; }
+  .role-profile-identity p { font-size: 12px; }
+  .role-profile-extra { padding: 0 0 4px; margin-bottom: 0; border-bottom: 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .role-profile-extra::-webkit-scrollbar { display: none; }
+  .role-profile-extra [data-slot="button"] { flex-shrink: 0; min-height: 30px; height: 30px; padding-inline: 8px; font-size: 12px; background: var(--t2-surface-soft); border: 1px solid var(--t2-line); border-radius: 4px; }
+  .role-profile-tabs { position: sticky; top: 0; z-index: 15; display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; gap: 4px; padding: 0 2px; border-bottom: 1px solid var(--t2-line); background: var(--t2-paper); border-radius: 0; }
+  .role-profile-tabs::-webkit-scrollbar { display: none; }
+  .role-profile-tabs .t2-selection-tab { flex: none; min-height: 38px; white-space: nowrap; padding: 7px 10px; font-size: 13px; border-radius: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--t2-ink-2); }
+  .role-profile-tabs .t2-selection-tab[aria-selected="true"] { border-bottom-color: var(--t2-accent); color: var(--t2-ink); font-weight: 600; background: transparent; box-shadow: none; }
+  .role-profile-tabs svg { display: none; }
+  .role-profile-workspace { flex: none; }
+  .role-profile-reading { overflow: visible; flex: none; padding: 10px 4px 16px; }
+  .role-profile-prose { line-height: 1.8; }
+}
+
+.role-profile-task { display: flex; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 20px; border: 1px solid var(--t2-line); border-radius: 4px; background: var(--t2-panel); flex-shrink: 0; }
+.role-profile-task > svg { flex-shrink: 0; color: var(--t2-accent); }
+.role-profile-task > div { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.role-profile-task strong { font-size: 14px; font-weight: 600; }
+.role-profile-task span { color: var(--t2-ink-2); font-size: 12px; }

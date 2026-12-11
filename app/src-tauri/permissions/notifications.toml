@@ -1,0 +1,19 @@
+[[permission]]
+identifier = "allow-notification-permission-state"
+description = "Allows the Tango for Two UI to query native notification permission."
+commands.allow = ["notification_permission_state"]
+
+[[permission]]
+identifier = "allow-request-notification-permission"
+description = "Allows a user gesture in the Tango for Two UI to request native notification permission."
+commands.allow = ["request_notification_permission"]
+
+[[permission]]
+identifier = "allow-notify-humanized-reply"
+description = "Allows the authenticated realtime client to show a permission-checked native notification."
+commands.allow = ["notify_humanized_reply"]
+
+[[permission]]
+identifier = "allow-notification-routing"
+description = "Allows the signed-in UI to scope notifications and consume a native notification click."
+commands.allow = ["native_notification_platform", "set_notification_scope", "take_notification_target"]

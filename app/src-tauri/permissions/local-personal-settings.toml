@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-local-personal-settings"
+description = "Allow current-account personal model and search settings without plaintext credential readback."
+commands.allow = ["local_personal_settings"]

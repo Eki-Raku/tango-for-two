@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-android-account-realtime"
+description = "允许Android主窗口同步当前会话、统一续期及订阅原生事件；无任意HTTP入口。"
+commands.allow = ["android_auth_status", "android_auth_synchronize", "android_auth_refresh", "android_auth_invalidate", "android_realtime_start", "android_realtime_stop", "android_realtime_policy"]

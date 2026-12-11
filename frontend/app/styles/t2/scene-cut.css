@@ -1,0 +1,82 @@
+/*
+ * 原版双片遮罩，主题映射与首屏舞台独立。
+ * 动画由 components/transition/shutterAnimation.ts 用 Web Animations 驱动，这里只放静止姿态。
+ */
+@layer components {
+  .t2-shutter {
+    position: fixed;
+    inset: 0;
+    z-index: var(--t2-z-veil, 80);
+    overflow: hidden;
+    pointer-events: auto;
+    --shutter-angle: 0deg;
+  }
+  .t2-shutter[hidden] { display: none; }
+
+  /* 遮罩架是边长 150vmax 的正方形，大于视口对角线，任何角度旋转后短边都在屏幕外（G-M2）。 */
+  .t2-shutter-rig {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    translate: -50% -50%;
+    rotate: var(--shutter-angle);
+  }
+  /* 两片只平移；合上时在中线相接，各多 0.5% 防缝。 */
+  .t2-shutter-leaf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background: var(--t2-transition-surface);
+  }
+  .t2-shutter-leaf[data-leaf="a"] { top: 0; transform: translateY(-100%); }
+  .t2-shutter-leaf[data-leaf="b"] { bottom: 0; transform: translateY(100%); }
+  .t2-shutter-leaf[data-leaf="b"]::before {
+    content: ""; position: absolute; top: 1%; left: 0; right: 0; height: 1px;
+    background: var(--t2-transition-seam);
+  }
+  .t2-shutter[data-waiting] .t2-shutter-leaf[data-leaf="b"]::before {
+    background: var(--t2-transition-wait); animation: shutter-breathe 1.4s ease-in-out infinite alternate;
+  }
+
+  .t2-shutter-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--t2-transition-surface);
+    color: var(--t2-transition-ink);
+    opacity: 0;
+  }
+  .t2-shutter-glyph { display: block; width: 56px; height: 56px; }
+  .t2-shutter-title { font-size: 18px; letter-spacing: .08em; }
+  .t2-shutter[data-motion="reduced"] .t2-shutter-leaf { transform: translateY(0); }
+  .t2-shutter[data-motion="reduced"] .t2-shutter-card { opacity: 1; }
+  .scene-content, .scene-content-body { position: relative; height: 100%; min-height: 0; min-width: 0; }
+  .scene-route-shell { position: absolute; inset: 0; padding: clamp(24px, 5vw, 64px); background: var(--t2-paper); display: grid; gap: 20px; align-content: start; border-radius: inherit; }
+  .scene-route-shell i { display: block; height: 64px; border-radius: 4px; background: var(--t2-surface-soft); }
+  .scene-route-shell i:nth-child(2) { width: 75%; }
+  .scene-route-shell i:nth-child(3) { width: 55%; }
+  /* 主题滴墨晕染：旧画面静止，新画面由 lib/theme-ink.ts 逐帧 clip-path 揭开。 */
+  html[data-theme-ink]::view-transition,
+  html[data-theme-ink]::view-transition-group(*),
+  html[data-theme-ink]::view-transition-image-pair(*),
+  html[data-theme-ink]::view-transition-old(*),
+  html[data-theme-ink]::view-transition-new(*) { pointer-events: none; }
+  html[data-theme-ink]::view-transition-old(root),
+  html[data-theme-ink]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  html[data-theme-ink]::view-transition-new(root) { z-index: 1; }
+  @keyframes shutter-breathe { from { opacity: .3; } to { opacity: .8; } }
+  @media (prefers-reduced-motion: reduce) {
+    .t2-shutter .t2-shutter-leaf::before { animation: none; }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) { animation: none !important; }
+  }
+}

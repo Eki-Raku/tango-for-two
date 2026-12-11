@@ -1,0 +1,95 @@
+.DS_Store
+Thumbs.db
+
+# 前端 .env 文件
+/frontend/.env
+/frontend/.env.local
+
+# Local editor and agent state
+/.agents/
+/.codex/
+/.crew/
+/.idea/
+/.vscode/
+/.claude/
+/.superpowers/
+/.workbuddy/
+/.local_backups/
+/.docs-backup/
+/.playwright-mcp/
+/AGENTS.md
+/CLAUDE.md
+/CODEX.md
+/GEMINI.md
+**/plans/
+**/specs/
+**/reviews/
+**/*-design.md
+**/*-plan.md
+**/*-handoff.md
+**/*-review.md
+
+# Local design archive (logo assets, brand boards, etc.)
+/design/
+
+# Local generated artifacts
+/local-release-artifacts/
+/.release-checks/
+/output/
+
+# Local databases and SQLite sidecars/backups
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+
+# Local tooling scripts (macOS-only, regenerable)
+/scripts/tauri-icons/
+
+# Python
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Rust
+/target/
+/server/target/
+/backend/tests/e2e-host/target/
+
+# Node
+/node_modules/
+
+# Throwaway root lockfile
+/package-lock.json
+.superpowers/
+
+.playwright-cli/
+.antigravitycli/
+
+# Local acceptance receipts, generated coordination records and user uploads
+/runtime/
+/backend/uploads/
+/uploads/
+
+# Private self-host configuration
+/.env
+/backend/.env
+/.env.selfhost
+
+# Local collaboration documents
+AGENTS.md
+CLAUDE.md
+CODEX.md
+GEMINI.md
+
+# 本地移动推送配置、发送凭据与签名材料
+google-services*.json
+*-firebase-adminsdk-*.json
+fcm-sender.json
+*.jks
+*.keystore

@@ -1,0 +1,68 @@
+{
+  "metering_version": 3,
+  "group": {"id": 42, "name": "测试分组"},
+  "platform_package": {
+    "id": 7,
+    "name": "测试套餐",
+    "revision_id": 18,
+    "routes": [
+      {"purpose": "chat", "model_name": "fixture-model", "pricing": {"mode": "tiered_expr"}}
+    ]
+  },
+  "cycle": {
+    "id": "fixture-cycle",
+    "starts_at": "2026-11-01T00:00:00+00:00",
+    "ends_at": "2026-12-01T00:00:00+00:00",
+    "grant": "100.00000000",
+    "settled": "1.25000000",
+    "configured": true,
+    "ledger_remaining": "98.75000000",
+    "available": null,
+    "balance_state": "syncing",
+    "balance_as_of": "2026-11-25T10:00:00+00:00"
+  },
+  "usage": {
+    "calls": 3,
+    "credits": "1.25000000",
+    "measured_tokens": 1000,
+    "unknown_calls": 0,
+    "pending_calls": 1,
+    "pending_reconcile_calls": 2,
+    "unattributed_credits": "0.25000000",
+    "token_unknown_calls": 0,
+    "byok_calls": 0,
+    "byok_tokens": 0
+  },
+  "totals": {
+    "calls": 3,
+    "credits": "1.25000000",
+    "measured_tokens": 1000,
+    "unknown_calls": 0,
+    "pending_calls": 1,
+    "pending_reconcile_calls": 2,
+    "unattributed_credits": "0.25000000",
+    "token_unknown_calls": 0,
+    "byok_calls": 0,
+    "byok_tokens": 0
+  },
+  "items": [
+    {
+      "role_id": 123,
+      "purpose": "chat",
+      "billing_source": "platform",
+      "fallback_calls": 0,
+      "fallback_credits": "0.00000000",
+      "calls": 3,
+      "credits": "1.00000000",
+      "measured_tokens": 1000,
+      "unknown_calls": 0,
+      "pending_calls": 1,
+      "pending_reconcile_calls": 2,
+      "unattributed_credits": "0.00000000",
+      "token_unknown_calls": 0,
+      "byok_calls": 0,
+      "byok_tokens": 0
+    }
+  ],
+  "unattributed_calls": 0
+}

@@ -1,0 +1,12 @@
+[[permission]]
+identifier = "allow-native-auth"
+description = "Main window access to the current verified native session."
+commands.allow = [
+    "native_official_origin",
+    "native_auth_status",
+    "native_auth_exchange",
+    "native_auth_restore_credentials",
+    "native_auth_synchronize",
+    "native_auth_refresh",
+    "native_auth_invalidate",
+]

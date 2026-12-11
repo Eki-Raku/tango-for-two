@@ -1,0 +1,364 @@
+/* 标题与验证共用唱片封套；回到居中双栏位置，严格遵循真实 12 寸唱片物理比例（封套 > 内袋 > 黑胶盘）。 */
+@layer components {
+  .t2-opening {
+    --entry-sleeve: var(--t2-sleeve-bg, #84233c);
+    --entry-label: var(--t2-sleeve-label, #f4edf0);
+    --entry-foil: var(--t2-sleeve-foil, #d9ba7c);
+    display: grid;
+    height: 100dvh;
+    min-height: 0;
+    place-items: safe center;
+    padding: calc(40px + var(--safe-top)) max(24px, var(--safe-right)) calc(40px + var(--safe-bottom)) max(24px, var(--safe-left));
+    overflow: auto;
+    color: var(--t2-ink);
+    background: radial-gradient(ellipse at 26% 46%, color-mix(in oklab, var(--t2-accent) 10%, transparent), transparent 60%), var(--t2-paper);
+  }
+
+  .t2-entry {
+    width: min(1120px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 112px);
+    padding: 60px 32px;
+  }
+
+  .t2-entry-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.22;
+    pointer-events: none;
+  }
+
+  /* 12 寸黑胶盘：直径约为外封套宽度的 92%（70% vs 76%），居中滑出于封套右侧 */
+  .t2-entry-record {
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    right: 0;
+    top: 7.3%;
+    border-radius: 50%;
+    background-color: transparent;
+    background-image: var(--t2-part-vinyl-platter, url("/skins/red-seal/parts/vinyl-platter.webp"));
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: var(--t2-phys-filter, none) drop-shadow(0 16px 26px #1714183d);
+    display: grid;
+    place-items: center;
+    transform: translateX(0) rotate(0deg);
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .t2-entry-record {
+    filter: var(--t2-phys-filter, none) drop-shadow(0 20px 32px #00000090);
+  }
+
+  .t2-opening[data-face="back"] .t2-entry-record {
+    transform: translateX(8%) rotate(96deg);
+  }
+
+  .t2-entry-record-label {
+    width: 32%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--entry-sleeve);
+    background-image: var(--t2-part-red-seal-wafer, url("/skins/red-seal/parts/red-seal-wafer.webp"));
+    background-size: 102% 102%;
+    background-position: center;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: 0 0 0 2px #1a161c, inset 0 1px 1px #ffffff1f;
+  }
+
+  .t2-entry-record-label img {
+    width: 44%;
+    transform: translateY(-20%);
+    filter: drop-shadow(0 1px 2px #17141840);
+  }
+
+  .t2-entry-record-label i {
+    position: absolute;
+    width: 6.5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #171418;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--entry-foil) 65%, transparent);
+    top: 63%;
+  }
+
+  /* 外封套与防尘内袋共用同一旋转骨架，确保内袋严格贴合在封套上下边界之内 */
+  .t2-entry-jacket-wrap {
+    position: absolute;
+    top: 3.6%;
+    left: 0;
+    width: 76%;
+    aspect-ratio: 1;
+    transform: rotate(-7deg);
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .t2-opening[data-face="back"] .t2-entry-jacket-wrap {
+    transform: rotate(-3deg);
+  }
+
+  /* 防尘米白棉纸内袋：高度为外封套的 95%，从封套右口微露半圆抽拉缺口 */
+  .t2-entry-inner-lip {
+    position: absolute;
+    top: 2.5%;
+    bottom: 2.5%;
+    right: -5.4%;
+    width: 38%;
+    z-index: 0;
+    background-image: var(--t2-part-inner-sleeve-lip, url("/skins/red-seal/parts/inner-sleeve-lip.webp"));
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+    filter: drop-shadow(0 6px 12px #17141824);
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .t2-opening[data-face="back"] .t2-entry-inner-lip {
+    transform: translateX(3%);
+  }
+
+  /* 外封套（R3-C 酒红硬卡纸 + 左侧米白日版书腰 OBI） */
+  .t2-entry-sleeve {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    container-type: inline-size;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: var(--entry-sleeve);
+    background-image: var(--t2-part-sleeve-jacket, url("/skins/red-seal/parts/sleeve-jacket.webp"));
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+      var(--t2-phys-rim, inset 0 1px 0 #ffffff2a),
+      -2px 0 0 #0000001e inset,
+      0 22px 32px -12px #00000044;
+    filter: var(--t2-phys-filter, none);
+  }
+
+  .t2-entry-sleeve::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(122deg, #ffffff10 0%, transparent 44%, #00000016 100%);
+  }
+
+  /* 左侧米白书腰 OBI 印刷区（精确对齐 R3-C 图面 7.6% ~ 24.3% 位置） */
+  .t2-entry-obi {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 7.6%;
+    width: 16.7%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9.5% 6% 8.5%;
+    text-align: center;
+  }
+
+  .t2-entry-obi-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 3.4cqi;
+  }
+
+  /* 酒红油墨印制在米白书腰上的 T² 标识 */
+  .t2-entry-obi-mark {
+    display: block;
+    width: 9.2cqi;
+    height: 7.4cqi;
+    flex: none;
+    background-color: #8e2842;
+    -webkit-mask: url("/logo-mono.svg") center / contain no-repeat;
+    mask: url("/logo-mono.svg") center / contain no-repeat;
+  }
+
+  .t2-entry-side {
+    font: 600 2.25cqi/1 var(--t2-mono);
+    letter-spacing: 0.09em;
+    color: #2b2329;
+    white-space: nowrap;
+  }
+
+  .t2-entry-obi-rule {
+    width: 10cqi;
+    height: 1px;
+    background: color-mix(in srgb, #8e2842 62%, transparent);
+  }
+
+  /* 书腰底部活字目录：年 / 月日 / 版本号 */
+  .t2-entry-obi-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5cqi;
+    font-family: var(--t2-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+
+  .t2-entry-obi-year {
+    font-size: 2.7cqi;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #261f25;
+    white-space: nowrap;
+  }
+
+  .t2-entry-obi-md {
+    font-size: 2.5cqi;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #74646a;
+    white-space: nowrap;
+  }
+
+  .t2-entry-obi-ver {
+    margin-top: 2cqi;
+    font-size: 2.05cqi;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #8e2842;
+    white-space: nowrap;
+  }
+
+  /* 右侧酒红主版面（25% ~ 100%）：刊头字 + 居中双环 + 右下火漆角章 */
+  .t2-entry-sleeve-main {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 25.2%;
+    right: 0;
+    z-index: 2;
+  }
+
+  .t2-entry-sleeve-title {
+    position: absolute;
+    top: 10.5%;
+    left: 11%;
+    right: 10%;
+    font: 600 4.35cqi/1 Georgia, "Times New Roman", "Songti SC", serif;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--entry-label) 92%, var(--entry-foil));
+    white-space: nowrap;
+  }
+
+  .t2-entry-duet {
+    position: absolute;
+    inset: 31% 14% 21% 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.92;
+  }
+
+  .t2-entry-duet i {
+    position: relative;
+    width: 60%;
+    aspect-ratio: 1;
+    flex: none;
+    border: 1.5px solid color-mix(in srgb, var(--entry-foil) 86%, var(--entry-label));
+    border-radius: 50%;
+  }
+
+  .t2-entry-duet i::after {
+    content: "";
+    position: absolute;
+    inset: 2.2cqi;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--entry-foil) 55%, var(--entry-label));
+  }
+
+  .t2-entry-duet i + i {
+    margin-left: -26%;
+    background: color-mix(in srgb, var(--entry-label) 6%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--entry-foil) 78%, var(--entry-label));
+  }
+
+  .t2-entry-seal {
+    position: absolute;
+    right: 9.5%;
+    bottom: 8.5%;
+    width: 19%;
+    aspect-ratio: 1;
+    z-index: 2;
+    background-image: var(--t2-part-red-seal-wafer, url("/skins/red-seal/parts/red-seal-wafer.webp"));
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 3px 6px #1a070d4d);
+  }
+
+  .t2-entry-content {
+    min-width: 0;
+  }
+
+  .t2-entry-brand { margin: 0 0 44px; }
+  .t2-entry-brand .app-brand-wordmark { width: 100%; height: auto; aspect-ratio: 6.16; }
+  .t2-entry-pages { display: grid; }
+  .t2-entry-face { grid-area: 1 / 1; min-width: 0; }
+  .t2-entry-face[aria-hidden="true"] { display: none; }
+  @keyframes t2-entry-face-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .t2-entry-face:not([aria-hidden="true"]) {
+    animation: t2-entry-face-in 220ms var(--t2-out) both;
+  }
+  .t2-entry-title { display: flex; padding-block: 8px; }
+  .t2-entry-start { min-width: 200px; justify-content: space-between; gap: 48px; }
+  .t2-entry-start svg { transition: transform 180ms var(--t2-out); }
+  .t2-entry-start:hover svg { transform: translate(2px, -2px); }
+  .t2-opening[data-face="back"] .t2-entry-brand { max-width: 230px; margin-bottom: 36px; }
+  .t2-entry-auth { display: flex; flex-direction: column; gap: 16px; }
+  .t2-envelope-back-title { font: 600 clamp(24px, 3vw, 28px)/1.3 var(--t2-sans); margin: 0; }
+  .t2-envelope-back-lede { font-size: 14px; line-height: 1.6; color: var(--t2-ink-2); overflow-wrap: anywhere; margin: -4px 0 8px; }
+  .t2-envelope-form { display: grid; --surface-radius-field: var(--t2-radius-control); }
+  .t2-envelope-step { display: grid; gap: 20px; }
+  .t2-envelope-channel { display: flex; gap: 8px; padding-bottom: 4px; }
+  .t2-envelope-channel button { min-height: 44px; min-width: 104px; border-radius: var(--t2-radius-control); }
+  .t2-envelope-field { display: grid; gap: 10px; font-size: 14px; color: var(--t2-ink-2); }
+  .t2-envelope-field input { height: 52px; font-size: 16px; background: var(--t2-panel); }
+  .t2-envelope-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 13px; color: var(--t2-ink-2); }
+  .t2-envelope-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .t2-envelope-row button { min-height: 44px; }
+  .t2-envelope-back-close { margin-top: 8px; align-self: flex-start; min-height: 44px; }
+
+  @media (max-width: 760px) {
+    .t2-entry { max-width: 420px; grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 12px 0; }
+    .t2-entry-art { width: 78%; justify-self: center; }
+    .t2-entry-brand { margin-bottom: 28px; }
+    .t2-entry-title { justify-content: center; }
+    .t2-opening[data-face="back"] .t2-entry { gap: 28px; }
+    .t2-opening[data-face="back"] .t2-entry-art { width: 44%; }
+    .t2-opening[data-face="back"] .t2-entry-brand { max-width: 200px; margin-bottom: 28px; }
+  }
+  @media (max-height: 600px) {
+    .t2-opening { padding-block: calc(20px + var(--safe-top)) calc(20px + var(--safe-bottom)); }
+    .t2-entry { padding-block: 0; }
+    .t2-opening[data-face="back"] .t2-entry-art { display: none; }
+    .t2-opening[data-face="back"] .t2-entry { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t2-entry-record,
+    .t2-entry-jacket-wrap,
+    .t2-entry-inner-lip,
+    .t2-entry-start svg { transition: none; }
+    .t2-opening[data-face="back"] .t2-entry-record { transform: none; }
+    .t2-opening[data-face="back"] .t2-entry-jacket-wrap { transform: rotate(-7deg); }
+    .t2-opening[data-face="back"] .t2-entry-inner-lip { transform: none; }
+    .t2-entry-face:not([aria-hidden="true"]) { animation: none; }
+  }
+}

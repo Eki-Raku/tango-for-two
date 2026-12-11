@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* @t2/tokens + @t2/ui 共享精密印刷材质底座 */
+@import "../design-system/tokens/tokens.css";
+@import "../design-system/ui/ui.css";
+
+/* T² 游戏域映射变量，先于组件样式 */
+@import "../styles/t2/tokens.css";
+
+/* 统一控件外观（G-C1–C8），位于 components 层，调用处的 Tailwind 类仍可覆盖 */
+@import "../styles/t2/controls.css";
+@import "../styles/t2/controls-extra.css";
+@import "../styles/t2/dialogs.css";
+@import "../styles/t2/scene-cut.css";
+@import "../styles/t2/chat.css";
+
+@import "../styles/t2-effects.css";
+
+@import "../styles/app-components.css";
+@import "../styles/t2/pages.css";
+@import "../styles/t2/opening.css";
+@import "../styles/t2/companion-layout.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── OS-specific font fallback overrides ── */
+:root[data-os="macos"],
+:root[data-os="ios"] {
+  --font-content: "Songti SC", "STSongti-SC", "Source Han Serif SC", serif;
+}
+
+:root[data-os="windows"] {
+  --font-content: "SimSun", "STSong", "Source Han Serif SC", serif;
+}
+
+:root[data-os="linux"],
+:root[data-os="android"] {
+  --font-content: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}

@@ -1,0 +1,17 @@
+.DS_Store
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+/build-game-app/
+/build-admin-console/
+/.playwright-cli/
+/output/playwright/
+
+# idea
+/.idea/
+/.vscode/
+
+# 本项目用 npm（package-lock.json），不使用 yarn
+yarn.lock

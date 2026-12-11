@@ -1,0 +1,53 @@
+.t2-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--muted) 72%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 58%, transparent);
+  }
+
+.t2-skeleton-surface {
+    background: color-mix(in srgb, var(--card) 58%, var(--muted) 42%);
+  }
+
+.t2-skeleton-muted {
+    background: color-mix(in srgb, var(--muted) 78%, var(--background) 22%);
+  }
+
+.t2-skeleton-accent {
+    background: color-mix(in srgb, var(--primary) 12%, var(--muted) 88%);
+  }
+
+.t2-skeleton-line {
+    background: color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+
+.t2-skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%);
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      color-mix(in srgb, var(--background) 44%, transparent) 46%,
+      transparent 72%
+    );
+    animation: t2-skeleton-shimmer 1.45s ease-in-out infinite;
+  }
+
+.t2-skeleton-motion-enabled .t2-skeleton-shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+
+.t2-skeleton-motion-enabled [data-skeleton-motion="line"] {
+    background-image: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--foreground) 8%, transparent) 0%,
+      color-mix(in srgb, var(--background) 48%, transparent) 44%,
+      color-mix(in srgb, var(--foreground) 12%, transparent) 58%,
+      color-mix(in srgb, var(--foreground) 8%, transparent) 100%
+    );
+    background-size: 220% 100%;
+    background-position-x: 0%;
+  }

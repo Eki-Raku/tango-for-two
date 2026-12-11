@@ -1,0 +1,226 @@
+.workshop-progress-meta {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    align-items: baseline;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+  }
+
+.workshop-progress-elapsed {
+    font-variant-numeric: tabular-nums;
+  }
+
+.workshop-progress-nudge {
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+.workshop-progress-actions {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+.workshop-progress-cancel-button,
+  .workshop-progress-skip-button {
+    min-height: 44px;
+    appearance: none;
+    border: 1px solid var(--panel-border);
+    background: var(--card);
+    color: var(--foreground);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--t2-radius);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+.workshop-progress-cancel-button:hover:not(:disabled),
+  .workshop-progress-skip-button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent-strong) 8%, var(--card));
+    border-color: color-mix(in srgb, var(--accent-strong) 32%, var(--panel-border));
+  }
+
+.workshop-progress-cancel-button:disabled,
+  .workshop-progress-skip-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+.workshop-warning-banner {
+    margin: 0.85rem 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--t2-danger) 4%, var(--t2-surface));
+    border: 1px solid color-mix(in srgb, var(--t2-danger) 32%, var(--t2-line));
+    color: var(--t2-ink);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--t2-ink) 10%, transparent);
+  }
+.workshop-warning-banner h2 {
+    margin: 0 0 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--t2-ink);
+  }
+.workshop-warning-banner ul {
+    margin: 0 0 0.5rem;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+/* --- /roles new-character ring/glow (Task 19) --- */
+  .role-card.is-just-created {
+    animation: role-just-created 2.5s ease-out forwards;
+    box-shadow: 0 0 0 2px var(--accent-strong);
+  }
+
+@keyframes role-just-created {
+    0% { box-shadow: 0 0 0 2px var(--accent-strong), 0 0 24px 8px color-mix(in srgb, var(--accent-strong) 40%, transparent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+.numeric-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+.soft-scrollbar {
+    /* round-7: pull thumb color from --muted-foreground so the scrollbar
+       follows the T² light/dark theme automatically.
+       Each theme already defines --muted-foreground, so no per-theme override
+       is needed. The 28% alpha keeps the scrollbar subtle in idle and the
+       42% hover color gives a clear interactive cue. */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 28%, transparent) transparent;
+  }
+
+.soft-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+.soft-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+.soft-scrollbar::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 28%, transparent);
+    border-radius: var(--t2-radius);
+  }
+
+.soft-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--muted-foreground) 42%, transparent);
+  }
+
+/* Global fallback so any overflow:auto/scroll element that wasn't
+     opted into .soft-scrollbar still gets a theme-aware scrollbar
+     instead of the OS default. The selector skips the scrollbar
+     itself with :where(*) to avoid specificity wars. */
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 22%, transparent) transparent;
+  }
+
+:where(*)::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+:where(*)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+:where(*)::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 22%, transparent);
+    border-radius: var(--t2-radius);
+  }
+
+:where(*)::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--muted-foreground) 36%, transparent);
+  }
+
+.surface-input {
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    box-shadow: var(--field-shadow);
+    border-radius: var(--surface-radius-field);
+  }
+
+/* G-H1 聊天窄顶栏：48px，小头像 + 名字 + 在线状态；状态点是黄色菱形，输入中改为墨色。 */
+.chat-role-notch {
+    position: relative;
+    display: flex;
+    height: 48px;
+    min-width: 0;
+    max-width: min(22rem, calc(100vw - 8rem));
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 0 10px;
+    border: 1px solid var(--t2-line);
+    border-top: 0;
+    border-radius: 0;
+    background: var(--t2-panel);
+    color: var(--t2-ink);
+  }
+
+.chat-role-notch-name {
+    flex: 0 0 auto;
+    max-width: 45%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+.chat-role-notch-presence {
+    display: inline-flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    align-items: center;
+    gap: 6px;
+    color: var(--t2-ink-2);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+.chat-role-notch-status-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+.chat-role-notch-status {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--t2-accent);
+    rotate: 45deg;
+  }
+
+.chat-role-notch[data-role-connected="false"] .chat-role-notch-status,
+.chat-role-notch[data-role-status-kind="unknown"] .chat-role-notch-status {
+    background: var(--t2-line-strong);
+  }
+
+.chat-role-notch[data-role-status-kind="typing"] .chat-role-notch-presence {
+    color: var(--t2-ink);
+  }
+
+.chat-role-notch[data-role-status-kind="typing"] .chat-role-notch-status {
+    background: var(--t2-ink);
+  }
+
+.chat-role-notch[data-role-status-kind="blocked"] .chat-role-notch-status,
+  .chat-role-notch[data-role-status-kind="sleeping"] .chat-role-notch-status {
+    background: var(--t2-ink-2);
+  }

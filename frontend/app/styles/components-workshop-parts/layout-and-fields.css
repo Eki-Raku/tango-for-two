@@ -1,0 +1,296 @@
+/* Game Workshop v2 组件层：step1/2/3、reference、memory wall、progress overlay。
+ * 自 app-components.css 连续切分；经 barrel 以 layer(components) 导入。 */
+
+  /* ===== Workshop v2 ===== */
+
+  .workshop-shell {
+    --workshop-progressbar-height: 56px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+
+/* Theme-aware icon base — used by WorkshopIcon component.
+     The `mask-image + background-color: currentColor` trick makes the icon
+     pick up its color from the parent's `color` property, so the same icon
+     reads correctly in both T² light and dark modes.
+     Inline `<img src=*.svg>` cannot do this because the SVG document is a
+     separate replaced-element context where `stroke="currentColor"` falls
+     back to black. */
+  .workshop-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+/* 创建步骤与可回退入口共用完整触控区域。 */
+.workshop-progressbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--workshop-progressbar-height); flex-shrink: 0; padding-block: 4px; background: var(--t2-surface-soft); }
+.workshop-progressbar-track { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.workshop-progressbar-step { display: flex; align-items: center; gap: 8px; }
+.workshop-progressbar-line { width: 16px; height: 1px; background: var(--t2-line); }
+.workshop-progressbar-dot[data-slot="button"] { min-width: 44px; gap: 8px; border-radius: 4px; }
+.workshop-progressbar-dot[data-slot="button"]:is(:hover, :active):not(:disabled) { background-color: transparent; transform: none; }
+.workshop-progressbar-dot[aria-current="step"]:hover:not(:disabled) { color: var(--t2-on-accent-soft); }
+.workshop-progressbar-dot-current { opacity: 1; }
+.workshop-progressbar-marker { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.workshop-progressbar-check { display: inline-grid; place-items: center; width: 12px; height: 12px; }
+.workshop-progressbar-dot-done .workshop-progressbar-check { color: var(--t2-accent); }
+.workshop-progressbar-number { font-size: 11px; font-variant-numeric: tabular-nums; }
+.workshop-progressbar-close[data-slot="button"] { width: 44px; height: 44px; flex-shrink: 0; color: var(--t2-ink-2); }
+.workshop-step1 { display: flex; align-items: flex-start; justify-content: center; padding: clamp(24px, 5vh, 56px) 4px 32px; width: 100%; }
+.workshop-step1-card { width: 100%; max-width: 34rem; display: flex; flex-direction: column; gap: 24px; padding: clamp(20px, 3vw, 32px); border-radius: 8px; background: var(--t2-panel); border: 1px solid var(--t2-line); box-shadow: none; }
+.workshop-step2 { padding: 10px 4px 28px; }
+.workshop-step2-list { width: 100%; max-width: 56rem; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
+.workshop-profile-grid { display: block; }
+.workshop-step2-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.workshop-step2-pager > [data-slot="button"]:first-child {
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.workshop-step2-pager > [data-slot="button"]:last-child {
+  justify-self: end;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.workshop-step2-pager-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workshop-step2-pager-meta {
+  font-family: var(--t2-mono);
+  font-size: 0.78rem;
+  color: var(--t2-ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-inline: 4px;
+}
+.workshop-field-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 8px; background: var(--t2-panel); border: 1px solid var(--t2-line); }
+.workshop-profile-content { line-height: 1.85; }
+.workshop-reference-section { padding-block: 16px; border-top: 1px solid var(--t2-line); }
+@media (max-width: 639px) {
+  .workshop-field-card { padding: 14px; }
+}
+@media (max-width: 639px) {
+  .workshop-shell { --workshop-progressbar-height: 46px; }
+  .workshop-progressbar { gap: 6px; }
+  .workshop-progressbar-track { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .workshop-progressbar-step { min-width: 0; }
+  .workshop-progressbar-line { display: none; }
+  .workshop-progressbar-dot[data-slot="button"] { width: 100%; min-height: 36px; height: 36px; padding: 4px 6px; flex-direction: row; justify-content: center; gap: 4px; font-size: 12px; }
+  .workshop-progressbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .workshop-step1 { padding-top: 16px; }
+}
+
+.workshop-reference-pack-region {
+    min-width: 0;
+  }
+
+.workshop-reference-pack-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+.workshop-reference-pack-row {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.6rem 0.45rem 0.5rem;
+  }
+
+.workshop-reference-pack-stage {
+    position: relative;
+    flex: 0 0 auto;
+    height: 9.25rem;
+    transition: width 180ms ease;
+  }
+
+.workshop-reference-pack-card,
+  .workshop-reference-upload-card {
+    width: 6.75rem;
+    height: 9rem;
+    border-radius: var(--t2-radius);
+    border: 1px solid color-mix(in srgb, var(--panel-border) 82%, var(--foreground) 18%);
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    box-shadow: 0 0.55rem 1.2rem color-mix(in srgb, #000 22%, transparent);
+  }
+
+.workshop-reference-pack-card {
+    position: absolute;
+    top: 0;
+    overflow: hidden;
+    z-index: var(--reference-z, 1);
+    transform: rotate(var(--reference-rotation));
+    transform-origin: 50% 100%;
+    outline: none;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+.workshop-reference-pack-card:hover,
+  .workshop-reference-pack-card:focus-within {
+    z-index: 18;
+    transform: translateY(-1.2rem) rotate(0deg) scale(1.025);
+    border-color: color-mix(in srgb, var(--accent-strong) 65%, var(--panel-border));
+    box-shadow: 0 1rem 2rem color-mix(in srgb, #000 30%, transparent);
+  }
+
+.workshop-reference-pack-card[data-pinned="true"] {
+    z-index: 15;
+    transform: translateY(-1.2rem) rotate(0deg) scale(1.025);
+    border-color: var(--accent-strong);
+    box-shadow:
+      0 1rem 2rem color-mix(in srgb, #000 30%, transparent),
+      0 0 0 2px color-mix(in srgb, var(--accent-strong) 24%, transparent);
+  }
+
+.workshop-reference-pack-card:hover[data-pinned="true"],
+  .workshop-reference-pack-card:focus-within[data-pinned="true"] {
+    z-index: var(--t2-z-sticky, 20);
+  }
+
+.workshop-reference-pack-open {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+
+.workshop-reference-pack-open img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: color-mix(in srgb, var(--muted) 70%, transparent);
+    user-select: none;
+    pointer-events: none;
+  }
+
+.workshop-reference-evidence {
+    position: absolute;
+    left: 0.4rem;
+    bottom: 0.4rem;
+    z-index: 3;
+    max-width: calc(100% - 0.8rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, white 42%, transparent);
+    border-radius: var(--t2-radius);
+    background: color-mix(in srgb, #101522 76%, transparent);
+    color: white;
+    font-size: 0.625rem;
+    line-height: 1.25rem;
+    padding: 0 0.35rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+.workshop-reference-pack-delete {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    width: 1.85rem;
+    height: 1.85rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--destructive) 55%, white 25%);
+    border-radius: var(--t2-radius);
+    background: color-mix(in srgb, var(--destructive) 84%, #1a0b0b 16%);
+    color: white;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.25rem);
+    transition: opacity 140ms ease, transform 140ms ease;
+  }
+
+.workshop-reference-pack-card:hover .workshop-reference-pack-delete,
+  .workshop-reference-pack-card:focus-within .workshop-reference-pack-delete {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+.workshop-reference-pack-delete:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+.workshop-reference-upload-card {
+    position: relative;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--accent-strong);
+    cursor: pointer;
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+
+.workshop-reference-upload-card:hover:not(:disabled),
+  .workshop-reference-upload-card:focus-within {
+    color: var(--accent-strong);
+    transform: translateY(-0.2rem);
+    border-color: var(--accent-strong);
+    background: color-mix(in srgb, var(--accent-strong) 8%, var(--card));
+  }
+
+.workshop-reference-upload-card[data-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+
+.workshop-reference-upload-card[data-uploading="true"] .workshop-icon {
+    animation: workshop-reference-upload-pulse 900ms ease-in-out infinite alternate;
+  }
+
+.workshop-reference-error {
+    margin-top: 0.25rem;
+    color: var(--destructive);
+    font-size: 0.78rem;
+  }
+
+@keyframes workshop-reference-upload-pulse {
+    from { opacity: 0.45; transform: translateY(1px); }
+    to { opacity: 1; transform: translateY(-1px); }
+  }
+
+@media (prefers-reduced-motion: reduce) {
+    .workshop-reference-pack-stage,
+    .workshop-reference-pack-card,
+    .workshop-reference-pack-delete,
+    .workshop-reference-upload-card {
+      transition: none;
+    }
+    .workshop-reference-upload-card[data-uploading="true"] .workshop-icon {
+      animation: none;
+    }
+  }

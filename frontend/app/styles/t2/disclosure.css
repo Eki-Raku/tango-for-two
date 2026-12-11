@@ -1,0 +1,18 @@
+/* 原生 details 负责开合。支持内容尺寸插值的引擎额外播放过渡。 */
+@supports (interpolate-size: allow-keywords) {
+  .about-diagnostics::details-content,
+  .schedule-month-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size var(--t2-state) var(--t2-spring-deck),
+      opacity var(--t2-fast) ease,
+      content-visibility var(--t2-state) allow-discrete;
+  }
+  .about-diagnostics[open]::details-content,
+  .schedule-month-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

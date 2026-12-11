@@ -1,0 +1,7 @@
+{
+  "identifier": "native-auth",
+  "description": "Current verified native session on macOS, Windows and Android.",
+  "platforms": ["macOS", "windows", "android"],
+  "windows": ["main"],
+  "permissions": ["allow-native-auth"]
+}

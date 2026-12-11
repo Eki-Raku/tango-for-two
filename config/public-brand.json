@@ -1,0 +1,14 @@
+{
+  "public_name": "Tango for Two",
+  "short_name": "T²",
+  "tagline": "灵魂，与你相遇",
+  "legal_display_name": "Tango for Two",
+  "support_email": "support@example.invalid",
+  "logo_path": "/logo.svg",
+  "favicon_path": "/favicon.svg",
+  "og_image_path": "/brand/share.png",
+  "desktop_product_name": "Tango for Two",
+  "desktop_identifier": "com.tangofortwo",
+  "payment_product_prefix": "T2",
+  "email_sender_name": "Tango for Two"
+}

@@ -1,0 +1,7 @@
+{
+  "identifier": "local-personal-settings",
+  "description": "Personal settings for the verified account in the native game.",
+  "platforms": ["macOS", "windows", "android"],
+  "windows": ["main"],
+  "permissions": ["allow-local-personal-settings"]
+}

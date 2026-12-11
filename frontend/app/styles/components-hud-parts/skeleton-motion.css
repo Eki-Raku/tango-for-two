@@ -1,0 +1,13 @@
+@keyframes t2-skeleton-shimmer {
+    to {
+      transform: translateX(120%);
+    }
+  }
+
+@media (prefers-reduced-motion: reduce) {
+    .t2-skeleton-shimmer::after {
+      animation: none;
+      transform: none;
+      opacity: 0;
+    }
+  }

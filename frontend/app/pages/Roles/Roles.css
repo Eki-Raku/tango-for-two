@@ -1,0 +1,97 @@
+.role-gallery {
+  height: 100%; min-height: 0; display: flex; flex-direction: column;
+  color: var(--t2-ink); overflow: hidden;
+}
+.role-gallery-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 4px 4px 16px; flex-shrink: 0; }
+.role-gallery-create-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.role-gallery-count { color: var(--t2-ink-2); font-size: 13px; }
+.role-gallery-tools [data-slot="button"] { gap: 8px; }
+.role-mobile-snap-rail {
+  display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); flex: 1; min-height: 0;
+  overflow: auto; padding: 28px 24px 48px;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 24px; overscroll-behavior-x: contain;
+}
+.role-mobile-snap-rail::before, .role-mobile-snap-rail::after { content: ""; margin: auto; }
+.role-gallery-card {
+  position: relative; flex: 0 0 auto; width: clamp(248px, 24vw, 320px); aspect-ratio: 0.67;
+  border-radius: 4px; perspective: 1400px; scroll-snap-align: center;
+}
+.role-gallery-card-body { position: relative; height: 100%; width: 100%; border-radius: inherit; transform-style: preserve-3d; pointer-events: none; }
+.role-gallery-trigger[data-slot="button"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
+  border-radius: inherit; border: 0; background: transparent; box-shadow: none;
+}
+.role-gallery-trigger[inert] { pointer-events: none; }
+.role-gallery-trigger:focus-visible { outline: 3px solid var(--t2-accent); outline-offset: 5px; }
+.role-gallery-face {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+  border: 1px solid var(--t2-line); background: var(--t2-panel);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: var(--t2-shadow);
+  transition: border-color var(--t2-fast) ease, box-shadow var(--t2-state) var(--t2-spring-deck);
+}
+.role-gallery-front { display: flex; flex-direction: column; padding: 9px; transform: rotateY(0deg); }
+/* View Transition 截图会把 preserve-3d 压平，导致背面 rotateY(180deg) 水平镜像透出；
+   转场期间把静止态卡片临时压回平面 0deg 并隐藏不可见面，彻底消除主题切换时的文字镜像闪烁。 */
+html[data-theme-ink="running"] .role-gallery-card-body {
+  transform-style: flat !important;
+  transform: none !important;
+}
+html[data-theme-ink="running"] .role-gallery-card[data-flipped="false"] .role-gallery-back,
+html[data-theme-ink="running"] .role-gallery-card[data-flipped="true"] .role-gallery-front {
+  visibility: hidden !important;
+}
+html[data-theme-ink="running"] .role-gallery-card[data-flipped="true"] .role-gallery-back {
+  transform: none !important;
+}
+.role-gallery-card[data-current="true"] .role-gallery-face { border-color: var(--t2-accent); }
+.role-gallery-card[data-archived="true"] .role-gallery-portrait { filter: grayscale(1); opacity: 0.6; }
+.role-gallery-portrait { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 2px; border: 1px solid var(--t2-line); background: var(--t2-surface-soft); }
+.role-gallery-image { width: 100%; height: 100%; object-fit: cover; }
+.role-gallery-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 22px; padding: 24px; background: radial-gradient(ellipse at 50% 25%, color-mix(in srgb, var(--t2-ink) 5%, transparent), transparent 70%); }
+.role-gallery-monogram { display: grid; place-items: center; width: 112px; height: 140px; border-block: 1px solid var(--t2-line); font-size: 64px; font-weight: 400; color: var(--t2-ink-2); }
+.role-gallery-badges { position: absolute; top: 12px; inset-inline: 12px; display: flex; justify-content: space-between; gap: 8px; }
+.role-gallery-badges > span { display: flex; align-items: center; gap: 5px; min-height: 26px; padding: 3px 9px; border-radius: 2px; border: 1px solid var(--t2-line); background: var(--t2-panel); color: var(--t2-ink); font-size: 11px; }
+.role-gallery-badges .role-gallery-unread { margin-left: auto; }
+.role-gallery-generating { position: absolute; bottom: 12px; inset-inline: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 4px; border: 1px solid var(--t2-line); background: var(--t2-panel); font-size: 12px; }
+.role-gallery-caption { min-height: 84px; padding: 16px 12px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.role-gallery-caption h2 { margin: 0 0 4px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; overflow-wrap: anywhere; }
+.role-gallery-caption span, .role-gallery-caption > svg { color: var(--t2-ink-2); font-size: 12px; }
+.role-gallery-back { transform: rotateY(180deg); display: flex; flex-direction: column; padding: 28px 24px 20px; }
+.role-gallery-back::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--t2-line); border-radius: 2px; pointer-events: none; }
+.role-gallery-back-heading { margin: auto 0 24px; }
+.role-gallery-back-heading > span { font-size: 12px; color: var(--t2-ink-2); }
+.role-gallery-back-heading h2 { margin: 10px 0 0; font-size: 27px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.role-gallery-actions { display: grid; gap: 12px; margin-bottom: auto; flex-shrink: 0; }
+.role-gallery-actions button { min-height: 48px; gap: 10px; }
+.role-gallery-back button { pointer-events: auto; position: relative; }
+.role-gallery-back[inert] button { pointer-events: none; }
+.role-gallery-back-footer { display: grid; gap: 8px; margin-top: 20px; flex-shrink: 0; }
+.role-gallery-back-footer > button { justify-self: center; color: var(--t2-ink-2); }
+.role-gallery-back-footer > .role-gallery-delete {
+  width: 100%; min-height: 44px; border-radius: 4px;
+  color: var(--t2-danger); background: color-mix(in srgb, var(--t2-danger) 13%, var(--t2-panel));
+}
+.role-gallery-back-footer > .role-gallery-delete:hover:not(:disabled) {
+  color: var(--t2-danger); background: color-mix(in srgb, var(--t2-danger) 22%, var(--t2-panel));
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-gallery-face { transition: none; }
+}
+.role-gallery-empty { margin: auto; display: grid; justify-items: center; gap: 20px; color: var(--t2-ink-2); }
+@media (max-width: 639px) {
+  .role-gallery-tools { padding: 0 0 8px; }
+  .role-mobile-snap-rail { padding: 16px 10px 32px; gap: 20px; scroll-padding-inline: 10px; }
+  .role-gallery-card { width: min(270px, calc(100vw - 76px)); }
+  .role-gallery-back { padding: 24px 20px 18px; }
+}
+@media (max-height: 650px) and (min-width: 640px) {
+  .role-mobile-snap-rail { align-items: flex-start; padding-block: 12px 24px; }
+  .role-gallery-card { width: 230px; }
+  .role-gallery-back { padding: 18px 16px 14px; }
+  .role-gallery-back-heading { margin-bottom: 12px; }
+  .role-gallery-back-heading h2 { margin-top: 8px; font-size: 20px; }
+  .role-gallery-actions { gap: 8px; }
+  .role-gallery-actions button { min-height: 44px; }
+  .role-gallery-back-footer { gap: 4px; margin-top: 12px; }
+}

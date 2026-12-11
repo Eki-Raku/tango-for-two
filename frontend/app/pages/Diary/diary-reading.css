@@ -1,0 +1,70 @@
+/* D6 角色日记：类 iA Writer / Bear 纸感的高定双栏衬线阅读器（D1 4px/8px 精密印刷几何） */
+.diary-reading-view { display: grid; isolation: isolate; align-items: start; gap: 24px; min-width: 0; }
+.diary-date-panel {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--t2-line);
+  border-radius: 8px;
+  background: var(--t2-panel);
+  box-shadow: var(--t2-shadow);
+}
+.diary-date-panel #diary-calendar-panel { max-width: 24rem; margin-inline: auto; }
+.diary-calendar-toggle { gap: 8px; min-height: 44px; border: 0; border-radius: 4px; padding: 8px; box-shadow: none; font-size: 13px; }
+.diary-calendar-toggle time { white-space: normal; text-align: left; }
+.diary-calendar { --cell-size: 2.75rem; }
+.diary-calendar [data-day] { width: 100%; min-width: 0; border-radius: 4px; transition: background-color 140ms, box-shadow 140ms, transform 140ms; }
+.diary-calendar [data-day]:hover { box-shadow: inset 0 0 0 1px var(--t2-line); }
+.diary-calendar [data-day]:active { transform: scale(.96); }
+.diary-calendar [data-selected-single="true"] { box-shadow: none; }
+.diary-calendar .rdp-week, .diary-calendar .rdp-weekdays { gap: 2px; }
+.diary-calendar .rdp-today::before { border-radius: 4px; }
+.diary-calendar .diary-month-caption { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--t2-line); }
+.diary-calendar .diary-month-caption button { min-height: 44px; min-width: 30px; border-radius: 4px; box-shadow: none; }
+.diary-calendar-legend { display: flex; align-items: center; gap: 8px; padding: 12px 8px; color: var(--t2-ink-2); font-size: 12px; }
+.diary-calendar-legend i { width: 5px; height: 5px; border-radius: 50%; background: var(--t2-accent); }
+.diary-calendar .diary-day-has-entry button::after { border-radius: 50%; }
+.diary-calendar-footer { display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: start; gap: 8px; padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--t2-line); }
+.diary-reader-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.diary-reader-actions button { min-height: 44px; flex: 1; border-radius: 4px; border: 1px solid var(--t2-line); background: var(--t2-surface-soft); box-shadow: none; }
+.diary-date-help { display: contents; }
+.diary-date-help summary { cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; list-style: none; border-radius: 4px; }
+.diary-date-help summary::-webkit-details-marker { display: none; }
+.diary-date-help summary:hover, .diary-date-help[open] summary { background: var(--t2-surface-soft); color: var(--t2-ink); }
+.diary-date-help summary:focus-visible { outline: 2px solid var(--t2-accent); outline-offset: 2px; }
+.diary-date-help p { grid-column: 1 / -1; margin: 0; padding: 8px; overflow-wrap: anywhere; line-height: 1.7; }
+.diary-selected-hint { margin: 12px 8px 0; font-size: 12px; color: var(--t2-ink-2); }
+.diary-reader-panel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--t2-line);
+  border-radius: 8px;
+  background: var(--t2-panel);
+}
+.diary-reader-body { padding-block: 8px 24px; }
+.diary-prose {
+  max-width: 66ch;
+  margin-inline: auto;
+  font-family: var(--font-content);
+  font-size: 15px;
+  line-height: 2;
+  color: var(--t2-ink);
+}
+.diary-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+}
+@media (min-width: 64rem) {
+  .diary-reading-view { grid-template-columns: minmax(19rem, 22rem) minmax(0, 1fr); height: 100%; min-height: 0; gap: 28px; }
+  .diary-date-panel { max-height: 100%; overflow-y: auto; }
+  .diary-reader-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; padding-inline: 28px; }
+  .diary-reader-body { flex: 1; overflow-y: auto; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .diary-calendar [data-day] { transition: none; } .diary-calendar [data-day]:active { transform: none; } }
