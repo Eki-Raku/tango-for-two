@@ -173,14 +173,14 @@ def rows(site, s):
             txt = re.search(r"operator-page-value-cell[^>]*>\s*<p>(.*?)</p>", block, re.S)
             if not txt:
                 continue
-            for url, lang in re.findall(audio + r"（([中日])）", block):
-                yield ("中文" if lang == "中" else "日文"), plain(txt[1]), html.unescape(url)
+            for url, lang in re.findall(audio + r"（([中日英])）", block):
+                yield {"中":"中文","日":"日文","英":"英文"}[lang], plain(txt[1]), html.unescape(url)
     else:
         for row in re.split(r'(?=<div style="margin:2px 0px;width:100%;display: table;)', s):
             sources = re.findall(audio, row)
             if len(sources) < 4:
                 continue
-            for idx, (code, lang) in enumerate([("chs", "中文"), ("jp", "日文")]):
+            for idx, (code, lang) in enumerate([("chs", "中文"), ("jp", "日文"), ("en", "英文")]):
                 m = re.search(r'class="voice_text_' + code + r"[^>]+>(.*?)</div>", row, re.S)
                 if m:
                     yield lang, plain(m[1]), html.unescape(sources[idx])
@@ -214,9 +214,48 @@ def audiofile(item):
         return None
 
 
+EXAMPLES = {
+    "中文": "今天回来的路上，我替你带了一封信。",
+    "日文": "おかえりなさい。今日はどんな一日でしたか。",
+    "英文": "I brought a letter for you on my way home.",
+}
+
+
+def prepare_group(name, work, entry):
+    lang = entry["language"]
+    if lang not in EXAMPLES:
+        return None
+    gid = key(entry["page"], lang, name, work)
+    distinct = {}
+    for clip in entry["clips"]:
+        x = np.asarray(clip["pcm"], dtype="float32")
+        if x.ndim != 1 or not 30000 <= len(x) <= 432000:
+            continue
+        if not np.isfinite(x).all() or np.abs(x).max() < 0.01:
+            continue
+        buf = io.BytesIO()
+        sf.write(buf, x, 24000, format="WAV", subtype="PCM_16")
+        data = buf.getvalue()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in distinct:
+            continue
+        cid = key(gid, digest)
+        (AUDIO / (cid + ".wav")).write_bytes(data)
+        distinct[digest] = dict(
+            id=cid, source=clip["source"], text=clip["text"],
+            duration=round(len(x) / 24000, 2), digest=digest,
+        )
+    if len(distinct) < 2:
+        return None
+    return dict(
+        id=gid, page=entry["page"], language=lang, translated=entry.get("translated", False),
+        clips=list(distinct.values()), sampleText=EXAMPLES[lang],
+    )
+
+
 def discover(name, work, refresh=False):
     name, work = clean(name), clean(work)
-    loc = DB / (key("search-v3", name, work) + ".json")
+    loc = DB / (key("search-v4", name, work) + ".json")
     with gate:
         if not refresh and loc.exists() and time.time() - loc.stat().st_mtime < 86400:
             prev = read(loc)
@@ -263,14 +302,17 @@ def discover(name, work, refresh=False):
                         id=gid,
                         page=page,
                         language=lang,
-                        translated=site == "arknights" and lang == "日文",
+                        translated=site == "arknights" and lang != "中文",
                         clips=list(distinct.values()),
-                        sampleText="今天回来的路上，我替你带了一封信。"
-                        if lang == "中文"
-                        else "おかえりなさい。今日はどんな一日でしたか。",
+                        sampleText=EXAMPLES[lang],
                     )
                 )
-        groups.sort(key=lambda g: g["language"] != "中文")
+        from game_extra import groups as game_groups
+        for entry in game_groups(name, work, evidence["urls"]):
+            group = prepare_group(name, work, entry)
+            if group and all(g["id"] != group["id"] for g in groups):
+                groups.append(group)
+        groups.sort(key=lambda g: list(EXAMPLES).index(g["language"]))
         result = dict(name=name, work=work, evidence=evidence, groups=groups)
         save(loc, result)
         if not groups:

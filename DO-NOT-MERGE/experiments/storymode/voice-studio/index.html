@@ -1610,20 +1610,20 @@
 
     if (/日/.test(lang)) {
       if (hasHangul || hasLatin || hasCyrillic) {
-        return '当前声线仅支持日语单语，请勿混用其他语言文字。';
+        return '当前声线仅支持日文单语，请勿混用其他语言文字。';
       }
       if (!hasKana || /[还着这吗呢们说让给从没为请听谢见欢]/.test(trimmed) || trimmed.split(/[。.!?！？]+/).some(function(s) { return s.trim() && !/[ぁ-ヺ]/.test(s); })) {
-        return '请输入包含假名的纯日语台词，避免混入中文或其他语言。';
+        return '请输入包含假名的纯日文台词，避免混入中文或其他语言。';
       }
       return '';
     }
 
     if (/英/.test(lang)) {
       if (hasHan || hasKana || hasHangul || hasCyrillic) {
-        return '当前声线仅支持英语单语，请勿混用其他语言文字。';
+        return '当前声线仅支持英文单语，请勿混用其他语言文字。';
       }
       if (!hasLatin) {
-        return '请输入有效的英语台词。';
+        return '请输入有效的英文台词。';
       }
       return '';
     }

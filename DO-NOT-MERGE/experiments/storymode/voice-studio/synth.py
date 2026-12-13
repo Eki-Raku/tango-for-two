@@ -44,7 +44,7 @@ def run(job):
         torch.manual_seed(812)
         wavs, sr = model.generate_voice_clone(
             text=task["text"],
-            language={"中文": "Chinese", "日文": "Japanese"}[task["lang"]],
+            language={"中文": "Chinese", "日文": "Japanese", "英文": "English"}[task["lang"]],
             voice_clone_prompt=[prompt],
             non_streaming_mode=True,
             max_new_tokens=420,

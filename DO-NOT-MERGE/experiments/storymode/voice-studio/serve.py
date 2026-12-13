@@ -16,6 +16,9 @@ def single(text, lang):
     if not isinstance(text, str):
         return False
     t = unicodedata.normalize("NFKC", text.strip())
+    if lang == "英文":
+        return (2 <= len(t) <= 80 and bool(re.fullmatch(r"""[A-Za-z0-9 ,.!?'’:"-]+""", t))
+                and bool(re.search("[A-Za-z]", t)))
     if not 2 <= len(t) <= 80 or re.search(
         r"[^\u4e00-\u9fffぁ-ゖァ-ヺー々0-9、。「」『』…,.!? \-~:]", t
     ):

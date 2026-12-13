@@ -81,8 +81,16 @@ __pycache__/
 /backend/.env
 /.env.selfhost
 
-# Local collaboration documents
+# Keep legacy checkouts private while their local files are migrated.
 /docs/NO-NOT-MERGE/
+/docs/DO-NOT-PUSH/
+
+# Feature-branch materials. Local work, recordings and generated outputs stay private.
+/DO-NOT-MERGE/*
+!/DO-NOT-MERGE/README.md
+!/DO-NOT-MERGE/experiments/
+/DO-NOT-MERGE/experiments/*
+!/DO-NOT-MERGE/experiments/storymode/
 AGENTS.md
 CLAUDE.md
 CODEX.md

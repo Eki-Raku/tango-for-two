@@ -1,0 +1,19 @@
+# Deny new files until the experiment explicitly lists their inputs and tools.
+*
+!.gitignore
+!README.md
+!故事模式前置工程.md
+!故事模式调研.md
+!语料实验记录.md
+!voice-lab/
+!voice-studio/
+!coverage/
+!voice-lab/*.py
+!voice-lab/inference.txt
+!voice-lab/models.json
+!voice-studio/*.py
+!voice-studio/index.html
+!coverage/*.py
+!coverage/README.md
+!coverage/sample.tsv
+!coverage/cases.tsv
