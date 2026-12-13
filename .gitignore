@@ -82,6 +82,7 @@ __pycache__/
 /.env.selfhost
 
 # Local collaboration documents
+/docs/DO-NOT-PUSH/
 AGENTS.md
 CLAUDE.md
 CODEX.md

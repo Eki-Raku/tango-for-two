@@ -1,0 +1,16 @@
+**/__pycache__/
+**/.venv/
+**/private/
+**/results/
+**/repeat/
+**/listen.html
+*.wav
+*.mp3
+*.ogg
+*.log
+*.safetensors
+*.whl
+*.partial*
+*.jsonl
+.env*
+coverage/raw/

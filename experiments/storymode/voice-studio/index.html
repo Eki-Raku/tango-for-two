@@ -1,0 +1,3197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T² 角色选声</title>
+<style>
+  [hidden] { display: none !important; }
+  .jump { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+  .jump a { padding:6px 12px; background:var(--t2-surface); border:1px solid var(--t2-border-strong); color:var(--t2-ink); border-radius:24px; font-size:13px; text-decoration:none; }
+  .jump a:hover { color:var(--t2-accent); }
+  [data-group-card] { scroll-margin-top:80px; }
+  .group-card .clips-list { max-height:min(54vh,520px);overflow-y:auto; }
+  :root {
+    --t2-bg: #f6f4ef;
+    --t2-surface: #ffffff;
+    --t2-surface-subtle: #efece5;
+    --t2-surface-hover: #faf8f4;
+    --t2-ink: #1c1a17;
+    --t2-ink-secondary: #5c574f;
+    --t2-ink-muted: #8b847a;
+    --t2-border: rgba(28, 26, 23, 0.09);
+    --t2-border-strong: rgba(28, 26, 23, 0.18);
+    --t2-accent: #b85035;
+    --t2-accent-hover: #9f4028;
+    --t2-accent-ink: #ffffff;
+    --t2-accent-soft: rgba(184, 80, 53, 0.09);
+    --t2-accent-ring: rgba(184, 80, 53, 0.24);
+    --t2-success: #2c6e52;
+    --t2-success-soft: rgba(44, 110, 82, 0.11);
+    --t2-warn: #9a6518;
+    --t2-warn-soft: rgba(154, 101, 24, 0.11);
+    --t2-danger: #b53a3a;
+    --t2-danger-soft: rgba(181, 58, 58, 0.09);
+    --t2-shadow-sm: 0 1px 2px rgba(28, 26, 23, 0.04);
+    --t2-shadow-md: 0 10px 28px rgba(28, 26, 23, 0.06);
+    --t2-shadow-dock: 0 -8px 28px rgba(28, 26, 23, 0.11);
+    --t2-header-bg: rgba(246, 244, 239, 0.86);
+    --t2-radius-sm: 8px;
+    --t2-radius-md: 14px;
+    --t2-radius-lg: 18px;
+    --t2-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --t2-bg: #141311;
+    --t2-surface: #1d1b18;
+    --t2-surface-subtle: #26231f;
+    --t2-surface-hover: #24211d;
+    --t2-ink: #f2efe9;
+    --t2-ink-secondary: #b5aea4;
+    --t2-ink-muted: #7f7970;
+    --t2-border: rgba(242, 239, 233, 0.09);
+    --t2-border-strong: rgba(242, 239, 233, 0.19);
+    --t2-accent: #de7254;
+    --t2-accent-hover: #e98468;
+    --t2-accent-ink: #171210;
+    --t2-accent-soft: rgba(222, 114, 84, 0.14);
+    --t2-accent-ring: rgba(222, 114, 84, 0.28);
+    --t2-success: #58b48b;
+    --t2-success-soft: rgba(88, 180, 139, 0.14);
+    --t2-warn: #deb05a;
+    --t2-warn-soft: rgba(222, 176, 90, 0.14);
+    --t2-danger: #e26d6d;
+    --t2-danger-soft: rgba(226, 109, 109, 0.14);
+    --t2-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --t2-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
+    --t2-shadow-dock: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    --t2-header-bg: rgba(20, 19, 17, 0.86);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--t2-bg);
+    color: var(--t2-ink);
+    font-family: var(--t2-font);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button, input, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--t2-accent);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--t2-header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--t2-border);
+  }
+
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--t2-ink);
+    color: var(--t2-bg);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .segmented-nav {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--t2-surface-subtle);
+    border: 1px solid var(--t2-border);
+  }
+
+  .nav-tab {
+    position: relative;
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--t2-ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: var(--t2-ink);
+  }
+
+  .nav-tab[aria-selected="true"] {
+    background: var(--t2-surface);
+    color: var(--t2-ink);
+    box-shadow: var(--t2-shadow-sm);
+  }
+
+  .nav-badge {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--t2-accent-soft);
+    color: var(--t2-accent);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--t2-border);
+    background: var(--t2-surface);
+    color: var(--t2-ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .icon-btn:hover {
+    color: var(--t2-ink);
+    border-color: var(--t2-border-strong);
+  }
+
+  /* Main Layout */
+  .app-main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 24px 24px 56px;
+  }
+
+  .view-panel[hidden] {
+    display: none;
+  }
+
+  /* Editing Banner */
+  .editing-banner {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: var(--t2-radius-md);
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--t2-shadow-sm);
+  }
+
+  .editing-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .editing-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--t2-accent-soft);
+    color: var(--t2-accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .editing-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Search Card */
+  .search-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--t2-shadow-sm);
+    margin-bottom: 22px;
+  }
+
+  .search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--t2-ink-secondary);
+    letter-spacing: 0.01em;
+  }
+
+  .text-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid var(--t2-border-strong);
+    background: var(--t2-bg);
+    color: var(--t2-ink);
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .text-input:focus {
+    border-color: var(--t2-accent);
+    background: var(--t2-surface);
+    box-shadow: 0 0 0 3px var(--t2-accent-ring);
+    outline: none;
+  }
+
+  .text-input::placeholder {
+    color: var(--t2-ink-muted);
+  }
+
+  .btn {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--t2-accent);
+    color: var(--t2-accent-ink);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--t2-accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--t2-surface);
+    color: var(--t2-ink);
+    border: 1px solid var(--t2-border-strong);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--t2-surface-hover);
+    border-color: var(--t2-ink-muted);
+  }
+
+  .btn-subtle {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--t2-surface-subtle);
+    color: var(--t2-ink-secondary);
+  }
+
+  .btn-subtle:hover:not(:disabled) {
+    color: var(--t2-ink);
+    background: var(--t2-border);
+  }
+
+  .btn-danger-ghost {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--t2-danger);
+    background: transparent;
+  }
+
+  .btn-danger-ghost:hover:not(:disabled) {
+    background: var(--t2-danger-soft);
+  }
+
+  .btn-danger {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--t2-danger);
+    color: #fff;
+  }
+
+  .stale-notice {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--t2-warn-soft);
+    color: var(--t2-warn);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* Two-Column Workspace */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .groups-column {
+    min-width: 0;
+  }
+
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    min-height: 24px;
+  }
+
+  .section-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--t2-ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-hint {
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+  }
+
+  /* State Cards */
+  .state-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    padding: 44px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .state-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--t2-surface-subtle);
+    color: var(--t2-ink-secondary);
+    display: grid;
+    place-items: center;
+  }
+
+  .state-icon.is-error {
+    background: var(--t2-danger-soft);
+    color: var(--t2-danger);
+  }
+
+  .state-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .state-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--t2-ink-secondary);
+    max-width: 340px;
+  }
+
+  /* Skeleton */
+  .skeleton-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .skeleton-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skel {
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--t2-surface-subtle) 25%, var(--t2-border) 50%, var(--t2-surface-subtle) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Group Card */
+  .groups-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .group-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    box-shadow: var(--t2-shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .group-card.is-active {
+    border-color: var(--t2-accent);
+    box-shadow: 0 0 0 1px var(--t2-accent-soft), var(--t2-shadow-md);
+  }
+
+  .group-header {
+    padding: 15px 18px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--t2-border);
+    flex-wrap: wrap;
+  }
+
+  .group-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .group-code {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--t2-surface-subtle);
+    color: var(--t2-ink-secondary);
+  }
+
+  .pill-lang {
+    background: var(--t2-ink);
+    color: var(--t2-bg);
+    font-weight: 600;
+  }
+
+  .pill-accent {
+    background: var(--t2-accent-soft);
+    color: var(--t2-accent);
+    font-weight: 600;
+  }
+
+  .pill-success {
+    background: var(--t2-success-soft);
+    color: var(--t2-success);
+    font-weight: 600;
+  }
+
+  /* Sample Text Editor */
+  .sample-editor {
+    padding: 13px 18px;
+    background: var(--t2-surface-hover);
+    border-bottom: 1px solid var(--t2-border);
+  }
+
+  .sample-editor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .sample-editor-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--t2-ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sample-editor-lang-tip {
+    font-weight: 400;
+    color: var(--t2-ink-muted);
+  }
+
+  .sample-reset-btn {
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .sample-reset-btn:hover {
+    color: var(--t2-ink);
+    background: var(--t2-border);
+  }
+
+  .sample-textarea {
+    width: 100%;
+    min-height: 54px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--t2-border-strong);
+    background: var(--t2-surface);
+    color: var(--t2-ink);
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sample-textarea:focus {
+    border-color: var(--t2-accent);
+    box-shadow: 0 0 0 3px var(--t2-accent-ring);
+    outline: none;
+  }
+
+  .sample-textarea.is-invalid {
+    border-color: var(--t2-danger);
+    box-shadow: 0 0 0 3px var(--t2-danger-soft);
+  }
+
+  .sample-feedback {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--t2-danger);
+    min-height: 0;
+  }
+
+  .sample-feedback:empty {
+    display: none;
+  }
+
+  /* Clips List */
+  .clips-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .clip-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--t2-border);
+    cursor: pointer;
+    transition: background 0.14s ease;
+    min-height: 56px;
+  }
+
+  .clip-row:last-child {
+    border-bottom: none;
+  }
+
+  .clip-row:hover {
+    background: var(--t2-surface-hover);
+  }
+
+  .clip-row.is-selected {
+    background: var(--t2-accent-soft);
+  }
+
+  .clip-row.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
+  .play-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--t2-border-strong);
+    background: var(--t2-surface);
+    color: var(--t2-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .play-circle:hover {
+    border-color: var(--t2-accent);
+    color: var(--t2-accent);
+  }
+
+  .play-circle.is-playing {
+    background: var(--t2-accent);
+    border-color: var(--t2-accent);
+    color: var(--t2-accent-ink);
+  }
+
+  .play-circle.is-accent {
+    width: 42px;
+    height: 42px;
+    background: var(--t2-accent);
+    border-color: var(--t2-accent);
+    color: var(--t2-accent-ink);
+  }
+
+  .play-circle.is-accent:hover {
+    background: var(--t2-accent-hover);
+    border-color: var(--t2-accent-hover);
+    color: var(--t2-accent-ink);
+  }
+
+  .clip-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .clip-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t2-ink);
+    word-break: break-word;
+  }
+
+  .clip-sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clip-action {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--t2-ink-muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--t2-surface-subtle);
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .clip-row:hover .clip-action {
+    color: var(--t2-accent);
+    background: var(--t2-accent-soft);
+  }
+
+  .clip-row.is-selected .clip-action {
+    background: var(--t2-accent);
+    color: var(--t2-accent-ink);
+  }
+
+  .clip-progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--t2-accent);
+    transition: width 0.1s linear;
+    pointer-events: none;
+  }
+
+  /* Studio Right Column */
+  .studio-column {
+    position: sticky;
+    top: 80px;
+  }
+
+  .studio-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--t2-shadow-md);
+  }
+
+  .studio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .studio-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .studio-dock-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    color: var(--t2-ink-secondary);
+    background: var(--t2-surface-subtle);
+  }
+
+  .studio-character {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--t2-border);
+  }
+
+  .studio-char-name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .studio-char-work {
+    font-size: 13px;
+    color: var(--t2-ink-secondary);
+  }
+
+  .studio-idle {
+    padding: 14px 0 6px;
+    color: var(--t2-ink-secondary);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .studio-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .studio-quote {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--t2-surface-subtle);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--t2-ink);
+    word-break: break-word;
+  }
+
+  /* Pending Pulse */
+  .pending-box {
+    padding: 18px 14px;
+    border-radius: 12px;
+    background: var(--t2-surface-hover);
+    border: 1px solid var(--t2-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .pending-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pending-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pending-sub {
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Error Box */
+  .error-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--t2-danger-soft);
+    color: var(--t2-danger);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  /* Audio Player Bar */
+  .player-box {
+    padding: 12px 13px;
+    border-radius: 13px;
+    background: var(--t2-bg);
+    border: 1px solid var(--t2-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .player-track-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .player-seek {
+    position: relative;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .player-seek-rail {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--t2-border-strong);
+    overflow: hidden;
+  }
+
+  .player-seek-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--t2-accent);
+  }
+
+  .player-times {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--t2-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .save-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .save-hint {
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+    text-align: center;
+  }
+
+  .save-hint.is-ready {
+    color: var(--t2-success);
+  }
+
+  .studio-footer-links {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Manage View */
+  .manage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .manage-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .manage-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .manage-filter {
+    width: 240px;
+    max-width: 100%;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .saved-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .saved-card {
+    background: var(--t2-surface);
+    border: 1px solid var(--t2-border);
+    border-radius: var(--t2-radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--t2-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .saved-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .saved-identity {
+    min-width: 0;
+  }
+
+  .saved-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  .saved-work {
+    font-size: 13px;
+    color: var(--t2-ink-secondary);
+    margin-top: 2px;
+  }
+
+  .saved-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .saved-quote {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--t2-surface-hover);
+    border: 1px solid var(--t2-border);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--t2-ink);
+    word-break: break-word;
+  }
+
+  .saved-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--t2-ink-muted);
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+
+  .saved-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--t2-border);
+    flex-wrap: wrap;
+  }
+
+  .saved-actions-left, .saved-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Spinner & Equalizer */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .spinner-lg {
+    width: 22px;
+    height: 22px;
+    color: var(--t2-accent);
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .eq-bars span {
+    width: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: eq 0.8s ease-in-out infinite alternate;
+  }
+
+  .eq-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+  .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+  .eq-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+  @keyframes eq {
+    0% { transform: scaleY(0.35); }
+    100% { transform: scaleY(1); }
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 60;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toast {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--t2-ink);
+    color: var(--t2-bg);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--t2-shadow-md);
+    animation: toastIn 0.2s ease;
+    max-width: min(92vw, 420px);
+    text-align: center;
+  }
+
+  .toast.is-error {
+    background: var(--t2-danger);
+    color: #ffffff;
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .studio-column {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      z-index: 40;
+      padding: 0;
+    }
+
+    .studio-column.is-idle-mobile {
+      display: none;
+    }
+
+    .studio-card {
+      border-radius: 18px 18px 0 0;
+      border-bottom: none;
+      border-left: none;
+      border-right: none;
+      box-shadow: var(--t2-shadow-dock);
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .studio-dock-toggle {
+      display: inline-flex;
+    }
+
+    .studio-column.is-collapsed .studio-collapsible {
+      display: none;
+    }
+
+    .studio-column.is-collapsed .studio-head {
+      margin-bottom: 0;
+    }
+
+    body.has-mobile-dock .app-main {
+      padding-bottom: 240px;
+    }
+
+    body.has-mobile-dock.is-dock-collapsed .app-main {
+      padding-bottom: 92px;
+    }
+
+    body.has-mobile-dock .toast-wrap {
+      bottom: 84px;
+    }
+
+    .saved-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      padding: 0 14px;
+      height: 56px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+    }
+
+    .nav-tab {
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    .app-main {
+      padding: 16px 14px 48px;
+    }
+
+    .search-card {
+      padding: 14px;
+    }
+
+    .search-form {
+      grid-template-columns: 1fr;
+    }
+
+    .group-header, .sample-editor, .clip-row {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .clip-row {
+      align-items: flex-start;
+    }
+
+    .clip-action {
+      margin-top: 2px;
+    }
+
+    .saved-card {
+      padding: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">T²</div>
+        <span class="brand-title">角色选声</span>
+      </div>
+      <div class="header-controls">
+        <nav class="segmented-nav" role="tablist" aria-label="功能切换">
+          <button type="button" class="nav-tab" id="tabCreate" role="tab" aria-selected="true" aria-controls="viewCreate">创建角色</button>
+          <button type="button" class="nav-tab" id="tabManage" role="tab" aria-selected="false" aria-controls="viewManage">
+            <span>管理角色</span>
+            <span class="nav-badge" id="savedCountBadge" hidden>0</span>
+          </button>
+        </nav>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换明暗主题" title="切换主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="viewCreate" class="view-panel" role="tabpanel" aria-labelledby="tabCreate">
+      <div id="editingBanner" class="editing-banner" hidden></div>
+
+      <div class="search-card">
+        <form id="searchForm" class="search-form" novalidate>
+          <label class="field">
+            <span class="field-label">角色名</span>
+            <input type="text" id="inputName" class="text-input" maxlength="48" autocomplete="off" placeholder="输入角色全名" required>
+          </label>
+          <label class="field">
+            <span class="field-label">来源作品</span>
+            <input type="text" id="inputWork" class="text-input" maxlength="48" autocomplete="off" placeholder="输入作品名" required>
+          </label>
+          <button type="submit" id="searchBtn" class="btn btn-primary">搜索声线</button>
+        </form>
+        <div id="staleNotice" class="stale-notice" hidden>
+          <span>角色信息已修改，请重新搜索以匹配新声线。</span>
+          <button type="button" id="staleResearchBtn" class="btn-subtle">立即搜索</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="groups-column">
+          <div id="groupsSectionBar" class="section-bar" hidden>
+            <span id="groupsCountText" class="section-count"></span>
+            <span class="section-hint">单语试音 · 点击台词生成新语音</span>
+          </div>
+          <div id="groupsContainer"></div>
+        </div>
+
+        <aside id="studioColumn" class="studio-column is-idle-mobile" aria-label="试音结果与保存">
+          <div id="studioCard" class="studio-card"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewManage" class="view-panel" role="tabpanel" aria-labelledby="tabManage" hidden>
+      <div class="manage-header">
+        <div class="manage-title-wrap">
+          <h1 class="manage-title">已保存角色</h1>
+          <span id="manageCount" class="section-count"></span>
+        </div>
+        <input type="search" id="manageFilterInput" class="text-input manage-filter" placeholder="筛选角色名或作品" aria-label="筛选已保存角色" hidden>
+      </div>
+      <div id="manageContainer"></div>
+    </section>
+  </main>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 't2_voice_studio_characters_v1';
+  var THEME_KEY = 't2_voice_studio_theme_v1';
+  var POLL_INTERVAL_MS = 1100;
+  var POLL_TIMEOUT_MS = 510000;
+  var MAX_SAMPLE_LENGTH = 80;
+
+  var ICONS = {
+    play: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.6a.8.8 0 0 1 1.22-.68l8.4 5.4a.8.8 0 0 1 0 1.36l-8.4 5.4A.8.8 0 0 1 4.2 13.4V2.6z"/></svg>',
+    pause: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>',
+    sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>',
+    wave: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12v0m4-5v10m4-14v18m4-13v8m4-4v0"/></svg>',
+    alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3.2h.01"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.4 12 13 4.5"/></svg>',
+    chevronDown: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',
+    chevronUp: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>',
+    eq: '<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>'
+  };
+
+  var state = {
+    view: 'create',
+    theme: 'light',
+    editingId: null,
+    savedCharacters: [],
+    inputName: '',
+    inputWork: '',
+    searched: null,
+    searchStatus: 'idle',
+    searchError: '',
+    groups: [],
+    searchSeq: 0,
+    searchController: null,
+    gen: createIdleGen(0),
+    genController: null,
+    pollTimer: null,
+    elapsedTimer: null,
+    mobileDockCollapsed: false,
+    deleteConfirmId: null,
+    manageFilter: ''
+  };
+
+  function createIdleGen(seq) {
+    return {
+      status: 'idle',
+      seq: seq,
+      groupIndex: null,
+      groupId: null,
+      language: '',
+      clipId: null,
+      clipText: '',
+      clipUrl: '',
+      clipDuration: null,
+      text: '',
+      job: null,
+      url: '',
+      count: 0,
+      error: '',
+      hasPlayed: false,
+      savedSignature: '',
+      startedAt: 0
+    };
+  }
+
+  /* DOM Refs */
+  var elTabCreate = document.getElementById('tabCreate');
+  var elTabManage = document.getElementById('tabManage');
+  var elSavedCountBadge = document.getElementById('savedCountBadge');
+  var elThemeToggle = document.getElementById('themeToggle');
+  var elViewCreate = document.getElementById('viewCreate');
+  var elViewManage = document.getElementById('viewManage');
+  var elEditingBanner = document.getElementById('editingBanner');
+  var elSearchForm = document.getElementById('searchForm');
+  var elInputName = document.getElementById('inputName');
+  var elInputWork = document.getElementById('inputWork');
+  var elSearchBtn = document.getElementById('searchBtn');
+  var elStaleNotice = document.getElementById('staleNotice');
+  var elStaleResearchBtn = document.getElementById('staleResearchBtn');
+  var elGroupsSectionBar = document.getElementById('groupsSectionBar');
+  var elGroupsCountText = document.getElementById('groupsCountText');
+  var elGroupsContainer = document.getElementById('groupsContainer');
+  var elStudioColumn = document.getElementById('studioColumn');
+  var elStudioCard = document.getElementById('studioCard');
+  var elManageCount = document.getElementById('manageCount');
+  var elManageFilterInput = document.getElementById('manageFilterInput');
+  var elManageContainer = document.getElementById('manageContainer');
+  var elToastWrap = document.getElementById('toastWrap');
+
+  /* Utilities */
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function formatDuration(sec) {
+    if (typeof sec !== 'number' || !isFinite(sec) || sec < 0) {
+      return '--:--';
+    }
+    var total = Math.round(sec);
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ':' + pad2(s);
+  }
+
+  function formatTimestamp(ts) {
+    if (!ts || !isFinite(ts)) return '';
+    var d = new Date(ts);
+    var now = new Date();
+    var sameDay = d.getFullYear() === now.getFullYear() &&
+      d.getMonth() === now.getMonth() &&
+      d.getDate() === now.getDate();
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    if (sameDay) return '今天 ' + hm;
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + hm;
+  }
+
+  function sanitizeErrorMessage(raw, fallback) {
+    if (!raw || typeof raw !== 'string') return fallback;
+    var cleaned = raw
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/[A-Za-z]:\\[^\s"'<>]+/g, '')
+      .replace(/\/[A-Za-z0-9._\-/]+\.[A-Za-z0-9]{2,6}\b/g, '')
+      .replace(/\/(?:api|audio|static|files|media)\/\S+/gi, '')
+      .replace(/\b[\w.-]+\.(?:wav|mp3|ogg|flac|m4a|aac|json|py|rs|js|ts|html|txt|log)\b/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (!cleaned || cleaned.length < 2) return fallback;
+    return cleaned.slice(0, 120);
+  }
+
+  function showToast(message, isError) {
+    var node = document.createElement('div');
+    node.className = 'toast' + (isError ? ' is-error' : '');
+    node.textContent = message;
+    elToastWrap.innerHTML = '';
+    elToastWrap.appendChild(node);
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    }, 2800);
+  }
+
+  function generateLocalId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'char_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function inputsMatchSearched() {
+    if (!state.searched) return false;
+    return state.inputName.trim() === state.searched.name &&
+      state.inputWork.trim() === state.searched.work;
+  }
+
+  function getEditingCharacter() {
+    if (!state.editingId) return null;
+    for (var i = 0; i < state.savedCharacters.length; i++) {
+      if (state.savedCharacters[i].id === state.editingId) return state.savedCharacters[i];
+    }
+    return null;
+  }
+
+  function buildGenSignature() {
+    if (!state.searched || state.gen.status !== 'ready') return '';
+    return JSON.stringify([
+      state.searched.name,
+      state.searched.work,
+      state.gen.clipId,
+      state.gen.text,
+      state.gen.url
+    ]);
+  }
+
+  /* Single-Language Guard (No Multi-Language Mixing) */
+  function validateSingleLanguage(text, language) {
+    var trimmed = (text || '').trim();
+    var lang = (language || '').trim() || '当前语言';
+    if (!trimmed) {
+      return '请输入试音台词后再生成。';
+    }
+    if (trimmed.length < 2) return '请至少输入两个字。';
+    if (trimmed.length > MAX_SAMPLE_LENGTH) {
+      return '试音台词请控制在 ' + MAX_SAMPLE_LENGTH + ' 字以内。';
+    }
+
+    var hasHan = /[\u4E00-\u9FFF\u3400-\u4DBF]/.test(trimmed);
+    var hasKana = /[\u3040-\u309F\u30A0-\u30FF\u31F0-\u31FF]/.test(trimmed);
+    var hasHangul = /[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/.test(trimmed);
+    var hasLatin = /[A-Za-z\u00C0-\u024F]/.test(trimmed);
+    var hasCyrillic = /[\u0400-\u04FF]/.test(trimmed);
+
+    if (/中|华|普通话|汉语|国语|粤/.test(lang)) {
+      if (hasKana || hasHangul || hasLatin || hasCyrillic) {
+        return '当前声线仅支持' + lang + '单语，请勿混用其他语言文字。';
+      }
+      if (!hasHan) {
+        return '请输入有效的' + lang + '台词。';
+      }
+      return '';
+    }
+
+    if (/日/.test(lang)) {
+      if (hasHangul || hasLatin || hasCyrillic) {
+        return '当前声线仅支持日语单语，请勿混用其他语言文字。';
+      }
+      if (!hasKana || /[还着这吗呢们说让给从没为请听谢见欢]/.test(trimmed) || trimmed.split(/[。.!?！？]+/).some(function(s) { return s.trim() && !/[ぁ-ヺ]/.test(s); })) {
+        return '请输入包含假名的纯日语台词，避免混入中文或其他语言。';
+      }
+      return '';
+    }
+
+    if (/英/.test(lang)) {
+      if (hasHan || hasKana || hasHangul || hasCyrillic) {
+        return '当前声线仅支持英语单语，请勿混用其他语言文字。';
+      }
+      if (!hasLatin) {
+        return '请输入有效的英语台词。';
+      }
+      return '';
+    }
+
+    if (/韩|朝/.test(lang)) {
+      if (hasHan || hasKana || hasLatin || hasCyrillic) {
+        return '当前声线仅支持' + lang + '单语，请勿混用其他语言文字。';
+      }
+      if (!hasHangul) {
+        return '请输入有效的' + lang + '台词。';
+      }
+      return '';
+    }
+
+    if (/俄/.test(lang)) {
+      if (hasHan || hasKana || hasHangul || hasLatin) {
+        return '当前声线仅支持俄语单语，请勿混用其他语言文字。';
+      }
+      if (!hasCyrillic) {
+        return '请输入有效的俄语台词。';
+      }
+      return '';
+    }
+
+    var scriptCount = 0;
+    if (hasHan || hasKana) scriptCount++;
+    if (hasHangul) scriptCount++;
+    if (hasLatin) scriptCount++;
+    if (hasCyrillic) scriptCount++;
+    if (scriptCount > 1) {
+      return '禁止多语混读，请仅使用' + lang + '输入台词。';
+    }
+    return '';
+  }
+
+  /* Theme */
+  function initTheme() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch (_) {}
+    if (saved === 'dark' || saved === 'light') {
+      state.theme = saved;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      state.theme = 'dark';
+    } else {
+      state.theme = 'light';
+    }
+    applyTheme();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    elThemeToggle.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+    elThemeToggle.setAttribute('aria-label', state.theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    try {
+      localStorage.setItem(THEME_KEY, state.theme);
+    } catch (_) {}
+  }
+
+  /* LocalStorage Persistence */
+  function loadSavedCharacters() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (item) {
+        return item && typeof item === 'object' &&
+          typeof item.id === 'string' &&
+          typeof item.name === 'string' &&
+          typeof item.work === 'string' &&
+          item.voice && typeof item.voice === 'object' &&
+          typeof item.voice.generatedUrl === 'string';
+      }).sort(function (a, b) {
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function persistSavedCharacters() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedCharacters));
+      return true;
+    } catch (_) {
+      showToast('浏览器本地存储空间不足或不可用，保存失败。', true);
+      return false;
+    }
+  }
+
+  /* Centralized Single-Audio Manager */
+  var audioEl = new Audio();
+  audioEl.preload = 'none';
+
+  var audioState = {
+    track: null,
+    status: 'idle',
+    playSeq: 0,
+    currentTime: 0,
+    duration: NaN
+  };
+
+  function stopAudio(silent) {
+    audioState.playSeq++;
+    try {
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+    } catch (_) {}
+    audioState.track = null;
+    audioState.status = 'idle';
+    audioState.currentTime = 0;
+    audioState.duration = NaN;
+    if (!silent) syncAudioUI();
+  }
+
+  function toggleAudioTrack(track) {
+    if (!track || !track.url) {
+      showToast('音频暂不可用。', true);
+      return;
+    }
+
+    if (audioState.track && audioState.track.key === track.key) {
+      if (audioState.status === 'playing' || audioState.status === 'loading') {
+        audioEl.pause();
+        audioState.status = 'paused';
+        syncAudioUI();
+        return;
+      }
+      if (audioState.status === 'paused' && audioEl.src) {
+        var resumeSeq = audioState.playSeq;
+        audioState.status = 'loading';
+        syncAudioUI();
+        var rp = audioEl.play();
+        if (rp && typeof rp.catch === 'function') {
+          rp.catch(function (err) {
+            if (resumeSeq !== audioState.playSeq) return;
+            if (err && err.name === 'AbortError') return;
+            audioState.status = 'error';
+            syncAudioUI();
+            showToast('音频播放失败，请重试。', true);
+          });
+        }
+        return;
+      }
+    }
+
+    audioState.playSeq++;
+    var mySeq = audioState.playSeq;
+    try {
+      audioEl.pause();
+    } catch (_) {}
+
+    audioState.track = track;
+    audioState.status = 'loading';
+    audioState.currentTime = 0;
+    audioState.duration = typeof track.duration === 'number' && isFinite(track.duration) ? track.duration : NaN;
+    audioEl.src = track.url;
+    audioEl.currentTime = 0;
+    syncAudioUI();
+
+    var p = audioEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function (err) {
+        if (mySeq !== audioState.playSeq) return;
+        if (err && err.name === 'AbortError') return;
+        audioState.status = 'error';
+        syncAudioUI();
+        showToast('音频加载失败，请重试。', true);
+      });
+    }
+  }
+
+  function seekAudioTrack(trackKey, ratio) {
+    if (!audioState.track || audioState.track.key !== trackKey) return;
+    if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+    var clamped = Math.max(0, Math.min(1, ratio));
+    audioEl.currentTime = clamped * audioEl.duration;
+    audioState.currentTime = audioEl.currentTime;
+    syncAudioUI();
+  }
+
+  audioEl.addEventListener('playing', function () {
+    if (!audioState.track) return;
+    audioState.status = 'playing';
+    if (isFinite(audioEl.duration)) {
+      audioState.duration = audioEl.duration;
+    }
+    if (
+      audioState.track.kind === 'generated' &&
+      audioState.track.genSeq === state.gen.seq &&
+      state.gen.status === 'ready' &&
+      !state.gen.hasPlayed
+    ) {
+      state.gen.hasPlayed = true;
+      updateSaveControlsUI();
+    }
+    syncAudioUI();
+  });
+
+  audioEl.addEventListener('waiting', function () {
+    if (!audioState.track) return;
+    if (audioState.status === 'playing') {
+      audioState.status = 'loading';
+      syncAudioUI();
+    }
+  });
+
+  audioEl.addEventListener('pause', function () {
+    if (!audioState.track) return;
+    if (!audioEl.ended && audioState.status !== 'idle') {
+      audioState.status = 'paused';
+      syncAudioUI();
+    }
+  });
+
+  audioEl.addEventListener('ended', function () {
+    if (!audioState.track) return;
+    if (
+      audioState.track.kind === 'generated' &&
+      audioState.track.genSeq === state.gen.seq &&
+      state.gen.status === 'ready' &&
+      !state.gen.hasPlayed
+    ) {
+      state.gen.hasPlayed = true;
+      updateSaveControlsUI();
+    }
+    audioState.status = 'idle';
+    audioState.currentTime = 0;
+    syncAudioUI();
+  });
+
+  audioEl.addEventListener('loadedmetadata', function () {
+    if (!audioState.track) return;
+    if (isFinite(audioEl.duration)) {
+      audioState.duration = audioEl.duration;
+    }
+    syncAudioUI();
+  });
+
+  audioEl.addEventListener('timeupdate', function () {
+    if (!audioState.track) return;
+    audioState.currentTime = audioEl.currentTime || 0;
+    if (isFinite(audioEl.duration)) {
+      audioState.duration = audioEl.duration;
+    }
+    syncAudioUI();
+  });
+
+  audioEl.addEventListener('error', function () {
+    if (!audioState.track) return;
+    audioState.status = 'error';
+    syncAudioUI();
+    showToast('音频加载失败，请稍后重试。', true);
+  });
+
+  function syncAudioUI() {
+    var activeKey = audioState.track ? audioState.track.key : null;
+    var activeStatus = audioState.status;
+    var pct = 0;
+    if (activeKey && isFinite(audioState.duration) && audioState.duration > 0) {
+      pct = Math.max(0, Math.min(100, (audioState.currentTime / audioState.duration) * 100));
+    }
+
+    var btns = document.querySelectorAll('[data-audio-btn]');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var key = btn.getAttribute('data-audio-btn');
+      var isThis = key === activeKey;
+      var isPlaying = isThis && activeStatus === 'playing';
+      var isLoading = isThis && activeStatus === 'loading';
+      btn.classList.toggle('is-playing', isPlaying || isLoading);
+      btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      if (isLoading) {
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+      } else if (isPlaying) {
+        btn.innerHTML = btn.hasAttribute('data-audio-eq') ? ICONS.eq : ICONS.pause;
+      } else {
+        btn.innerHTML = ICONS.play;
+      }
+    }
+
+    var bars = document.querySelectorAll('[data-audio-progress]');
+    for (var j = 0; j < bars.length; j++) {
+      var bar = bars[j];
+      var bKey = bar.getAttribute('data-audio-progress');
+      bar.style.width = (bKey === activeKey && (activeStatus === 'playing' || activeStatus === 'paused' || activeStatus === 'loading')) ? (pct.toFixed(2) + '%') : '0%';
+    }
+
+    var curNodes = document.querySelectorAll('[data-audio-cur]');
+    for (var k = 0; k < curNodes.length; k++) {
+      var cn = curNodes[k];
+      var cKey = cn.getAttribute('data-audio-cur');
+      cn.textContent = cKey === activeKey ? formatDuration(audioState.currentTime) : '0:00';
+    }
+
+    var durNodes = document.querySelectorAll('[data-audio-dur]');
+    for (var m = 0; m < durNodes.length; m++) {
+      var dn = durNodes[m];
+      var dKey = dn.getAttribute('data-audio-dur');
+      if (dKey === activeKey && isFinite(audioState.duration) && audioState.duration > 0) {
+        dn.textContent = formatDuration(audioState.duration);
+      }
+    }
+  }
+
+  /* Network Helpers */
+  async function requestJson(url, options) {
+    var resp;
+    try {
+      resp = await fetch(url, options);
+    } catch (err) {
+      if (err && err.name === 'AbortError') throw err;
+      throw new Error('网络连接异常，请稍后重试。');
+    }
+    var data = null;
+    try {
+      data = await resp.json();
+    } catch (_) {
+      data = null;
+    }
+    if (!resp.ok) {
+      var serverMsg = data && typeof data.error === 'string' ? data.error : '';
+      throw new Error(sanitizeErrorMessage(serverMsg, '服务暂时不可用，请稍后重试。'));
+    }
+    return data;
+  }
+
+  function cancelPendingGeneration() {
+    state.gen.seq++;
+    if (state.genController) {
+      try { state.genController.abort(); } catch (_) {}
+      state.genController = null;
+    }
+    if (state.pollTimer) {
+      clearTimeout(state.pollTimer);
+      state.pollTimer = null;
+    }
+    if (state.elapsedTimer) {
+      clearInterval(state.elapsedTimer);
+      state.elapsedTimer = null;
+    }
+  }
+
+  function cancelPendingSearch() {
+    state.searchSeq++;
+    if (state.searchController) {
+      try { state.searchController.abort(); } catch (_) {}
+      state.searchController = null;
+    }
+  }
+
+  function resetWorkflowForNewCharacter() {
+    stopAudio();
+    cancelPendingSearch();
+    cancelPendingGeneration();
+    state.searched = null;
+    state.searchStatus = 'idle';
+    state.searchError = '';
+    state.groups = [];
+    state.gen = createIdleGen(state.gen.seq);
+    state.mobileDockCollapsed = false;
+  }
+
+  /* Search Flow */
+  async function runSearch(options) {
+    var opts = options || {};
+    var name = state.inputName.trim();
+    var work = state.inputWork.trim();
+
+    if (!name || !work) {
+      showToast('请完整填写角色名与来源作品。', true);
+      if (!name) elInputName.focus();
+      else elInputWork.focus();
+      return;
+    }
+
+    stopAudio();
+    cancelPendingSearch();
+    cancelPendingGeneration();
+
+    var mySearchSeq = state.searchSeq;
+    var controller = new AbortController();
+    state.searchController = controller;
+
+    state.searchStatus = 'loading';
+    state.searchError = '';
+    state.groups = [];
+    state.searched = { name: name, work: work };
+    state.gen = createIdleGen(state.gen.seq);
+    state.mobileDockCollapsed = false;
+
+    renderSearchControls();
+    renderGroups();
+    renderStudioPanel();
+
+    try {
+      var data = await requestJson('/api/search', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ name: name, work: work }),
+        signal: controller.signal
+      });
+
+      if (mySearchSeq !== state.searchSeq) return;
+      state.searchController = null;
+
+      var rawGroups = data && Array.isArray(data.groups) ? data.groups : [];
+      var normalized = [];
+      for (var i = 0; i < rawGroups.length; i++) {
+        var g = rawGroups[i];
+        if (!g || !Array.isArray(g.clips) || g.clips.length === 0) continue;
+        var clips = [];
+        for (var c = 0; c < g.clips.length; c++) {
+          var cl = g.clips[c];
+          if (!cl || !cl.id || !cl.url) continue;
+          clips.push({
+            index: clips.length + 1,
+            id: String(cl.id),
+            text: typeof cl.text === 'string' ? cl.text.trim() : '',
+            url: String(cl.url),
+            duration: typeof cl.duration === 'number' && isFinite(cl.duration) ? cl.duration : null
+          });
+        }
+        if (clips.length === 0) continue;
+        var defaultSample = typeof g.sampleText === 'string' ? g.sampleText.trim() : '';
+        var lang = typeof g.language === 'string' && g.language.trim() ? g.language.trim() : '未知语言';
+        normalized.push({
+          index: normalized.length + 1,
+          id: String(g.id != null ? g.id : (normalized.length + 1)),
+          language: lang,
+          defaultSampleText: defaultSample,
+          sampleText: defaultSample,
+          clips: clips,
+          matchedSaved: false
+        });
+      }
+
+      if (opts.prefillFromChar && opts.prefillFromChar.voice) {
+        var prev = opts.prefillFromChar.voice;
+        for (var k = 0; k < normalized.length; k++) {
+          var grp = normalized[k];
+          var hasClip = grp.clips.some(function (cl) {
+            return cl.id === prev.clipId;
+          });
+          if (hasClip) {
+            grp.matchedSaved = true;
+            if (prev.sampleText && !validateSingleLanguage(prev.sampleText, grp.language)) {
+              grp.sampleText = prev.sampleText;
+            }
+            break;
+          }
+        }
+      }
+
+      state.groups = normalized;
+      state.searchStatus = 'success';
+      renderSearchControls();
+      renderGroups();
+      renderStudioPanel();
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (mySearchSeq !== state.searchSeq) return;
+      state.searchController = null;
+      state.searchStatus = 'error';
+      state.searchError = sanitizeErrorMessage(err && err.message, '搜索声线失败，请重试。');
+      renderSearchControls();
+      renderGroups();
+      renderStudioPanel();
+    }
+  }
+
+  /* Generate & Poll Flow */
+  async function startGenerate(groupIndex, clipId) {
+    if (!inputsMatchSearched()) {
+      showToast('角色信息已修改，请先重新搜索声线。', true);
+      return;
+    }
+
+    var group = null;
+    for (var i = 0; i < state.groups.length; i++) {
+      if (state.groups[i].index === groupIndex) {
+        group = state.groups[i];
+        break;
+      }
+    }
+    if (!group) return;
+
+    var clip = null;
+    for (var j = 0; j < group.clips.length; j++) {
+      if (group.clips[j].id === clipId) {
+        clip = group.clips[j];
+        break;
+      }
+    }
+    if (!clip) return;
+
+    var validationErr = validateSingleLanguage(group.sampleText, group.language);
+    updateGroupSampleValidationDOM(group.index, validationErr);
+    if (validationErr) {
+      showToast(validationErr, true);
+      var ta = document.querySelector('[data-sample-input="' + group.index + '"]');
+      if (ta) ta.focus();
+      return;
+    }
+
+    var textToGenerate = group.sampleText.trim();
+
+    stopAudio();
+    cancelPendingGeneration();
+
+    var myGenSeq = state.gen.seq;
+    var controller = new AbortController();
+    state.genController = controller;
+
+    state.mobileDockCollapsed = false;
+    state.gen = {
+      status: 'pending',
+      seq: myGenSeq,
+      groupIndex: group.index,
+      groupId: group.id,
+      language: group.language,
+      clipId: clip.id,
+      clipText: clip.text,
+      clipUrl: clip.url,
+      clipDuration: clip.duration,
+      text: textToGenerate,
+      job: null,
+      url: '',
+      count: 0,
+      error: '',
+      hasPlayed: false,
+      savedSignature: '',
+      startedAt: Date.now()
+    };
+
+    updateGroupSelectionClasses();
+    renderStudioPanel();
+    startElapsedTicker(myGenSeq);
+
+    try {
+      var res = await requestJson('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          clip: clip.id,
+          text: textToGenerate
+        }),
+        signal: controller.signal
+      });
+
+      if (myGenSeq !== state.gen.seq) return;
+
+      var jobId = res && typeof res.job === 'string' ? res.job.trim() : '';
+      if (!jobId) {
+        throw new Error('未能创建试音任务，请重试。');
+      }
+
+      state.gen.job = jobId;
+      pollGenerationJob(myGenSeq, jobId, Date.now());
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (myGenSeq !== state.gen.seq) return;
+      finishGenerationError(myGenSeq, sanitizeErrorMessage(err && err.message, '试音生成失败，请重试。'));
+    }
+  }
+
+  function pollGenerationJob(myGenSeq, jobId, startedAt) {
+    if (myGenSeq !== state.gen.seq) return;
+
+    if (Date.now() - startedAt > POLL_TIMEOUT_MS) {
+      finishGenerationError(myGenSeq, '合成等待超时，请重试。');
+      return;
+    }
+
+    state.pollTimer = setTimeout(async function () {
+      if (myGenSeq !== state.gen.seq) return;
+
+      var controller = new AbortController();
+      state.genController = controller;
+
+      try {
+        var res = await requestJson('/api/jobs/' + encodeURIComponent(jobId), {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
+        });
+
+        if (myGenSeq !== state.gen.seq) return;
+        state.genController = null;
+
+        var status = res && typeof res.status === 'string' ? res.status : '';
+        if (status === 'ready') {
+          var audioUrl = typeof res.url === 'string' ? res.url.trim() : '';
+          if (!audioUrl) {
+            finishGenerationError(myGenSeq, '合成结果无效，请重试。');
+            return;
+          }
+          if (state.elapsedTimer) {
+            clearInterval(state.elapsedTimer);
+            state.elapsedTimer = null;
+          }
+          state.gen.status = 'ready';
+          state.gen.url = audioUrl;
+          state.gen.count = typeof res.count === 'number' && isFinite(res.count) && res.count > 0 ? Math.round(res.count) : 0;
+          state.gen.error = '';
+          state.gen.hasPlayed = false;
+          updateGroupSelectionClasses();
+          renderStudioPanel();
+          return;
+        }
+
+        if (status === 'error') {
+          finishGenerationError(myGenSeq, sanitizeErrorMessage(res && res.error, '试音合成失败，请重试。'));
+          return;
+        }
+
+        pollGenerationJob(myGenSeq, jobId, startedAt);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        if (myGenSeq !== state.gen.seq) return;
+        finishGenerationError(myGenSeq, sanitizeErrorMessage(err && err.message, '查询合成状态失败，请重试。'));
+      }
+    }, POLL_INTERVAL_MS);
+  }
+
+  function finishGenerationError(myGenSeq, message) {
+    if (myGenSeq !== state.gen.seq) return;
+    if (state.elapsedTimer) {
+      clearInterval(state.elapsedTimer);
+      state.elapsedTimer = null;
+    }
+    state.genController = null;
+    state.gen.status = 'error';
+    state.gen.error = message;
+    updateGroupSelectionClasses();
+    renderStudioPanel();
+  }
+
+  function startElapsedTicker(myGenSeq) {
+    if (state.elapsedTimer) clearInterval(state.elapsedTimer);
+    state.elapsedTimer = setInterval(function () {
+      if (myGenSeq !== state.gen.seq || state.gen.status !== 'pending') {
+        clearInterval(state.elapsedTimer);
+        state.elapsedTimer = null;
+        return;
+      }
+      var el = document.getElementById('genElapsedText');
+      if (el) {
+        var secs = Math.max(1, Math.floor((Date.now() - state.gen.startedAt) / 1000));
+        el.textContent = '已等待 ' + secs + ' 秒';
+      }
+    }, 500);
+  }
+
+  /* Save Character Voice */
+  function saveCurrentCharacterVoice() {
+    if (state.gen.status !== 'ready' || !state.searched) return;
+    if (!inputsMatchSearched()) {
+      showToast('角色信息已修改，请重新搜索后再保存。', true);
+      return;
+    }
+    if (!state.gen.hasPlayed) {
+      showToast('请先试听合成结果后再保存。', true);
+      return;
+    }
+
+    var name = state.searched.name;
+    var work = state.searched.work;
+    var now = Date.now();
+    var targetIndex = -1;
+
+    if (state.editingId) {
+      for (var i = 0; i < state.savedCharacters.length; i++) {
+        if (state.savedCharacters[i].id === state.editingId) {
+          targetIndex = i;
+          break;
+        }
+      }
+    }
+
+    if (targetIndex === -1) {
+      for (var j = 0; j < state.savedCharacters.length; j++) {
+        if (state.savedCharacters[j].name === name && state.savedCharacters[j].work === work) {
+          targetIndex = j;
+          break;
+        }
+      }
+    }
+
+    var recordId = targetIndex >= 0 ? state.savedCharacters[targetIndex].id : generateLocalId();
+    var record = {
+      id: recordId,
+      name: name,
+      work: work,
+      updatedAt: now,
+      voice: {
+        groupIndex: state.gen.groupIndex,
+        language: state.gen.language,
+        clipId: state.gen.clipId,
+        clipText: state.gen.clipText,
+        clipUrl: state.gen.clipUrl,
+        clipDuration: state.gen.clipDuration,
+        sampleText: state.gen.text,
+        generatedUrl: state.gen.url,
+        sampleCount: state.gen.count
+      }
+    };
+
+    var nextList = state.savedCharacters.slice();
+    if (targetIndex >= 0) {
+      nextList.splice(targetIndex, 1);
+    }
+    nextList.unshift(record);
+    state.savedCharacters = nextList;
+
+    if (!persistSavedCharacters()) {
+      state.savedCharacters = loadSavedCharacters();
+      return;
+    }
+
+    state.editingId = recordId;
+    state.gen.savedSignature = buildGenSignature();
+
+    updateSavedBadge();
+    renderEditingBanner();
+    updateSaveControlsUI();
+    showToast(targetIndex >= 0 ? '已更新「' + name + '」的角色声音' : '已保存「' + name + '」的角色声音');
+  }
+
+  /* Manage Actions */
+  function startAdjustCharacter(charId) {
+    var target = null;
+    for (var i = 0; i < state.savedCharacters.length; i++) {
+      if (state.savedCharacters[i].id === charId) {
+        target = state.savedCharacters[i];
+        break;
+      }
+    }
+    if (!target) return;
+
+    resetWorkflowForNewCharacter();
+    state.editingId = target.id;
+    state.inputName = target.name;
+    state.inputWork = target.work;
+    elInputName.value = target.name;
+    elInputWork.value = target.work;
+
+    switchView('create');
+    renderEditingBanner();
+    runSearch({ prefillFromChar: target });
+  }
+
+  function exitEditingMode() {
+    resetWorkflowForNewCharacter();
+    state.editingId = null;
+    state.inputName = '';
+    state.inputWork = '';
+    elInputName.value = '';
+    elInputWork.value = '';
+    renderEditingBanner();
+    renderSearchControls();
+    renderGroups();
+    renderStudioPanel();
+    elInputName.focus();
+  }
+
+  function deleteSavedCharacter(charId) {
+    var target = null;
+    for (var i = 0; i < state.savedCharacters.length; i++) {
+      if (state.savedCharacters[i].id === charId) {
+        target = state.savedCharacters[i];
+        break;
+      }
+    }
+    if (!target) return;
+
+    if (audioState.track && (audioState.track.key === 'saved:' + charId || audioState.track.key === 'saved-clip:' + charId || audioState.track.key === 'prev:' + charId)) {
+      stopAudio();
+    }
+
+    state.savedCharacters = state.savedCharacters.filter(function (c) {
+      return c.id !== charId;
+    });
+    state.deleteConfirmId = null;
+
+    if (state.editingId === charId) {
+      state.editingId = null;
+      renderEditingBanner();
+    }
+
+    persistSavedCharacters();
+    updateSavedBadge();
+    renderManageView();
+    showToast('已删除「' + target.name + '」');
+  }
+
+  /* View Switching */
+  function switchView(nextView) {
+    if (nextView !== 'create' && nextView !== 'manage') return;
+    if (state.view !== nextView) {
+      stopAudio();
+      state.deleteConfirmId = null;
+    }
+    state.view = nextView;
+
+    var isCreate = nextView === 'create';
+    elTabCreate.setAttribute('aria-selected', isCreate ? 'true' : 'false');
+    elTabManage.setAttribute('aria-selected', isCreate ? 'false' : 'true');
+    elViewCreate.hidden = !isCreate;
+    elViewManage.hidden = isCreate;
+
+    if (isCreate) {
+      updateMobileDockClasses();
+      renderEditingBanner();
+      renderSearchControls();
+    } else {
+      document.body.classList.remove('has-mobile-dock', 'is-dock-collapsed');
+      renderManageView();
+    }
+  }
+
+  /* Renderers */
+  function updateSavedBadge() {
+    var count = state.savedCharacters.length;
+    elSavedCountBadge.textContent = String(count);
+    elSavedCountBadge.hidden = count === 0;
+  }
+
+  function renderEditingBanner() {
+    var ch = getEditingCharacter();
+    if (!ch) {
+      elEditingBanner.hidden = true;
+      elEditingBanner.innerHTML = '';
+      return;
+    }
+    elEditingBanner.hidden = false;
+    var prevKey = 'prev:' + ch.id;
+    elEditingBanner.innerHTML =
+      '<div class="editing-banner-info">' +
+        '<span class="editing-tag">调整中</span>' +
+        '<strong>' + escapeHtml(ch.name) + '</strong>' +
+        '<span class="studio-char-work">' + escapeHtml(ch.work) + '</span>' +
+        '<span class="pill">' + escapeHtml(ch.voice.language || '') + ' · 声线 ' + pad2(ch.voice.groupIndex || 1) + '</span>' +
+      '</div>' +
+      '<div class="editing-banner-actions">' +
+        '<button type="button" class="btn-subtle" id="playPrevVoiceBtn">' +
+          '<span data-audio-btn="' + escapeHtml(prevKey) + '" style="display:inline-flex;align-items:center;margin-right:4px;">' + ICONS.play + '</span>' +
+          '<span>听原保存声音</span>' +
+        '</button>' +
+        '<button type="button" class="btn-subtle" id="exitEditBtn">新建其他角色</button>' +
+      '</div>';
+
+    var playPrev = document.getElementById('playPrevVoiceBtn');
+    if (playPrev) {
+      playPrev.addEventListener('click', function () {
+        toggleAudioTrack({
+          key: prevKey,
+          kind: 'prev',
+          url: ch.voice.generatedUrl
+        });
+      });
+    }
+    var exitBtn = document.getElementById('exitEditBtn');
+    if (exitBtn) {
+      exitBtn.addEventListener('click', exitEditingMode);
+    }
+    syncAudioUI();
+  }
+
+  function renderSearchControls() {
+    var isSearching = state.searchStatus === 'loading';
+    elSearchBtn.disabled = isSearching;
+    elSearchBtn.innerHTML = isSearching
+      ? '<span class="spinner" aria-hidden="true"></span><span>搜索中</span>'
+      : '搜索声线';
+
+    var showStale = state.searchStatus === 'success' && state.searched && !inputsMatchSearched();
+    elStaleNotice.hidden = !showStale;
+  }
+
+  function renderGroups() {
+    if (state.searchStatus === 'idle') {
+      elGroupsSectionBar.hidden = true;
+      elGroupsContainer.innerHTML =
+        '<div class="state-card">' +
+          '<div class="state-icon">' + ICONS.wave + '</div>' +
+          '<p class="state-title">开始为角色挑选声线</p>' +
+          '<p class="state-desc">填写角色名与来源作品后点击「搜索声线」，按匿名分组逐条试听并生成单语新台词。</p>' +
+        '</div>';
+      return;
+    }
+
+    if (state.searchStatus === 'loading') {
+      elGroupsSectionBar.hidden = true;
+      elGroupsContainer.innerHTML =
+        '<div class="skeleton-stack" aria-busy="true" aria-label="正在加载声线">' +
+          renderSkeletonCard() +
+          renderSkeletonCard() +
+        '</div>';
+      return;
+    }
+
+    if (state.searchStatus === 'error') {
+      elGroupsSectionBar.hidden = true;
+      elGroupsContainer.innerHTML =
+        '<div class="state-card">' +
+          '<div class="state-icon is-error">' + ICONS.alert + '</div>' +
+          '<p class="state-title">加载声线失败</p>' +
+          '<p class="state-desc">' + escapeHtml(state.searchError) + '</p>' +
+          '<button type="button" class="btn btn-secondary" id="retrySearchBtn">重新搜索</button>' +
+        '</div>';
+      var retryBtn = document.getElementById('retrySearchBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          runSearch({ prefillFromChar: getEditingCharacter() });
+        });
+      }
+      return;
+    }
+
+    if (state.groups.length === 0) {
+      elGroupsSectionBar.hidden = true;
+      elGroupsContainer.innerHTML =
+        '<div class="state-card">' +
+          '<div class="state-icon">' + ICONS.wave + '</div>' +
+          '<p class="state-title">暂未找到可用声线</p>' +
+          '<p class="state-desc">可核对角色名或来源作品后重试。</p>' +
+          '<button type="button" class="btn btn-secondary" id="retryEmptySearchBtn">重试</button>' +
+        '</div>';
+      var retryEmpty = document.getElementById('retryEmptySearchBtn');
+      if (retryEmpty) {
+        retryEmpty.addEventListener('click', function () {
+          runSearch({ prefillFromChar: getEditingCharacter() });
+        });
+      }
+      return;
+    }
+
+    elGroupsSectionBar.hidden = false;
+    elGroupsCountText.textContent = '共 ' + state.groups.length + ' 组声线';
+
+    var stale = !inputsMatchSearched();
+    var html = '<nav class="jump" aria-label="跳到声线组">' + state.groups.map(function(g){
+      return '<a href="#voice-'+g.index+'">声线 '+pad2(g.index)+' · '+escapeHtml(g.language)+' · '+g.clips.length+' 条</a>';
+    }).join('') + '</nav><div class="groups-list">';
+    for (var i = 0; i < state.groups.length; i++) {
+      var g = state.groups[i];
+      var isActiveGroup = state.gen.status !== 'idle' && state.gen.groupIndex === g.index;
+      var validationErr = validateSingleLanguage(g.sampleText, g.language);
+      var showReset = g.defaultSampleText && g.sampleText.trim() !== g.defaultSampleText;
+
+      html += '<article id="voice-'+g.index+'" class="group-card' + (isActiveGroup ? ' is-active' : '') + '" data-group-card="' + g.index + '">';
+      html += '<div class="group-header">';
+      html += '<div class="group-meta">';
+      html += '<span class="group-code">声线 ' + pad2(g.index) + '</span>';
+      html += '<span class="pill pill-lang">' + escapeHtml(g.language) + '</span>';
+      html += '<span class="pill">' + g.clips.length + ' 条台词</span>';
+      if (g.matchedSaved) {
+        html += '<span class="pill pill-success">原选声线</span>';
+      }
+      html += '</div>';
+      html += '<span class="pill pill-accent" data-group-badge="' + g.index + '"' + (isActiveGroup ? '' : ' hidden') + '>' + getGroupStatusLabel(g.index) + '</span>';
+      html += '</div>';
+
+      html += '<div class="sample-editor">';
+      html += '<div class="sample-editor-top">';
+      html += '<label class="sample-editor-label" for="sampleInput_' + g.index + '">试音台词 <span class="sample-editor-lang-tip">仅支持' + escapeHtml(g.language) + '</span></label>';
+      html += '<button type="button" class="sample-reset-btn" data-sample-reset="' + g.index + '"' + (showReset ? '' : ' hidden') + '>恢复默认</button>';
+      html += '</div>';
+      html += '<textarea id="sampleInput_' + g.index + '" class="sample-textarea' + (validationErr ? ' is-invalid' : '') + '" rows="2" maxlength="' + MAX_SAMPLE_LENGTH + '" data-sample-input="' + g.index + '" placeholder="输入' + escapeHtml(g.language) + '试音台词（禁用多语混读）">' + escapeHtml(g.sampleText) + '</textarea>';
+      html += '<div class="sample-feedback" data-sample-err="' + g.index + '">' + escapeHtml(validationErr) + '</div>';
+      html += '</div>';
+
+      html += '<div class="clips-list">';
+      for (var j = 0; j < g.clips.length; j++) {
+        var cl = g.clips[j];
+        var clipAudioKey = 'clip:' + g.index + ':' + cl.id;
+        var isSelected = isActiveGroup && state.gen.clipId === cl.id;
+        var actionLabel = isSelected
+          ? (state.gen.status === 'pending' ? '合成中' : (state.gen.status === 'ready' ? '已选' : '重试'))
+          : '选此生成';
+
+        html += '<div class="clip-row' + (isSelected ? ' is-selected' : '') + (stale ? ' is-disabled' : '') + '" role="button" tabindex="0" data-select-group="' + g.index + '" data-select-clip="' + escapeHtml(cl.id) + '">';
+        html += '<button type="button" class="play-circle" data-play-clip-group="' + g.index + '" data-play-clip-id="' + escapeHtml(cl.id) + '" data-audio-btn="' + escapeHtml(clipAudioKey) + '" data-audio-eq="1" aria-label="试听第 ' + cl.index + ' 条台词">' + ICONS.play + '</button>';
+        html += '<div class="clip-body">';
+        html += '<div class="clip-text">' + escapeHtml(cl.text || '（无台词文本）') + '</div>';
+        html += '<div class="clip-sub"><span>台词 ' + pad2(cl.index) + '</span>' + (cl.duration != null ? '<span>·</span><span>' + formatDuration(cl.duration) + '</span>' : '') + '</div>';
+        html += '</div>';
+        html += '<span class="clip-action" data-clip-action="' + g.index + ':' + escapeHtml(cl.id) + '">' + actionLabel + '</span>';
+        html += '<div class="clip-progress-bar" data-audio-progress="' + escapeHtml(clipAudioKey) + '"></div>';
+        html += '</div>';
+      }
+      html += '</div>';
+      html += '</article>';
+    }
+    html += '</div>';
+
+    elGroupsContainer.innerHTML = html;
+    syncAudioUI();
+  }
+
+  function renderSkeletonCard() {
+    return (
+      '<div class="skeleton-card">' +
+        '<div style="display:flex;gap:10px;align-items:center;">' +
+          '<div class="skel" style="width:72px;height:20px;"></div>' +
+          '<div class="skel" style="width:46px;height:20px;border-radius:999px;"></div>' +
+        '</div>' +
+        '<div class="skel" style="width:100%;height:52px;border-radius:10px;"></div>' +
+        '<div class="skel" style="width:92%;height:18px;"></div>' +
+        '<div class="skel" style="width:80%;height:18px;"></div>' +
+        '<div class="skel" style="width:86%;height:18px;"></div>' +
+      '</div>'
+    );
+  }
+
+  function getGroupStatusLabel(groupIndex) {
+    if (state.gen.groupIndex !== groupIndex || state.gen.status === 'idle') return '';
+    if (state.gen.status === 'pending') return '合成中';
+    if (state.gen.status === 'ready') return '已生成';
+    if (state.gen.status === 'error') return '生成失败';
+    return '';
+  }
+
+  function updateGroupSampleValidationDOM(groupIndex, errorMsg) {
+    var ta = document.querySelector('[data-sample-input="' + groupIndex + '"]');
+    var errEl = document.querySelector('[data-sample-err="' + groupIndex + '"]');
+    if (ta) ta.classList.toggle('is-invalid', Boolean(errorMsg));
+    if (errEl) errEl.textContent = errorMsg || '';
+  }
+
+  function updateGroupSelectionClasses() {
+    var stale = !inputsMatchSearched();
+    var cards = elGroupsContainer.querySelectorAll('[data-group-card]');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var gIdx = Number(card.getAttribute('data-group-card'));
+      var isActive = state.gen.status !== 'idle' && state.gen.groupIndex === gIdx;
+      card.classList.toggle('is-active', isActive);
+      var badge = card.querySelector('[data-group-badge="' + gIdx + '"]');
+      if (badge) {
+        badge.hidden = !isActive;
+        badge.textContent = getGroupStatusLabel(gIdx);
+      }
+    }
+
+    var rows = elGroupsContainer.querySelectorAll('[data-select-clip]');
+    for (var j = 0; j < rows.length; j++) {
+      var row = rows[j];
+      var rGroup = Number(row.getAttribute('data-select-group'));
+      var rClip = row.getAttribute('data-select-clip');
+      var isSelected = state.gen.status !== 'idle' && state.gen.groupIndex === rGroup && state.gen.clipId === rClip;
+      row.classList.toggle('is-selected', isSelected);
+      row.classList.toggle('is-disabled', stale);
+      var act = row.querySelector('[data-clip-action]');
+      if (act) {
+        act.textContent = isSelected
+          ? (state.gen.status === 'pending' ? '合成中' : (state.gen.status === 'ready' ? '已选' : '重试'))
+          : '选此生成';
+      }
+    }
+  }
+
+  function updateMobileDockClasses() {
+    var isIdle = state.gen.status === 'idle';
+    elStudioColumn.classList.toggle('is-idle-mobile', isIdle);
+    elStudioColumn.classList.toggle('is-collapsed', !isIdle && state.mobileDockCollapsed);
+    if (state.view === 'create') {
+      document.body.classList.toggle('has-mobile-dock', !isIdle);
+      document.body.classList.toggle('is-dock-collapsed', !isIdle && state.mobileDockCollapsed);
+    }
+  }
+
+  function renderStudioPanel() {
+    updateMobileDockClasses();
+
+    var charName = (state.searched ? state.searched.name : state.inputName.trim()) || '未命名角色';
+    var charWork = (state.searched ? state.searched.work : state.inputWork.trim()) || '';
+    var gen = state.gen;
+
+    var headTitle = '试音与保存';
+    if (gen.status === 'pending') headTitle = '正在合成试音';
+    else if (gen.status === 'ready') headTitle = '试音结果 · 声线 ' + pad2(gen.groupIndex);
+    else if (gen.status === 'error') headTitle = '合成未完成';
+
+    var html =
+      '<div class="studio-head">' +
+        '<h2 class="studio-title">' + escapeHtml(headTitle) + '</h2>' +
+        '<button type="button" class="studio-dock-toggle" id="studioDockToggle" aria-label="' + (state.mobileDockCollapsed ? '展开试音栏' : '收起试音栏') + '">' +
+          (state.mobileDockCollapsed ? ICONS.chevronUp : ICONS.chevronDown) +
+        '</button>' +
+      '</div>';
+
+    html += '<div class="studio-collapsible">';
+    html += '<div class="studio-character">' +
+      '<span class="studio-char-name">' + escapeHtml(charName) + '</span>' +
+      (charWork ? '<span class="studio-char-work">' + escapeHtml(charWork) + '</span>' : '') +
+    '</div>';
+
+    if (gen.status === 'idle') {
+      html += '<div class="studio-idle">点播放键听原声。选中任意一句，就会用同组全部录音说出你的试音台词。</div>';
+    } else {
+      html += '<div class="studio-meta-row">' +
+        '<span class="pill">声线 ' + pad2(gen.groupIndex) + '</span>' +
+        '<span class="pill pill-lang">' + escapeHtml(gen.language) + '</span>' +
+        (gen.status === 'ready' && gen.count > 0 ? '<span class="pill">融合 ' + gen.count + ' 条语音</span>' : '') +
+      '</div>';
+
+      html += '<blockquote class="studio-quote">' + escapeHtml(gen.text) + '</blockquote>';
+
+      if (gen.status === 'pending') {
+        var secs = Math.max(1, Math.floor((Date.now() - gen.startedAt) / 1000));
+        html +=
+          '<div class="pending-box">' +
+            '<span class="spinner spinner-lg" aria-hidden="true"></span>' +
+            '<div class="pending-copy">' +
+              '<span class="pending-title">正在以同组全部语音合成…</span>' +
+              '<span class="pending-sub" id="genElapsedText">已等待 ' + secs + ' 秒</span>' +
+            '</div>' +
+          '</div>';
+      } else if (gen.status === 'error') {
+        html +=
+          '<div class="error-box">' + escapeHtml(gen.error) + '</div>' +
+          '<button type="button" class="btn btn-primary" id="retryGenBtn" style="width:100%;">重试生成</button>';
+      } else if (gen.status === 'ready') {
+        var genAudioKey = 'gen:' + gen.seq;
+        html +=
+          '<div class="player-box">' +
+            '<button type="button" class="play-circle is-accent" id="playGenBtn" data-audio-btn="' + escapeHtml(genAudioKey) + '" aria-label="播放合成试音">' + ICONS.play + '</button>' +
+            '<div class="player-track-wrap">' +
+              '<div class="player-seek" data-seek-key="' + escapeHtml(genAudioKey) + '" role="slider" aria-label="播放进度">' +
+                '<div class="player-seek-rail"><div class="player-seek-fill" data-audio-progress="' + escapeHtml(genAudioKey) + '"></div></div>' +
+              '</div>' +
+              '<div class="player-times">' +
+                '<span data-audio-cur="' + escapeHtml(genAudioKey) + '">0:00</span>' +
+                '<span data-audio-dur="' + escapeHtml(genAudioKey) + '">--:--</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        html += '<div class="save-area" id="saveArea">' + renderSaveAreaInner() + '</div>';
+      }
+    }
+
+    html += '</div>';
+    elStudioCard.innerHTML = html;
+
+    var toggleBtn = document.getElementById('studioDockToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        state.mobileDockCollapsed = !state.mobileDockCollapsed;
+        updateMobileDockClasses();
+        toggleBtn.innerHTML = state.mobileDockCollapsed ? ICONS.chevronUp : ICONS.chevronDown;
+        toggleBtn.setAttribute('aria-label', state.mobileDockCollapsed ? '展开试音栏' : '收起试音栏');
+      });
+    }
+
+    var retryGenBtn = document.getElementById('retryGenBtn');
+    if (retryGenBtn) {
+      retryGenBtn.addEventListener('click', function () {
+        startGenerate(state.gen.groupIndex, state.gen.clipId);
+      });
+    }
+
+    var playGenBtn = document.getElementById('playGenBtn');
+    if (playGenBtn) {
+      playGenBtn.addEventListener('click', function () {
+        toggleAudioTrack({
+          key: 'gen:' + state.gen.seq,
+          kind: 'generated',
+          genSeq: state.gen.seq,
+          url: state.gen.url
+        });
+      });
+    }
+
+    bindSaveAreaEvents();
+    syncAudioUI();
+  }
+
+  function renderSaveAreaInner() {
+    var stale = !inputsMatchSearched();
+    var isSavedCurrent = state.gen.savedSignature && state.gen.savedSignature === buildGenSignature();
+    var canSave = state.gen.hasPlayed && !stale;
+    var btnLabel = isSavedCurrent
+      ? (ICONS.check + '<span>已保存角色声音</span>')
+      : (state.editingId ? '保存声音调整' : '保存角色声音');
+
+    var hintHtml = '';
+    if (stale) {
+      hintHtml = '<div class="save-hint">角色信息已修改，请重新搜索后保存</div>';
+    } else if (isSavedCurrent) {
+      hintHtml =
+        '<div class="save-hint is-ready">已保存到当前浏览器</div>' +
+        '<div class="studio-footer-links"><button type="button" class="btn-subtle" id="goManageAfterSaveBtn">前往管理角色</button></div>';
+    } else if (!state.gen.hasPlayed) {
+      hintHtml = '<div class="save-hint">点击上方试听合成结果后即可保存</div>';
+    } else {
+      hintHtml = '<div class="save-hint is-ready">已完成试听，可保存该角色声音</div>';
+    }
+
+    return (
+      '<button type="button" class="btn btn-primary" id="saveVoiceBtn" style="width:100%;"' + (canSave ? '' : ' disabled') + '>' +
+        btnLabel +
+      '</button>' +
+      hintHtml
+    );
+  }
+
+  function bindSaveAreaEvents() {
+    var saveBtn = document.getElementById('saveVoiceBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', saveCurrentCharacterVoice);
+    }
+    var goManageBtn = document.getElementById('goManageAfterSaveBtn');
+    if (goManageBtn) {
+      goManageBtn.addEventListener('click', function () {
+        switchView('manage');
+      });
+    }
+  }
+
+  function updateSaveControlsUI() {
+    var area = document.getElementById('saveArea');
+    if (!area) return;
+    area.innerHTML = renderSaveAreaInner();
+    bindSaveAreaEvents();
+  }
+
+  function renderManageView() {
+    var all = state.savedCharacters;
+    elManageCount.textContent = all.length > 0 ? ('共 ' + all.length + ' 位') : '';
+    elManageFilterInput.hidden = all.length < 4;
+
+    if (all.length === 0) {
+      elManageContainer.innerHTML =
+        '<div class="state-card">' +
+          '<div class="state-icon">' + ICONS.wave + '</div>' +
+          '<p class="state-title">尚未保存任何角色声音</p>' +
+          '<p class="state-desc">在「创建角色」中试听并保存声音后，可在此随时回听或再次调整。</p>' +
+          '<button type="button" class="btn btn-primary" id="emptyGoCreateBtn">去创建角色</button>' +
+        '</div>';
+      var goBtn = document.getElementById('emptyGoCreateBtn');
+      if (goBtn) {
+        goBtn.addEventListener('click', function () {
+          switchView('create');
+        });
+      }
+      return;
+    }
+
+    var kw = state.manageFilter.trim().toLowerCase();
+    var filtered = kw
+      ? all.filter(function (c) {
+          return c.name.toLowerCase().indexOf(kw) !== -1 || c.work.toLowerCase().indexOf(kw) !== -1;
+        })
+      : all;
+
+    if (filtered.length === 0) {
+      elManageContainer.innerHTML =
+        '<div class="state-card">' +
+          '<p class="state-title">没有匹配的角色</p>' +
+          '<p class="state-desc">请尝试其他角色名或作品关键词。</p>' +
+        '</div>';
+      return;
+    }
+
+    var html = '<div class="saved-grid">';
+    for (var i = 0; i < filtered.length; i++) {
+      var ch = filtered[i];
+      var v = ch.voice;
+      var savedAudioKey = 'saved:' + ch.id;
+      var origAudioKey = 'saved-clip:' + ch.id;
+      var confirmingDelete = state.deleteConfirmId === ch.id;
+
+      html += '<article class="saved-card">';
+      html += '<div class="saved-card-top">';
+      html += '<div class="saved-identity">';
+      html += '<h2 class="saved-name">' + escapeHtml(ch.name) + '</h2>';
+      html += '<div class="saved-work">' + escapeHtml(ch.work) + '</div>';
+      html += '</div>';
+      html += '<div class="saved-badges">';
+      html += '<span class="pill">声线 ' + pad2(v.groupIndex || 1) + '</span>';
+      html += '<span class="pill pill-lang">' + escapeHtml(v.language || '') + '</span>';
+      html += '</div>';
+      html += '</div>';
+
+      if (v.sampleText) {
+        html += '<blockquote class="saved-quote">' + escapeHtml(v.sampleText) + '</blockquote>';
+      }
+
+      html += '<div class="player-box" style="margin-bottom:0;">' +
+        '<button type="button" class="play-circle is-accent" data-play-saved="' + escapeHtml(ch.id) + '" data-audio-btn="' + escapeHtml(savedAudioKey) + '" aria-label="试听已保存声音">' + ICONS.play + '</button>' +
+        '<div class="player-track-wrap">' +
+          '<div class="player-seek" data-seek-key="' + escapeHtml(savedAudioKey) + '" role="slider" aria-label="播放进度">' +
+            '<div class="player-seek-rail"><div class="player-seek-fill" data-audio-progress="' + escapeHtml(savedAudioKey) + '"></div></div>' +
+          '</div>' +
+          '<div class="player-times">' +
+            '<span data-audio-cur="' + escapeHtml(savedAudioKey) + '">0:00</span>' +
+            '<span data-audio-dur="' + escapeHtml(savedAudioKey) + '">--:--</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+      html += '<div class="saved-meta">' +
+        '<span>' + (v.sampleCount > 0 ? ('融合 ' + v.sampleCount + ' 条同组语音') : '单语合成声线') + '</span>' +
+        '<span>' + escapeHtml(formatTimestamp(ch.updatedAt)) + '</span>' +
+      '</div>';
+
+      html += '<div class="saved-actions">';
+      html += '<div class="saved-actions-left">';
+      html += '<button type="button" class="btn btn-secondary" style="height:34px;padding:0 13px;font-size:13px;" data-adjust-char="' + escapeHtml(ch.id) + '">再次调整</button>';
+      if (v.clipUrl) {
+        html += '<button type="button" class="btn-subtle" data-play-saved-clip="' + escapeHtml(ch.id) + '">' +
+          '<span data-audio-btn="' + escapeHtml(origAudioKey) + '" style="display:inline-flex;align-items:center;margin-right:4px;">' + ICONS.play + '</span>' +
+          '<span>原选台词</span>' +
+        '</button>';
+      }
+      html += '</div>';
+
+      html += '<div class="saved-actions-right">';
+      if (confirmingDelete) {
+        html += '<button type="button" class="btn-subtle" data-cancel-delete="' + escapeHtml(ch.id) + '">取消</button>';
+        html += '<button type="button" class="btn-danger" data-confirm-delete="' + escapeHtml(ch.id) + '">确认删除</button>';
+      } else {
+        html += '<button type="button" class="btn-danger-ghost" data-ask-delete="' + escapeHtml(ch.id) + '">删除</button>';
+      }
+      html += '</div>';
+      html += '</div>';
+
+      html += '</article>';
+    }
+    html += '</div>';
+
+    elManageContainer.innerHTML = html;
+    syncAudioUI();
+  }
+
+  /* Event Delegation */
+  elTabCreate.addEventListener('click', function () { switchView('create'); });
+  elTabManage.addEventListener('click', function () { switchView('manage'); });
+  elThemeToggle.addEventListener('click', toggleTheme);
+
+  function invalidateIdentity() {
+    var editing = getEditingCharacter();
+    if (editing && (editing.name !== state.inputName.trim() || editing.work !== state.inputWork.trim())) {
+      state.editingId = null;
+      renderEditingBanner();
+    }
+    if (state.searched && !inputsMatchSearched()) {
+      resetWorkflowForNewCharacter();
+      renderGroups();
+      renderStudioPanel();
+    }
+  }
+  elInputName.addEventListener('input', function () {
+    state.inputName = elInputName.value;
+    invalidateIdentity();
+    renderSearchControls();
+    updateGroupSelectionClasses();
+    updateSaveControlsUI();
+  });
+
+  elInputWork.addEventListener('input', function () {
+    state.inputWork = elInputWork.value;
+    invalidateIdentity();
+    renderSearchControls();
+    updateGroupSelectionClasses();
+    updateSaveControlsUI();
+  });
+
+  elSearchForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    runSearch({ prefillFromChar: getEditingCharacter() });
+  });
+
+  elStaleResearchBtn.addEventListener('click', function () {
+    runSearch({ prefillFromChar: getEditingCharacter() });
+  });
+
+  elGroupsContainer.addEventListener('input', function (e) {
+    var ta = e.target.closest('[data-sample-input]');
+    if (!ta) return;
+    var gIdx = Number(ta.getAttribute('data-sample-input'));
+    for (var i = 0; i < state.groups.length; i++) {
+      if (state.groups[i].index === gIdx) {
+        state.groups[i].sampleText = ta.value;
+        var err = validateSingleLanguage(ta.value, state.groups[i].language);
+        updateGroupSampleValidationDOM(gIdx, err);
+        var resetBtn = document.querySelector('[data-sample-reset="' + gIdx + '"]');
+        if (resetBtn) {
+          resetBtn.hidden = !(state.groups[i].defaultSampleText && ta.value.trim() !== state.groups[i].defaultSampleText);
+        }
+        break;
+      }
+    }
+  });
+
+  elGroupsContainer.addEventListener('click', function (e) {
+    var resetBtn = e.target.closest('[data-sample-reset]');
+    if (resetBtn) {
+      e.stopPropagation();
+      var rIdx = Number(resetBtn.getAttribute('data-sample-reset'));
+      for (var i = 0; i < state.groups.length; i++) {
+        if (state.groups[i].index === rIdx) {
+          state.groups[i].sampleText = state.groups[i].defaultSampleText;
+          var ta = document.querySelector('[data-sample-input="' + rIdx + '"]');
+          if (ta) ta.value = state.groups[i].sampleText;
+          updateGroupSampleValidationDOM(rIdx, validateSingleLanguage(state.groups[i].sampleText, state.groups[i].language));
+          resetBtn.hidden = true;
+          break;
+        }
+      }
+      return;
+    }
+
+    var playBtn = e.target.closest('[data-play-clip-id]');
+    if (playBtn) {
+      e.stopPropagation();
+      var pGroup = Number(playBtn.getAttribute('data-play-clip-group'));
+      var pClipId = playBtn.getAttribute('data-play-clip-id');
+      for (var g = 0; g < state.groups.length; g++) {
+        if (state.groups[g].index === pGroup) {
+          for (var c = 0; c < state.groups[g].clips.length; c++) {
+            var cl = state.groups[g].clips[c];
+            if (cl.id === pClipId) {
+              toggleAudioTrack({
+                key: 'clip:' + pGroup + ':' + cl.id,
+                kind: 'clip',
+                url: cl.url,
+                duration: cl.duration
+              });
+              return;
+            }
+          }
+        }
+      }
+      return;
+    }
+
+    var clipRow = e.target.closest('[data-select-clip]');
+    if (clipRow) {
+      var sGroup = Number(clipRow.getAttribute('data-select-group'));
+      var sClip = clipRow.getAttribute('data-select-clip');
+      startGenerate(sGroup, sClip);
+    }
+  });
+
+  elGroupsContainer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('textarea, button')) return;
+    var clipRow = e.target.closest('[data-select-clip]');
+    if (!clipRow) return;
+    e.preventDefault();
+    startGenerate(
+      Number(clipRow.getAttribute('data-select-group')),
+      clipRow.getAttribute('data-select-clip')
+    );
+  });
+
+  elManageFilterInput.addEventListener('input', function () {
+    state.manageFilter = elManageFilterInput.value;
+    renderManageView();
+  });
+
+  elManageContainer.addEventListener('click', function (e) {
+    var playSaved = e.target.closest('[data-play-saved]');
+    if (playSaved) {
+      var id = playSaved.getAttribute('data-play-saved');
+      var ch = findSavedById(id);
+      if (ch) {
+        toggleAudioTrack({
+          key: 'saved:' + ch.id,
+          kind: 'saved',
+          url: ch.voice.generatedUrl
+        });
+      }
+      return;
+    }
+
+    var playClip = e.target.closest('[data-play-saved-clip]');
+    if (playClip) {
+      var cid = playClip.getAttribute('data-play-saved-clip');
+      var ch2 = findSavedById(cid);
+      if (ch2 && ch2.voice.clipUrl) {
+        toggleAudioTrack({
+          key: 'saved-clip:' + ch2.id,
+          kind: 'saved-clip',
+          url: ch2.voice.clipUrl,
+          duration: ch2.voice.clipDuration
+        });
+      }
+      return;
+    }
+
+    var adjustBtn = e.target.closest('[data-adjust-char]');
+    if (adjustBtn) {
+      startAdjustCharacter(adjustBtn.getAttribute('data-adjust-char'));
+      return;
+    }
+
+    var askDel = e.target.closest('[data-ask-delete]');
+    if (askDel) {
+      state.deleteConfirmId = askDel.getAttribute('data-ask-delete');
+      renderManageView();
+      return;
+    }
+
+    var cancelDel = e.target.closest('[data-cancel-delete]');
+    if (cancelDel) {
+      state.deleteConfirmId = null;
+      renderManageView();
+      return;
+    }
+
+    var confirmDel = e.target.closest('[data-confirm-delete]');
+    if (confirmDel) {
+      deleteSavedCharacter(confirmDel.getAttribute('data-confirm-delete'));
+    }
+  });
+
+  /* Seek Bar Click / Scrub */
+  document.addEventListener('click', function (e) {
+    var seekEl = e.target.closest('[data-seek-key]');
+    if (!seekEl) return;
+    var key = seekEl.getAttribute('data-seek-key');
+    var rect = seekEl.getBoundingClientRect();
+    if (!rect.width) return;
+    var ratio = (e.clientX - rect.left) / rect.width;
+    seekAudioTrack(key, ratio);
+  });
+
+  function findSavedById(id) {
+    for (var i = 0; i < state.savedCharacters.length; i++) {
+      if (state.savedCharacters[i].id === id) return state.savedCharacters[i];
+    }
+    return null;
+  }
+
+  /* Bootstrap */
+  function init() {
+    initTheme();
+    state.savedCharacters = loadSavedCharacters();
+    elInputName.value = state.inputName;
+    elInputWork.value = state.inputWork;
+    updateSavedBadge();
+    renderEditingBanner();
+    renderSearchControls();
+    renderGroups();
+    renderStudioPanel();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
